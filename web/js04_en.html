@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-bi="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JS 第 4 課 條件判斷與迴圈 Conditions and Loops | 樹哥學習天地</title>
+<meta name="description" content="JavaScript 基礎第 4 課：條件判斷與迴圈 這一課學怎麼讓程式自己做決定，還有重複做事。 影片、可直接執行的練習、小測驗與重點整理。">
+<meta name="keywords" content="JavaScript教學,JS入門,JavaScript 基礎,網頁設計教學,樹哥,樹哥學習天地,樹哥學習平台,樹哥教學平台">
+<link rel="canonical" href="https://cc5.ocu.edu.tw/wu/w3c_html/web/js04_en.html">
+<meta property="og:title" content="JS 第 4 課 條件判斷與迴圈 Conditions and Loops">
+<meta property="og:description" content="JavaScript 基礎第 4 課：條件判斷與迴圈 這一課學怎麼讓程式自己做決定，還有重複做事。 影片、可直接執行的練習、小測驗與重點整理。">
+<meta property="og:site_name" content="樹哥學習天地">
+<meta property="og:image" content="https://cc5.ocu.edu.tw/wu/w3c_html/images/shuge-portrait.png">
+<link rel="icon" type="image/png" href="../images/shuge-portrait.png">
+<style>
+:root{--navy:#1F3A5F;--orange:#E34F26;--ink:#2B2F38;--muted:#5b6478;--bg:#F4F5F7;--line:#e2e5ea}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC','Segoe UI',sans-serif;line-height:1.7;font-size:17px}
+a{color:var(--navy)}
+.en{display:block;color:var(--muted);font-weight:400}
+.en-i{color:var(--muted);font-weight:400;margin-left:.35em}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:6px 16px;flex-wrap:wrap}
+.top .brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;min-height:44px}
+.top .brand img{width:28px;height:28px;border-radius:50%;border:1.5px solid #fff;background:#fff}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;padding:0 12px;border-radius:6px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.top nav a.on{background:var(--orange);font-weight:700}.top nav a:hover{background:rgba(255,255,255,.18)}
+header.hero{background:linear-gradient(135deg,#1F3A5F,#2C5282 60%,#2F6B8F);color:#fff;padding:clamp(22px,4vw,44px) 16px}
+header.hero .in,main{max-width:900px;margin:0 auto}
+header.hero .tag{display:inline-block;background:var(--orange);font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:10px}
+header.hero h1{font-size:clamp(26px,5vw,38px);margin:0 0 4px;line-height:1.25}
+header.hero .h1en{font-size:clamp(20px,3.6vw,28px);opacity:.9;font-style:italic;margin-bottom:12px}
+header.hero .goal{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 14px}
+header.hero .en{color:#d6e2f0}
+main{padding:16px}
+section.card{background:#fff;border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+h2{font-size:22px;color:var(--navy);margin:0 0 10px;padding-left:12px;border-left:5px solid var(--orange);line-height:1.35}
+h2 .en{font-size:1em}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:26px}li{margin-bottom:8px}
+.note{background:#FFF7ED;border-left:4px solid var(--orange);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px}th .en{color:#d6e2f0}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+code,pre,textarea.ed{font-family:Consolas,'Courier New',monospace}
+pre.code{background:#1F2430;color:#E6EDF3;border-radius:10px;padding:14px;overflow-x:auto;font-size:15px;line-height:1.6;margin:10px 0;white-space:pre}
+.try{border:2px solid #cfd8e3;border-radius:12px;margin:14px 0;overflow:hidden;background:#fafbfc}
+.try .hd{background:#eef2f7;padding:10px 14px;font-weight:700;color:var(--navy)}
+.try .hd .en{font-weight:400}
+textarea.ed{display:block;width:100%;border:0;border-top:1px solid #cfd8e3;border-bottom:1px solid #cfd8e3;background:#1F2430;color:#E6EDF3;padding:14px;font-size:16px;line-height:1.6;resize:vertical;min-height:120px;tab-size:2}
+.try .bar{display:flex;gap:8px;padding:10px 14px;flex-wrap:wrap}
+button.b{font:inherit;font-weight:700;border:0;border-radius:8px;padding:0 18px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff}
+button.b.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}button.b .en-i{color:inherit;opacity:.9}
+.try .lab{font-size:14px;font-weight:700;color:var(--muted);padding:4px 14px 0}
+iframe.pv{display:block;width:100%;height:150px;border:0;border-top:1px solid #cfd8e3;background:#fff}
+pre.con{margin:0;background:#0d1117;color:#7ee787;padding:10px 14px;min-height:44px;font-size:15px;white-space:pre-wrap;word-break:break-word}
+video{display:block;width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}
+.vnote{font-size:15px;color:var(--muted);margin-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q button{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid #cfd8e3;border-radius:8px;padding:10px 12px;min-height:44px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#e8f7ee;border-color:#2e9e5b}.q button.no{background:#fdecec;border-color:#d64545}
+.q .fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;background:#f1f5f9}
+.q .fb.show{display:block}
+.pn{display:flex;gap:10px;margin:8px 0 24px;flex-wrap:wrap}
+.pn a{flex:1 1 220px;background:#fff;border-radius:12px;padding:14px;text-decoration:none;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.07);min-height:44px}
+.pn a.next{text-align:right;background:var(--navy);color:#fff}.pn a.next .en{color:#d6e2f0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.lc{display:block;background:#fff;border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.07);border-top:5px solid var(--orange)}
+.lc b{display:block;font-size:19px;color:var(--navy)}.lc .no{color:var(--orange);font-weight:700}
+footer{background:#1F2430;color:#AEB4C0;text-align:center;padding:22px 16px;font-size:15px}
+@media(max-width:700px){.top{position:static}}
+@media(max-width:600px){body{font-size:16px}section.card{padding:14px}.top nav a{padding:0 9px}}
+</style>
+</head>
+<body>
+<div class="top"><a class="brand" href="js-index.html"><img src="../images/shuge-portrait.png" alt="樹哥" onerror="this.style.display='none'">樹哥學習天地</a><nav aria-label="課程 Lessons"><a href="js-index_en.html">JS 課程 Index</a><a href="js01_en.html">1</a><a href="js02_en.html">2</a><a href="js03_en.html">3</a><a href="js04_en.html" class="on" aria-current="page">4</a><a href="js05_en.html">5</a><a href="js04.html">中文</a><a href="js04_en.html" class="on">中英 EN</a></nav></div><header class="hero"><div class="in"><span class="tag">JavaScript 基礎 · 第 4 課 / 共 5 課</span><h1>條件判斷與迴圈</h1><div class="h1en" lang="en">Lesson 4: Conditions and Loops</div><div class="goal">🎯 這一課學怎麼讓程式自己做決定，還有重複做事。<span class="en" lang="en">In this lesson you learn how to make a program decide for itself and repeat work.</span></div></div></header>
+<main>
+<section class="card">
+<h2>教學影片<span class="en" lang="en">Lesson video</span></h2>
+<video controls preload="none" poster="../video/js04.jpg"><source src="../video/js04.mp4" type="video/mp4"></video>
+<p class="vnote">影片放在 video 資料夾。如果無法播放，請向老師索取影片檔。<span class="en" lang="en">The video is in the video folder. If it does not play, ask your teacher for the file.</span></p>
+</section>
+<section class="card">
+<h2>條件判斷：如果怎樣，就做什麼<span class="en" lang="en">Conditions: if this, then do that</span></h2>
+<p>用的關鍵字是 if 和 else。if 是「如果」，else 是「否則」。<span class="en" lang="en">The keywords are if and else. if means &quot;if&quot;, else means &quot;otherwise&quot;.</span></p>
+<div class="try"><div class="hd">✏️ 動手試試：把 age 改成 20 或 10，看結果有什麼不同。<span class="en" lang="en">Try it: Change age to 20 or 10 and see how the result changes.</span></div><textarea class="ed" rows="12" spellcheck="false" aria-label="程式碼 Code">&lt;script&gt;
+  let age = 16;
+
+  if (age &gt;= 18) {
+    console.log(&quot;你是成人了&quot;);
+  } else if (age &gt;= 13) {
+    console.log(&quot;你是青少年&quot;);
+  } else {
+    console.log(&quot;你還是小孩&quot;);
+  }
+&lt;/script&gt;</textarea><div class="bar"><button class="b" type="button" data-act="run">▶ 執行 <span class="en-i" lang="en">Run</span></button><button class="b alt" type="button" data-act="reset">還原 <span class="en-i" lang="en">Reset</span></button></div><div class="lab">網頁預覽 <span class="en-i" lang="en">Page preview</span></div><iframe class="pv" title="預覽 Preview"></iframe><div class="lab">主控台 console.log <span class="en-i" lang="en">Console</span></div><pre class="con" aria-live="polite"></pre></div>
+<div class="note">年齡是 16：第一個條件不成立，因為 16 沒有大於等於 18；第二個條件成立，所以顯示「你是青少年」。<span class="en" lang="en">Age is 16: the first condition fails because 16 is not 18 or more; the second is true, so it prints &quot;你是青少年&quot; (you are a teenager).</span></div>
+</section>
+<section class="card">
+<h2>for 迴圈：重複做同一件事<span class="en" lang="en">The for loop: do the same thing again and again</span></h2>
+<p>括號裡有三個部分：從哪裡開始、做到什麼時候、每次加多少。<span class="en" lang="en">The brackets hold three parts: where to start, when to stop, and how much to add each time.</span></p>
+<div class="tw"><table><tr><th>部分<span class="en" lang="en">Part</span></th><th>程式<span class="en" lang="en">Code</span></th><th>意思<span class="en" lang="en">Meaning</span></th></tr><tr><td>開始<span class="en" lang="en">Start</span></td><td>let i = 1</td><td>從 1 開始<span class="en" lang="en">Start at 1</span></td></tr><tr><td>條件<span class="en" lang="en">Condition</span></td><td>i &lt;= 5</td><td>做到 5<span class="en" lang="en">Keep going up to 5</span></td></tr><tr><td>變化<span class="en" lang="en">Change</span></td><td>i++</td><td>每次加 1<span class="en" lang="en">Add 1 each time</span></td></tr></table></div>
+<div class="try"><div class="hd">✏️ 動手試試：把 5 改成 10，迴圈就會跑 10 次。<span class="en" lang="en">Try it: Change 5 to 10 and the loop runs 10 times.</span></div><textarea class="ed" rows="6" spellcheck="false" aria-label="程式碼 Code">&lt;script&gt;
+  for (let i = 1; i &lt;= 5; i++) {
+    console.log(&quot;第 &quot; + i + &quot; 次&quot;);
+  }
+&lt;/script&gt;</textarea><div class="bar"><button class="b" type="button" data-act="run">▶ 執行 <span class="en-i" lang="en">Run</span></button><button class="b alt" type="button" data-act="reset">還原 <span class="en-i" lang="en">Reset</span></button></div><div class="lab">網頁預覽 <span class="en-i" lang="en">Page preview</span></div><iframe class="pv" title="預覽 Preview"></iframe><div class="lab">主控台 console.log <span class="en-i" lang="en">Console</span></div><pre class="con" aria-live="polite"></pre></div>
+</section>
+<section class="card">
+<h2>迴圈搭配陣列：forEach<span class="en" lang="en">Loops with arrays: forEach</span></h2>
+<p>forEach 會把陣列裡的每一項拿出來，各做一次。<span class="en" lang="en">forEach takes each item out of the array and runs the code once for it.</span></p>
+<div class="try"><div class="hd">✏️ 動手試試：在陣列裡再加一種水果，看主控台多了什麼。<span class="en" lang="en">Try it: Add another fruit to the array and see what the console shows.</span></div><textarea class="ed" rows="8" spellcheck="false" aria-label="程式碼 Code">&lt;script&gt;
+  const fruits = [&quot;蘋果&quot;, &quot;香蕉&quot;, &quot;橘子&quot;];
+
+  fruits.forEach(function(fruit) {
+    console.log(&quot;我喜歡&quot; + fruit);
+  });
+&lt;/script&gt;</textarea><div class="bar"><button class="b" type="button" data-act="run">▶ 執行 <span class="en-i" lang="en">Run</span></button><button class="b alt" type="button" data-act="reset">還原 <span class="en-i" lang="en">Reset</span></button></div><div class="lab">網頁預覽 <span class="en-i" lang="en">Page preview</span></div><iframe class="pv" title="預覽 Preview"></iframe><div class="lab">主控台 console.log <span class="en-i" lang="en">Console</span></div><pre class="con" aria-live="polite"></pre></div>
+</section>
+<section class="card">
+<h2>重點整理<span class="en" lang="en">Summary</span></h2>
+<ul><li>條件判斷用 if 和 else，讓程式自己做決定。<span class="en" lang="en">Conditions use if and else so the program can decide for itself.</span></li><li>for 迴圈有三個部分：開始、條件、每次的變化。<span class="en" lang="en">A for loop has three parts: start, condition and change.</span></li><li>陣列可以用 forEach 一個一個處理。<span class="en" lang="en">forEach handles the items of an array one by one.</span></li></ul>
+</section>
+<section class="card">
+<h2>小測驗<span class="en" lang="en">Quick quiz</span></h2>
+<div class="q" data-a="1"><div class="qt">1. age 是 16 時，上面的程式會顯示什麼？<span class="en" lang="en">With age = 16, what does the program above print?</span></div><button type="button" data-i="0">A. 你是成人了 <span class="en-i" lang="en">你是成人了 (adult)</span></button><button type="button" data-i="1">B. 你是青少年 <span class="en-i" lang="en">你是青少年 (teenager)</span></button><button type="button" data-i="2">C. 你還是小孩 <span class="en-i" lang="en">你還是小孩 (child)</span></button><button type="button" data-i="3">D. 什麼都不顯示 <span class="en-i" lang="en">Nothing</span></button><div class="fb"><b class="r"></b><div class="x">16 沒有大於等於 18，但大於等於 13，所以是青少年。<span class="en" lang="en">16 is not 18 or more, but it is 13 or more, so it prints teenager.</span></div></div></div>
+<div class="q" data-a="1"><div class="qt">2. for (let i = 1; i &lt;= 5; i++) 會執行幾次？<span class="en" lang="en">How many times does for (let i = 1; i &lt;= 5; i++) run?</span></div><button type="button" data-i="0">A. 4 次 <span class="en-i" lang="en">4 times</span></button><button type="button" data-i="1">B. 5 次 <span class="en-i" lang="en">5 times</span></button><button type="button" data-i="2">C. 6 次 <span class="en-i" lang="en">6 times</span></button><button type="button" data-i="3">D. 無限次 <span class="en-i" lang="en">Forever</span></button><div class="fb"><b class="r"></b><div class="x">從 1 做到 5，每次加 1，共 5 次。<span class="en" lang="en">It goes from 1 to 5, adding 1 each time: 5 times.</span></div></div></div>
+<div class="q" data-a="1"><div class="qt">3. else 的意思是？<span class="en" lang="en">What does else mean?</span></div><button type="button" data-i="0">A. 如果 <span class="en-i" lang="en">If</span></button><button type="button" data-i="1">B. 否則 <span class="en-i" lang="en">Otherwise</span></button><button type="button" data-i="2">C. 重複 <span class="en-i" lang="en">Repeat</span></button><button type="button" data-i="3">D. 結束 <span class="en-i" lang="en">End</span></button><div class="fb"><b class="r"></b><div class="x">if 是如果，else 是否則。<span class="en" lang="en">if means &quot;if&quot;; else means &quot;otherwise&quot;.</span></div></div></div>
+</section>
+<div class="pn"><a href="js03_en.html">← 第 3 課 變數、函式與資料型態<span class="en" lang="en">Lesson 3: Variables, Functions and Data Types</span></a><a class="next" href="js05_en.html">第 5 課 DOM 操作：按鈕與計數器<span class="en" lang="en">Lesson 5: The DOM: Buttons and a Counter</span> →</a></div>
+</main>
+<footer>樹哥學習天地 · JavaScript 基礎課程 © 2026</footer>
+<script>
+function runTry(box){
+  var code=box.querySelector('textarea').value, con=box.querySelector('pre.con'), old=box.querySelector('iframe');
+  con.textContent='';
+  var f=document.createElement('iframe'); f.className='pv'; f.setAttribute('sandbox','allow-scripts allow-modals'); f.title='預覽 Preview';
+  var id='t'+Math.random().toString(36).slice(2);
+  var pre='<!DOCTYPE html><meta charset="utf-8"><style>body{font-family:"Microsoft JhengHei",sans-serif;font-size:17px;padding:10px;margin:0}button{font-size:16px;padding:8px 14px;margin:2px}</style><script>(function(){function s(k,a){parent.postMessage({id:"'+id+'",k:k,t:Array.prototype.map.call(a,function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ")},"*")}console.log=function(){s("log",arguments)};console.error=function(){s("err",arguments)};window.onerror=function(m,u,l){s("err",["錯誤 Error: "+m+(l?"（第 "+l+" 行）":"")])}})();<\/script>';
+  f.srcdoc=pre+code; box.dataset.id=id; old.parentNode.replaceChild(f,old);
+}
+window.addEventListener('message',function(e){
+  var d=e.data; if(!d||!d.id) return;
+  var box=document.querySelector('.try[data-id="'+d.id+'"]'); if(!box) return;
+  var con=box.querySelector('pre.con'); con.textContent+=(d.k==='err'?'⚠ ':'')+d.t+'\n';
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(b){var box=b.closest('.try');
+    if(b.dataset.act==='run') runTry(box);
+    if(b.dataset.act==='reset'){box.querySelector('textarea').value=box.dataset.src; runTry(box);} return;}
+  var o=e.target.closest('.q button'); if(o){var q=o.closest('.q'), ok=o.dataset.i===q.dataset.a;
+    q.querySelectorAll('button').forEach(function(x){x.classList.remove('ok','no')});
+    o.classList.add(ok?'ok':'no'); var fb=q.querySelector('.fb'); fb.classList.add('show');
+    fb.querySelector('.r').textContent=ok?'✔ 答對了！ Correct!':'✘ 再想想 Try again'; fb.querySelector('.x').style.display=ok?'':'none';}
+});
+document.querySelectorAll('.try').forEach(function(b){b.dataset.src=b.querySelector('textarea').value; if(!/alert\(/.test(b.dataset.src)) runTry(b);});
+</script>
+</body>
+</html>

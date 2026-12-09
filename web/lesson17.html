@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加強版17 按鈕與 JavaScript 初體驗 Buttons &amp; Your First JavaScript | 樹哥學習天地</title>
+<meta name="description" content="按鈕與 JavaScript 初體驗(Buttons &amp; Your First JavaScript):&lt;button&gt; · onclick · alert() · 改文字 · 改樣式 · &lt;script&gt; 放哪裡。左邊 VS Code 打程式碼、右邊瀏覽器立刻看到變化,中英對照 HTML 教學,依 W3Schools HTML Tutorial 編寫 — 樹哥學習天地">
+<meta name="keywords" content="HTML教學,按鈕與 JavaScript 初體驗,Buttons &amp; Your First JavaScript,HTML Buttons &amp; Your First JavaScript,W3Schools 中文,網頁設計教學,樹哥,樹哥學習天地,樹哥學習平台,樹哥教學平台">
+<meta name="author" content="樹哥(樹哥學習天地)">
+<link rel="canonical" href="https://cc5.ocu.edu.tw/wu/w3c_html/web/lesson17.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="加強版17 按鈕與 JavaScript 初體驗 Buttons &amp; Your First JavaScript | 樹哥學習天地">
+<meta property="og:description" content="按鈕與 JavaScript 初體驗(Buttons &amp; Your First JavaScript):&lt;button&gt; · onclick · alert() · 改文字 · 改樣式 · &lt;script&gt; 放哪裡。左邊 VS Code 打程式碼、右邊瀏覽器立刻看到變化,中英對照 HTML 教學,依 W3Schools HTML Tutorial 編寫 — 樹哥學習天地">
+<meta property="og:site_name" content="樹哥學習天地">
+<meta property="og:url" content="https://cc5.ocu.edu.tw/wu/w3c_html/web/lesson17.html">
+<meta property="og:image" content="https://cc5.ocu.edu.tw/wu/w3c_html/images/shuge-portrait.png">
+<link rel="icon" type="image/png" href="../images/shuge-portrait.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"加強版17 按鈕與 JavaScript 初體驗 Buttons & Your First JavaScript | 樹哥學習天地","description":"按鈕與 JavaScript 初體驗(Buttons & Your First JavaScript):<button> · onclick · alert() · 改文字 · 改樣式 · <script> 放哪裡。左邊 VS Code 打程式碼、右邊瀏覽器立刻看到變化,中英對照 HTML 教學,依 W3Schools HTML Tutorial 編寫 — 樹哥學習天地","inLanguage":["zh-Hant","en"],"author":{"@type":"Person","name":"樹哥"},"publisher":{"@type":"Organization","name":"樹哥學習天地"},"isBasedOn":"https://www.w3schools.com/html/","educationalLevel":"Beginner"}</script>
+<style>
+:root{--navy:#1F3A5F;--orange:#E34F26;--ink:#2B2F38;--muted:#6B7280;--bg:#F4F5F7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',Segoe UI,sans-serif;line-height:1.6}
+a{color:var(--navy)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
+.top .brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;min-height:44px}
+.top .brand img{width:26px;height:26px;border-radius:50%;border:1.5px solid #fff;background:#fff}
+.top nav{margin-left:auto;display:flex;gap:6px}
+.top nav a,.top nav span{color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{background:rgba(255,255,255,.15)}
+header.hero{background:linear-gradient(135deg,#1F3A5F,#2C5282 60%,#2F6B8F);color:#fff;padding:clamp(20px,4vw,40px) 16px}
+header.hero .in{max-width:1180px;margin:0 auto}
+header.hero .tag{display:inline-block;background:var(--orange);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+header.hero h1{font-size:clamp(22px,4vw,34px);margin:0 0 4px}
+header.hero .en{font-size:clamp(14px,2vw,18px);opacity:.85;font-style:italic}
+header.hero .sub{margin-top:8px;font-size:15px;opacity:.9}
+header.hero .src{margin-top:12px;font-size:12px;opacity:.75}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.toc{background:#fff;border-radius:10px;padding:12px 16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.toc summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.toc div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:2px 16px;font-size:14px}
+.toc a{text-decoration:none;padding:6px 0;display:block;border-bottom:1px dashed #e5e7eb}
+.slide{margin:0 0 22px;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow:hidden;scroll-margin-top:64px}
+.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.canvas{position:relative;width:100%;min-width:760px;aspect-ratio:13.33/7.5;container-type:inline-size;--u:calc(100cqw/13.33);overflow:hidden;font-family:Calibri,'Microsoft JhengHei',sans-serif}
+.canvas .t,.canvas .s,.canvas .tb{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w))}
+.canvas .t,.canvas .s{height:calc(var(--u)*var(--h))}
+.canvas .t{display:flex;flex-direction:column;line-height:1.2;overflow:visible;word-break:break-word;white-space:pre-wrap;color:#000;font-size:calc(var(--u)*var(--fs)/72)}
+.canvas .fz{font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif}.canvas .fe{font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif}.canvas .fm{font-family:Consolas,'Courier New',monospace}.canvas .ft{font-family:'Times New Roman',Times,serif}
+.canvas .ac{text-align:center}.canvas .ar{text-align:right}.canvas .vm{justify-content:center}.canvas .vb{justify-content:flex-end}.canvas .nw{white-space:pre}
+.canvas .rr{border-radius:calc(var(--u)*var(--r))}.canvas .ov{border-radius:50%}
+.canvas .im{position:absolute;object-fit:contain}
+.canvas .tb{border-collapse:collapse;table-layout:fixed;line-height:1.25}
+.canvas .tb td{border:var(--bw) solid;border-color:inherit;padding:var(--pad);overflow:hidden;vertical-align:middle}
+.canvas .lv{position:absolute;z-index:5;border:1px solid var(--orange);background:#fff;color:var(--orange);border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;padding:0}
+.canvas .lv.on{background:var(--orange);color:#fff}
+.canvas .lv.off{opacity:.55;cursor:not-allowed;border-color:#9CA3AF;color:#6B7280}
+.canvas .lf{position:absolute;z-index:4;border:0;background:#fff;display:none}
+.canvas .lf.on{display:block}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;font-size:12px;color:var(--muted);border-top:1px solid #eef0f3}
+.sbar button{border:1px solid #d1d5db;background:#fff;border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer;min-height:36px}
+.txt{padding:6px 14px 10px;border-top:1px solid #eef0f3;font-size:14px}
+.txt summary{cursor:pointer;color:var(--muted);font-size:13px;min-height:40px;display:flex;align-items:center}
+.txt p{margin:6px 0;white-space:pre-wrap}
+.txt .note{color:var(--muted);font-size:13px;border-left:3px solid var(--orange);padding-left:8px}
+.ex{background:#fff;border-radius:10px;padding:16px;margin:8px 0 20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ex a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--orange);color:#fff;border-radius:8px;text-decoration:none;font-weight:700;margin:6px 8px 0 0}
+.ex a.btn.alt{background:var(--navy)}
+.ex.rel{border-left:5px solid var(--orange)}
+.pn{display:flex;justify-content:space-between;gap:8px;margin:10px 0 24px}
+.pn a{flex:1;text-align:center;background:#fff;border-radius:10px;padding:14px;text-decoration:none;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.06);min-height:44px}
+footer{background:#1F2430;color:#AEB4C0;text-align:center;padding:24px 16px;font-size:13px;line-height:1.8}
+footer img{width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-right:6px;border:1px solid #fff;background:#fff}
+footer a{color:#fff}
+body.present{overflow:hidden}
+.pv{position:fixed;inset:0;background:#000;z-index:100;display:none;flex-direction:column}
+body.present .pv{display:flex}
+.pv .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:8px}
+.pv .stage .canvas{min-width:0;width:min(100%,calc((100vh - 60px)*13.33/7.5));box-shadow:0 0 30px rgba(0,0,0,.6)}
+.pv .bar{display:flex;justify-content:center;gap:10px;padding:8px;color:#fff;font-size:14px}
+.pv .bar button{background:#333;color:#fff;border:1px solid #555;border-radius:6px;padding:8px 14px;cursor:pointer;min-height:44px;font-size:14px}
+@media (max-width:700px){.txt{font-size:15px}.top nav a{padding:10px 8px;font-size:13px}.top .brand{font-size:15px}}
+.canvas .ns,.canvas .lv,.canvas .cp{-webkit-user-select:none;user-select:none}
+.canvas .cp{position:absolute;z-index:5;border:1px solid #9CA3AF;background:#fff;color:#374151;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;padding:0}
+.canvas .cp:hover{border-color:var(--navy);color:var(--navy)}
+.canvas .cp.on{background:#16A34A;border-color:#16A34A;color:#fff}
+</style>
+</head>
+<body>
+<div class="top"><a class="brand" href="js-index.html"><img src="../images/shuge-portrait.png" alt="樹哥">樹哥學習天地</a><nav><a href="js-index.html">‹ 上一講</a><a href="js-index.html">課程索引</a><a href="js-index.html">下一講 ›</a></nav></div>
+<header class="hero"><div class="in">
+<span class="tag">加強版 17 · 一步一畫面(動手練習)</span>
+<h1>按鈕與 JavaScript 初體驗</h1>
+<div class="en">Buttons &amp; Your First JavaScript</div>
+<div class="sub">&lt;button&gt; · onclick · alert() · 改文字 · 改樣式 · &lt;script&gt; 放哪裡</div>
+<div class="src">教材來源:本單元依 <a href="https://www.w3schools.com/html/" target="_blank" rel="noopener" style="color:#fff">W3Schools HTML Tutorial</a> 章節架構編寫,所有範例為樹哥學習天地自行設計。共 15 頁。</div>
+</div></header>
+<main>
+<details class="toc"><summary>本講目錄(15 頁)</summary><div><a href="#s1">1. &lt; &gt;</a><a href="#s2">2. 原理:HTML 負責「有什麼」,JavaScript 負責「做什麼」</a><a href="#s3">3. 原理:本講會用到的東西</a><a href="#s4">4. 第 1 步:一個什麼都不做的按鈕</a><a href="#s5">5. 第 2 步:onclick + alert:第一行 JavaScript</a><a href="#s6">6. 第 3 步:改頁面上的文字</a><a href="#s7">7. 第 4 步:按了會變回來嗎?</a><a href="#s8">8. 第 5 步:改樣式 .style</a><a href="#s9">9. 第 6 步:把程式碼整理進 &lt;script&gt; 和 function</a><a href="#s10">10. 第 7 步:記住狀態:計數器</a><a href="#s11">11. 原理:script 放哪裡?</a><a href="#s12">12. 完成!會計數的按鈕</a><a href="#s13">13. 原理:三個最常見的錯誤</a><a href="#s14">14. 重點整理</a><a href="#s15">15. 課堂練習</a></div></details>
+<section class="slide" id="s1">
+<div class="wrap"><div class="canvas" style="background:#1F2430">
+<div class="t fm ac vm" style="--x:7.6;--y:1.3;--w:5.2;--h:4.2;--fs:200;color:#2C3342;font-weight:700;"><div>&lt; &gt;</div></div>
+<div class="t fe ac vm" style="--x:7.6;--y:2.75;--w:5.2;--h:1.3;--fs:66;color:#E34F26;font-weight:700;"><div>17</div></div>
+<div class="t fz" style="--x:0.8;--y:2.2;--w:6.8;--h:1.1;--fs:46;color:#FFFFFF;font-weight:700;"><div>按鈕與 JavaScript 初體驗</div></div>
+<div class="t fe" style="--x:0.8;--y:3.25;--w:6.8;--h:0.6;--fs:26;color:#C9CDD6;"><div>Buttons &amp; Your First JavaScript</div></div>
+<div class="t fz" style="--x:0.8;--y:4.1;--w:6.8;--h:0.5;--fs:15;color:#E34F26;"><div>&lt;button&gt; · onclick · alert() · 改文字 · 改樣式 · &lt;script&gt; 放哪裡</div></div>
+<div class="t fz" style="--x:0.8;--y:6.5;--w:8;--h:0.4;--fs:12;color:#8A909C;"><div>教材來源:W3Schools — HTML Tutorial / HTML Buttons / HTML JavaScript</div></div>
+<div class="s rr" style="--x:0.8;--y:4.9;--w:2.3;--h:0.45;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;--r:0.1;"></div>
+<div class="t fz ac vm" style="--x:0.8;--y:4.9;--w:2.3;--h:0.45;--fs:12;color:#FFFFFF;font-weight:700;"><div>加強版 · 一步一畫面</div></div>
+</div></div>
+<div class="sbar"><span>1 / 15</span><button type="button" onclick="present(0)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>&lt; &gt;</p><p>按鈕與 JavaScript 初體驗</p><p>Buttons &amp; Your First JavaScript</p><p>&lt;button&gt; · onclick · alert() · 改文字 · 改樣式 · &lt;script&gt; 放哪裡</p><p>教材來源:W3Schools — HTML Tutorial / HTML Buttons / HTML JavaScript</p><p>加強版 · 一步一畫面</p><p class="note"><b>教師備註:</b>加強版17。範例:按鈕實驗室。從一個什麼都不做的按鈕開始,一步一步讓它跳出訊息、改文字、改顏色、計數,最後把程式碼整理進 &lt;script&gt;。</p></details>
+</section>
+<section class="slide" id="s2">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>原理:HTML 負責「有什麼」,JavaScript 負責「做什麼」</div></div>
+<div class="t fe" style="--x:0.6;--y:1.15;--w:12;--h:0.45;--fs:18;color:#E34F26;font-style:italic;"><div>HTML Is What; JavaScript Is What Happens</div></div>
+<div class="t fz" style="--x:0.6;--y:1.8;--w:12.1;--h:0.62;--fs:12.5;color:#2B2F38;font-weight:700;"><div>到目前為止網頁是靜態的:載入後就不會變。JavaScript 是瀏覽器裡的程式語言,可以在使用者按按鈕、打字、捲動時「做事」:改文字、改樣式、算數、跟伺服器要資料。按鈕是最簡單的觸發點。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.45;--w:12.1;--h:0.4;--fs:9.5;color:#6B7280;"><div>Pages so far are static. JavaScript runs in the browser and reacts to clicks, typing and scrolling: changing text and styles, calculating, fetching data. A button is the simplest trigger.</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>2</div></div>
+<div class="s rr" style="--x:0.6;--y:3.05;--w:2.9;--h:1.7;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #F4F5F7;box-sizing:border-box;--r:0.12;"></div>
+<div class="t vm" style="--x:0.75;--y:3.12;--w:0.6;--h:0.6;--fs:22;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;"><div>🖱️</div></div>
+<div class="t fz vm" style="--x:1.4;--y:3.12;--w:2;--h:0.6;--fs:12;color:#1F2430;font-weight:700;"><div>使用者按按鈕</div></div>
+<div class="t fz" style="--x:0.75;--y:3.8;--w:2.6;--h:0.8;--fs:10.5;color:#2B2F38;"><div>click 事件發生</div></div>
+<div class="t fe ac vm" style="--x:3.45;--y:3.5;--w:0.25;--h:0.6;--fs:20;color:#6B7280;font-weight:700;"><div>›</div></div>
+<div class="s rr" style="--x:3.65;--y:3.05;--w:2.9;--h:1.7;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="t vm" style="--x:3.8;--y:3.12;--w:0.6;--h:0.6;--fs:22;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;"><div>⚡</div></div>
+<div class="t fz vm" style="--x:4.45;--y:3.12;--w:2;--h:0.6;--fs:12;color:#1F2430;font-weight:700;"><div>onclick 屬性</div></div>
+<div class="t fz" style="--x:3.8;--y:3.8;--w:2.6;--h:0.8;--fs:10.5;color:#2B2F38;"><div>「發生 click 時,執行這段 JS」</div></div>
+<div class="t fe ac vm" style="--x:6.5;--y:3.5;--w:0.25;--h:0.6;--fs:20;color:#6B7280;font-weight:700;"><div>›</div></div>
+<div class="s rr" style="--x:6.7;--y:3.05;--w:2.9;--h:1.7;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #F4F5F7;box-sizing:border-box;--r:0.12;"></div>
+<div class="t vm" style="--x:6.85;--y:3.12;--w:0.6;--h:0.6;--fs:22;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;"><div>🔧</div></div>
+<div class="t fz vm" style="--x:7.5;--y:3.12;--w:2;--h:0.6;--fs:12;color:#1F2430;font-weight:700;"><div>JavaScript 執行</div></div>
+<div class="t fz" style="--x:6.85;--y:3.8;--w:2.6;--h:0.8;--fs:10.5;color:#2B2F38;"><div>找到元素、改它</div></div>
+<div class="t fe ac vm" style="--x:9.55;--y:3.5;--w:0.25;--h:0.6;--fs:20;color:#6B7280;font-weight:700;"><div>›</div></div>
+<div class="s rr" style="--x:9.75;--y:3.05;--w:2.9;--h:1.7;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #F4F5F7;box-sizing:border-box;--r:0.12;"></div>
+<div class="t vm" style="--x:9.9;--y:3.12;--w:0.6;--h:0.6;--fs:22;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;"><div>✨</div></div>
+<div class="t fz vm" style="--x:10.55;--y:3.12;--w:2;--h:0.6;--fs:12;color:#1F2430;font-weight:700;"><div>畫面立刻更新</div></div>
+<div class="t fz" style="--x:9.9;--y:3.8;--w:2.6;--h:0.8;--fs:10.5;color:#2B2F38;"><div>不用重新整理</div></div>
+<div class="s rr" style="--x:0.6;--y:4.95;--w:12.1;--h:1;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #F4F5F7;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fe vm" style="--x:0.8;--y:4.95;--w:11.7;--h:1;--fs:14;"><div><span style="color:#569CD6;font-family:Consolas,'Courier New',monospace;">&lt;button </span><span style="color:#0EA5E9;font-weight:700;font-family:Consolas,'Courier New',monospace;">onclick</span><span style="color:#D4D4D4;font-family:Consolas,'Courier New',monospace;">=&quot;</span><span style="color:#FBBF24;font-weight:700;font-family:Consolas,'Courier New',monospace;">alert('嗨')</span><span style="color:#D4D4D4;font-family:Consolas,'Courier New',monospace;">&quot;&gt;</span><span style="color:#D4D4D4;font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;">按我</span><span style="color:#569CD6;font-family:Consolas,'Courier New',monospace;">&lt;/button&gt;</span><span style="color:#6B7280;font-size:calc(var(--u)*0.1389);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;">     ← 事件屬性 onclick 的值就是一小段 JavaScript</span></div></div>
+<div class="s rr" style="--x:0.6;--y:6.15;--w:12.1;--h:0.95;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fz vm" style="--x:0.8;--y:6.2;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>本講只用最簡單的寫法讓學生「看到 JS 會動」;正式的 JavaScript 課程會用 addEventListener 取代 onclick。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.7;--w:11.7;--h:0.3;--fs:9.5;color:#6B7280;"><div>This lesson uses the simplest form so students see JS work; a JavaScript course replaces onclick with addEventListener.</div></div>
+</div></div>
+<div class="sbar"><span>2 / 15</span><button type="button" onclick="present(1)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>原理:HTML 負責「有什麼」,JavaScript 負責「做什麼」</p><p>HTML Is What; JavaScript Is What Happens</p><p>到目前為止網頁是靜態的:載入後就不會變。JavaScript 是瀏覽器裡的程式語言,可以在使用者按按鈕、打字、捲動時「做事」:改文字、改樣式、算數、跟伺服器要資料。按鈕是最簡單的觸發點。</p><p>Pages so far are static. JavaScript runs in the browser and reacts to clicks, typing and scrolling: changing text and styles, calculating, fetching data. A button is the simplest trigger.</p><p>🖱️</p><p>使用者按按鈕</p><p>click 事件發生</p><p>›</p><p>⚡</p><p>onclick 屬性</p><p>「發生 click 時,執行這段 JS」</p><p>🔧</p><p>JavaScript 執行</p><p>找到元素、改它</p><p>✨</p><p>畫面立刻更新</p><p>不用重新整理</p><p>&lt;button onclick=&quot;alert('嗨')&quot;&gt;按我&lt;/button&gt;     ← 事件屬性 onclick 的值就是一小段 JavaScript</p><p>本講只用最簡單的寫法讓學生「看到 JS 會動」;正式的 JavaScript 課程會用 addEventListener 取代 onclick。</p><p>This lesson uses the simplest form so students see JS work; a JavaScript course replaces onclick with addEventListener.</p><p class="note"><b>教師備註:</b>三兄弟比喻回來:HTML 骨架、CSS 裝潢、JS 水電開關。</p></details>
+</section>
+<section class="slide" id="s3">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>原理:本講會用到的東西</div></div>
+<div class="t fe" style="--x:0.6;--y:1.15;--w:12;--h:0.45;--fs:18;color:#E34F26;font-style:italic;"><div>What This Lesson Uses</div></div>
+<div class="t fz" style="--x:0.6;--y:1.8;--w:12.1;--h:0.62;--fs:12.5;color:#2B2F38;font-weight:700;"><div>七個步驟。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.45;--w:12.1;--h:0.4;--fs:9.5;color:#6B7280;"><div>Seven steps.</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>3</div></div>
+<table class="tb" style="--x:0.6;--y:3;--w:12.1;font-size:calc(var(--u)*0.1667);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;border-color:#E5E7EB;--bw:calc(var(--u)*0.0104);--pad:calc(var(--u)*0.05);background:#FFFFFF"><colgroup><col style="width:calc(var(--u)*2.6)"><col style="width:calc(var(--u)*4.2)"><col style="width:calc(var(--u)*3.9)"><col style="width:calc(var(--u)*1.4)"></colgroup><tr style="height:calc(var(--u)*0.42)"><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.1528);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">標籤 / 屬性</td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.1528);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">中文說明</td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.1528);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">English</td><td style="background:#1F2430;color:#FFFFFF;font-weight:700;font-size:calc(var(--u)*0.1528);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">出現在</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.1597);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">&lt;button&gt;</td><td style="color:#2B2F38;font-size:calc(var(--u)*0.1597);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">按鈕;不在 form 裡就只是個可點的東西</td><td style="color:#6B7280;font-size:calc(var(--u)*0.1458);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">A clickable button</td><td style="color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.1458);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 1</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.1597);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">onclick=&quot;…&quot;</td><td style="color:#2B2F38;font-size:calc(var(--u)*0.1597);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">事件屬性:點了執行裡面的 JS</td><td style="color:#6B7280;font-size:calc(var(--u)*0.1458);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Click handler</td><td style="color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.1458);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 2</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.1597);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">alert(&quot;…&quot;)</td><td style="color:#2B2F38;font-size:calc(var(--u)*0.1597);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">跳出訊息視窗</td><td style="color:#6B7280;font-size:calc(var(--u)*0.1458);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Message box</td><td style="color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.1458);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 2</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.1597);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">document.getElementById(&quot;id&quot;)</td><td style="color:#2B2F38;font-size:calc(var(--u)*0.1597);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">用 id 找到元素(第 12 講)</td><td style="color:#6B7280;font-size:calc(var(--u)*0.1458);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Find an element by id</td><td style="color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.1458);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 3</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.1597);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">.textContent = &quot;…&quot;</td><td style="color:#2B2F38;font-size:calc(var(--u)*0.1597);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">改元素裡的文字</td><td style="color:#6B7280;font-size:calc(var(--u)*0.1458);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Change text</td><td style="color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.1458);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 3–4</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.1597);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">.style.color = &quot;…&quot;</td><td style="color:#2B2F38;font-size:calc(var(--u)*0.1597);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">改元素的 CSS</td><td style="color:#6B7280;font-size:calc(var(--u)*0.1458);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Change style</td><td style="color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.1458);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 5</td></tr><tr style="height:calc(var(--u)*0.42)"><td style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.1597);font-family:Consolas,'Courier New',monospace;vertical-align:middle;">&lt;script&gt; … &lt;/script&gt;</td><td style="color:#2B2F38;font-size:calc(var(--u)*0.1597);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;vertical-align:middle;">把 JS 集中放在一處;function</td><td style="color:#6B7280;font-size:calc(var(--u)*0.1458);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;vertical-align:middle;">Script block; functions</td><td style="color:#1F2430;font-weight:700;font-size:calc(var(--u)*0.1458);font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif;text-align:center;vertical-align:middle;">Step 6–7</td></tr></table>
+<div class="t fz" style="--x:0.6;--y:6.2;--w:12.1;--h:0.5;--fs:10.5;color:#6B7280;"><div>JavaScript 區分大小寫、字串要加引號、每句結尾習慣加分號。在 onclick 裡面用單引號,避免和屬性的雙引號打架。 JS is case-sensitive; use single quotes inside onclick.</div></div>
+</div></div>
+<div class="sbar"><span>3 / 15</span><button type="button" onclick="present(2)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>原理:本講會用到的東西</p><p>What This Lesson Uses</p><p>七個步驟。</p><p>Seven steps.</p><p>標籤 / 屬性 | 中文說明 | English | 出現在<br>&lt;button&gt; | 按鈕;不在 form 裡就只是個可點的東西 | A clickable button | Step 1<br>onclick=&quot;…&quot; | 事件屬性:點了執行裡面的 JS | Click handler | Step 2<br>alert(&quot;…&quot;) | 跳出訊息視窗 | Message box | Step 2<br>document.getElementById(&quot;id&quot;) | 用 id 找到元素(第 12 講) | Find an element by id | Step 3<br>.textContent = &quot;…&quot; | 改元素裡的文字 | Change text | Step 3–4<br>.style.color = &quot;…&quot; | 改元素的 CSS | Change style | Step 5<br>&lt;script&gt; … &lt;/script&gt; | 把 JS 集中放在一處;function | Script block; functions | Step 6–7</p><p>JavaScript 區分大小寫、字串要加引號、每句結尾習慣加分號。在 onclick 裡面用單引號,避免和屬性的雙引號打架。 JS is case-sensitive; use single quotes inside onclick.</p><p class="note"><b>教師備註:</b>地圖頁。</p></details>
+</section>
+<section class="slide" id="s4">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 1 步:一個什麼都不做的按鈕</div></div>
+<div class="t fe" style="--x:0.6;--y:0.92;--w:9.5;--h:0.35;--fs:13;color:#E34F26;font-style:italic;"><div>Step 1: A Button That Does Nothing</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:18;"><div><span style="color:#AEB4C0;font-size:calc(var(--u)*0.1389);">STEP </span><span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">1</span><span style="color:#AEB4C0;font-size:calc(var(--u)*0.1389);"> / 7</span></div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="t fz" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #3C3C3C;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.0139) solid #252526;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #1E1E1E;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>counter.html</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.0139) solid #333333;box-sizing:border-box;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.0139) solid #007ACC;box-sizing:border-box;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 4, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#6A9955;">⋯ DOCTYPE、html、head 已折疊 ⋯</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.44;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.44;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.679;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.679;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">按鈕實驗室</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:1.02;--y:2.919;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:2.919;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.919;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.919;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">button</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">按我</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">button</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.158;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.158;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.398;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.398;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;"></span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">html</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #C8CCD2;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.0139) solid #DEE1E6;box-sizing:border-box;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #FFFFFF;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  按鈕實驗室</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/counter.html</div></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.489;--fs:22;font-weight:700;"><div>按鈕實驗室</div></div>
+<div class="s rr" style="--x:7.2;--y:3.239;--w:0.9;--h:0.38;background:#EFEFEF;border:calc(var(--u)*0.0139) solid #767676;box-sizing:border-box;--r:0.04;"></div>
+<div class="t fz ac vm" style="--x:7.2;--y:3.239;--w:0.9;--h:0.38;--fs:10.5;"><div>按我</div></div>
+<div class="t fz vm" style="--x:8.3;--y:3.239;--w:3;--h:0.38;--fs:10;color:#6B7280;"><div>👆 按了……沒反應</div></div>
+<div class="s rr" style="--x:7.12;--y:3.189;--w:1.06;--h:0.48;border:calc(var(--u)*0.0243) dashed #E34F26;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fz ar" style="--x:6.58;--y:2.929;--w:1.6;--h:0.24;--fs:8.5;color:#E34F26;font-weight:700;"><div>可以按,但沒事發生</div></div>
+<div class="s rr" style="--x:0.6;--y:6.15;--w:12.1;--h:1;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.18;--w:11.7;--h:0.55;--fs:12;color:#2B2F38;font-weight:700;"><div>&lt;button&gt;按我&lt;/button&gt; 不在 form 裡,所以按了不會送出任何東西——它只是一個「看起來可以按」的元件。要讓它做事,得告訴它「被按的時候要做什麼」。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.75;--w:11.7;--h:0.38;--fs:9.5;color:#6B7280;"><div>A button outside a form submits nothing; it is just a clickable control. To make it do something, tell it what to do when clicked.</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>4</div></div>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.1181);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button><iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽" data-src="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;按鈕實驗室&lt;/title&gt;
+&lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;button&gt;按我&lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;"></iframe><button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;按鈕實驗室&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;button&gt;按我&lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+</div></div>
+<div class="sbar"><span>4 / 15</span><button type="button" onclick="present(3)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 1 步:一個什麼都不做的按鈕</p><p>Step 1: A Button That Does Nothing</p><p>STEP 1 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p>&lt;&gt;</p><p>counter.html</p><p>⧉</p><p>⌕</p><p>⑂</p><p>▷</p><p>⊞</p><p>⑂ main    ⓧ 0  ⚠ 0</p><p>Ln 4, Col 1    UTF-8    HTML</p><p>⋯ DOCTYPE、html、head 已折疊 ⋯</p><p>&lt;body&gt;</p><p>&lt;h1&gt;按鈕實驗室&lt;/h1&gt;</p><p>&lt;button&gt;按我&lt;/button&gt;</p><p>&lt;/body&gt;</p><p>&lt;/html&gt;</p><p>= 這一步新增/修改</p><p>▶</p><p>◍  按鈕實驗室</p><p>✕</p><p>←  →  ⟳</p><p>file:///C:/html/counter.html</p><p>按鈕實驗室</p><p>按我</p><p>👆 按了……沒反應</p><p>可以按,但沒事發生</p><p>&lt;button&gt;按我&lt;/button&gt; 不在 form 裡,所以按了不會送出任何東西——它只是一個「看起來可以按」的元件。要讓它做事,得告訴它「被按的時候要做什麼」。</p><p>A button outside a form submits nothing; it is just a clickable control. To make it do something, tell it what to do when clicked.</p><p class="note"><b>教師備註:</b>對照第 14 講:form 裡的 button 預設是 submit。</p></details>
+</section>
+<section class="slide" id="s5">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 2 步:onclick + alert:第一行 JavaScript</div></div>
+<div class="t fe" style="--x:0.6;--y:0.92;--w:9.5;--h:0.35;--fs:13;color:#E34F26;font-style:italic;"><div>Step 2: onclick + alert: Your First Line of JavaScript</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:18;"><div><span style="color:#AEB4C0;font-size:calc(var(--u)*0.1389);">STEP </span><span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">2</span><span style="color:#AEB4C0;font-size:calc(var(--u)*0.1389);"> / 7</span></div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="t fz" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #3C3C3C;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.0139) solid #252526;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #1E1E1E;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>counter.html</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.0139) solid #333333;box-sizing:border-box;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.0139) solid #007ACC;box-sizing:border-box;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 4, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.229;--fs:9.5;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.229;--fs:11;"><div><span style="color:#6A9955;">⋯ DOCTYPE、html、head 已折疊 ⋯</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.429;--w:0.4;--h:0.229;--fs:9.5;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.429;--w:5;--h:0.229;--fs:11;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.658;--w:0.4;--h:0.229;--fs:9.5;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.658;--w:5;--h:0.229;--fs:11;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">按鈕實驗室</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:1.02;--y:2.888;--w:5.68;--h:0.229;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:2.888;--w:0.06;--h:0.229;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.888;--w:0.4;--h:0.229;--fs:9.5;color:#C6C6C6;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.888;--w:5;--h:0.229;--fs:11;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">button</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">onclick</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;alert('嗨!你按到我了')&quot;</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">按我</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">button</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.117;--w:0.4;--h:0.229;--fs:9.5;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.117;--w:5;--h:0.229;--fs:11;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.346;--w:0.4;--h:0.229;--fs:9.5;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.346;--w:5;--h:0.229;--fs:11;"><div><span style="color:#D4D4D4;"></span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">html</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #C8CCD2;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.0139) solid #DEE1E6;box-sizing:border-box;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #FFFFFF;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  按鈕實驗室</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/counter.html</div></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.489;--fs:22;font-weight:700;"><div>按鈕實驗室</div></div>
+<div class="s rr" style="--x:7.2;--y:3.239;--w:0.9;--h:0.38;background:#EFEFEF;border:calc(var(--u)*0.0139) solid #767676;box-sizing:border-box;--r:0.04;"></div>
+<div class="t fz ac vm" style="--x:7.2;--y:3.239;--w:0.9;--h:0.38;--fs:10.5;"><div>按我</div></div>
+<div class="s" style="--x:8;--y:3.839;--w:3.4;--h:1.1;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #9CA3AF;box-sizing:border-box;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.1111) rgba(0,0,0,0.3);"></div>
+<div class="t fz" style="--x:8.15;--y:3.889;--w:3.1;--h:0.3;--fs:9;color:#6B7280;"><div>這個網頁顯示</div></div>
+<div class="t fz" style="--x:8.15;--y:4.189;--w:3.1;--h:0.35;--fs:11;"><div>嗨!你按到我了</div></div>
+<div class="s rr" style="--x:10.5;--y:4.559;--w:0.75;--h:0.3;background:#1A73E8;border:calc(var(--u)*0.0139) solid #1A73E8;box-sizing:border-box;--r:0.05;"></div>
+<div class="t fz ac vm" style="--x:10.5;--y:4.559;--w:0.75;--h:0.3;--fs:9;color:#FFFFFF;"><div>確定</div></div>
+<div class="s rr" style="--x:7.9;--y:3.739;--w:3.6;--h:1.3;border:calc(var(--u)*0.0243) dashed #E34F26;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fz ar" style="--x:9.9;--y:3.479;--w:1.6;--h:0.24;--fs:8.5;color:#E34F26;font-weight:700;"><div>按了跳出視窗</div></div>
+<div class="s rr" style="--x:0.6;--y:6.15;--w:12.1;--h:1;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.18;--w:11.7;--h:0.55;--fs:12;color:#2B2F38;font-weight:700;"><div>onclick=&quot;alert('嗨!你按到我了')&quot;:onclick 是事件屬性,值是一段 JavaScript;alert() 是 JS 內建的函式,把括號裡的字串顯示在對話框裡。按一下、跳出來——你寫的第一行 JavaScript。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.75;--w:11.7;--h:0.38;--fs:9.5;color:#6B7280;"><div>onclick is an event attribute whose value is JavaScript; alert() is a built-in function that shows its text in a dialog. Click, and it appears — your first line of JavaScript.</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>5</div></div>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.1181);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button><iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽" data-src="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;按鈕實驗室&lt;/title&gt;
+&lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;button onclick=&quot;alert(&#x27;嗨!你按到我了&#x27;)&quot;&gt;按我&lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;"></iframe><button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;按鈕實驗室&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;button onclick=&quot;alert(&#x27;嗨!你按到我了&#x27;)&quot;&gt;按我&lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+</div></div>
+<div class="sbar"><span>5 / 15</span><button type="button" onclick="present(4)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 2 步:onclick + alert:第一行 JavaScript</p><p>Step 2: onclick + alert: Your First Line of JavaScript</p><p>STEP 2 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p>&lt;&gt;</p><p>counter.html</p><p>⧉</p><p>⌕</p><p>⑂</p><p>▷</p><p>⊞</p><p>⑂ main    ⓧ 0  ⚠ 0</p><p>Ln 4, Col 1    UTF-8    HTML</p><p>⋯ DOCTYPE、html、head 已折疊 ⋯</p><p>&lt;body&gt;</p><p>&lt;h1&gt;按鈕實驗室&lt;/h1&gt;</p><p>&lt;button onclick=&quot;alert('嗨!你按到我了')&quot;&gt;按我&lt;/button&gt;</p><p>&lt;/body&gt;</p><p>&lt;/html&gt;</p><p>= 這一步新增/修改</p><p>▶</p><p>◍  按鈕實驗室</p><p>✕</p><p>←  →  ⟳</p><p>file:///C:/html/counter.html</p><p>按鈕實驗室</p><p>按我</p><p>這個網頁顯示</p><p>嗨!你按到我了</p><p>確定</p><p>按了跳出視窗</p><p>onclick=&quot;alert('嗨!你按到我了')&quot;:onclick 是事件屬性,值是一段 JavaScript;alert() 是 JS 內建的函式,把括號裡的字串顯示在對話框裡。按一下、跳出來——你寫的第一行 JavaScript。</p><p>onclick is an event attribute whose value is JavaScript; alert() is a built-in function that shows its text in a dialog. Click, and it appears — your first line of JavaScript.</p><p class="note"><b>教師備註:</b>注意引號:外層屬性用雙引號,裡面字串用單引號。</p></details>
+</section>
+<section class="slide" id="s6">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 3 步:改頁面上的文字</div></div>
+<div class="t fe" style="--x:0.6;--y:0.92;--w:9.5;--h:0.35;--fs:13;color:#E34F26;font-style:italic;"><div>Step 3: Change Text on the Page</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:18;"><div><span style="color:#AEB4C0;font-size:calc(var(--u)*0.1389);">STEP </span><span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">3</span><span style="color:#AEB4C0;font-size:calc(var(--u)*0.1389);"> / 7</span></div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="t fz" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #3C3C3C;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.0139) solid #252526;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #1E1E1E;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>counter.html</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.0139) solid #333333;box-sizing:border-box;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.0139) solid #007ACC;box-sizing:border-box;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 6, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#6A9955;">⋯ DOCTYPE、html、head 已折疊 ⋯</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.44;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.44;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.679;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.679;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">按鈕實驗室</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:1.02;--y:2.919;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:2.919;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.919;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.919;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">p</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">id</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;msg&quot;</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">還沒按過</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">p</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:1.02;--y:3.158;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:3.158;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.158;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.158;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">button</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">onclick</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;document.getElementById('msg')</span></div></div>
+<div class="s" style="--x:1.02;--y:3.398;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:3.398;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.398;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.398;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#CE9178;">          .textContent = '你按了!'&quot;</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">按我</span><span style="color:#D4D4D4;"></span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">button</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.638;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.638;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.877;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.877;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;"></span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">html</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #C8CCD2;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.0139) solid #DEE1E6;box-sizing:border-box;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #FFFFFF;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  按鈕實驗室</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/counter.html</div></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.489;--fs:22;font-weight:700;"><div>按鈕實驗室</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.239;--w:5.3;--h:0.4;--fs:12;"><div>你按了!</div></div>
+<div class="s rr" style="--x:7.2;--y:3.739;--w:0.9;--h:0.38;background:#EFEFEF;border:calc(var(--u)*0.0139) solid #767676;box-sizing:border-box;--r:0.04;"></div>
+<div class="t fz ac vm" style="--x:7.2;--y:3.739;--w:0.9;--h:0.38;--fs:10.5;"><div>按我</div></div>
+<div class="s rr" style="--x:7.12;--y:3.219;--w:5.46;--h:0.45;border:calc(var(--u)*0.0243) dashed #E34F26;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fz ar" style="--x:10.98;--y:2.959;--w:1.6;--h:0.24;--fs:8.5;color:#E34F26;font-weight:700;"><div>文字被改掉了</div></div>
+<div class="s rr" style="--x:0.6;--y:6.15;--w:12.1;--h:1;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.18;--w:11.7;--h:0.55;--fs:12;color:#2B2F38;font-weight:700;"><div>先給 p 一個 id=&quot;msg&quot;,再在 onclick 裡寫 document.getElementById('msg').textContent = '你按了!'。意思是:在文件裡找 id 是 msg 的元素,把它的文字內容改掉。這就是「JS 用 id 找元素」(第 12 講預告過)。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.75;--w:11.7;--h:0.38;--fs:9.5;color:#6B7280;"><div>Give the p an id, then in onclick: document.getElementById('msg').textContent = '你按了!' — find the element with that id and replace its text. This is JS finding elements by id.</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>6</div></div>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.1181);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button><iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽" data-src="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;按鈕實驗室&lt;/title&gt;
+&lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;
+    &lt;button onclick=&quot;document.getElementById(&#x27;msg&#x27;)
+          .textContent = &#x27;你按了!&#x27;&quot;&gt;按我&lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;"></iframe><button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;按鈕實驗室&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;
+    &lt;button onclick=&quot;document.getElementById(&#x27;msg&#x27;)
+          .textContent = &#x27;你按了!&#x27;&quot;&gt;按我&lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+</div></div>
+<div class="sbar"><span>6 / 15</span><button type="button" onclick="present(5)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 3 步:改頁面上的文字</p><p>Step 3: Change Text on the Page</p><p>STEP 3 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p>&lt;&gt;</p><p>counter.html</p><p>⧉</p><p>⌕</p><p>⑂</p><p>▷</p><p>⊞</p><p>⑂ main    ⓧ 0  ⚠ 0</p><p>Ln 6, Col 1    UTF-8    HTML</p><p>⋯ DOCTYPE、html、head 已折疊 ⋯</p><p>&lt;body&gt;</p><p>&lt;h1&gt;按鈕實驗室&lt;/h1&gt;</p><p>&lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;</p><p>&lt;button onclick=&quot;document.getElementById('msg')</p><p>.textContent = '你按了!'&quot;&gt;按我&lt;/button&gt;</p><p>&lt;/body&gt;</p><p>&lt;/html&gt;</p><p>= 這一步新增/修改</p><p>▶</p><p>◍  按鈕實驗室</p><p>✕</p><p>←  →  ⟳</p><p>file:///C:/html/counter.html</p><p>按鈕實驗室</p><p>你按了!</p><p>按我</p><p>文字被改掉了</p><p>先給 p 一個 id=&quot;msg&quot;,再在 onclick 裡寫 document.getElementById('msg').textContent = '你按了!'。意思是:在文件裡找 id 是 msg 的元素,把它的文字內容改掉。這就是「JS 用 id 找元素」(第 12 講預告過)。</p><p>Give the p an id, then in onclick: document.getElementById('msg').textContent = '你按了!' — find the element with that id and replace its text. This is JS finding elements by id.</p><p class="note"><b>教師備註:</b>document = 整份網頁;getElementById = 用 id 取得元素;textContent = 它的文字。</p></details>
+</section>
+<section class="slide" id="s7">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 4 步:按了會變回來嗎?</div></div>
+<div class="t fe" style="--x:0.6;--y:0.92;--w:9.5;--h:0.35;--fs:13;color:#E34F26;font-style:italic;"><div>Step 4: Does It Change Back?</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:18;"><div><span style="color:#AEB4C0;font-size:calc(var(--u)*0.1389);">STEP </span><span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">4</span><span style="color:#AEB4C0;font-size:calc(var(--u)*0.1389);"> / 7</span></div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="t fz" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #3C3C3C;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.0139) solid #252526;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #1E1E1E;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>counter.html</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.0139) solid #333333;box-sizing:border-box;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.0139) solid #007ACC;box-sizing:border-box;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 8, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#6A9955;">⋯ DOCTYPE、html、head 已折疊 ⋯</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.44;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.44;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.679;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.679;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">按鈕實驗室</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.919;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.919;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">p</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">id</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;msg&quot;</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">還沒按過</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">p</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.158;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.158;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">button</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">onclick</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;document.getElementById('msg')</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.398;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.398;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#CE9178;">          .textContent = '你按了!'&quot;</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">按我</span><span style="color:#D4D4D4;"></span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">button</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.638;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.638;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.877;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.877;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;"></span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">html</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #C8CCD2;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.0139) solid #DEE1E6;box-sizing:border-box;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #FFFFFF;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  按鈕實驗室</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/counter.html</div></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.489;--fs:22;font-weight:700;"><div>按鈕實驗室</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.239;--w:5.3;--h:0.4;--fs:12;"><div>你按了!</div></div>
+<div class="s rr" style="--x:7.2;--y:3.739;--w:0.9;--h:0.38;background:#EFEFEF;border:calc(var(--u)*0.0139) solid #767676;box-sizing:border-box;--r:0.04;"></div>
+<div class="t fz ac vm" style="--x:7.2;--y:3.739;--w:0.9;--h:0.38;--fs:10.5;"><div>按我</div></div>
+<div class="t fz" style="--x:7.2;--y:4.339;--w:5.3;--h:0.4;--fs:10.5;color:#E34F26;font-weight:700;"><div>按 F5 重新整理 →  又變回「還沒按過」</div></div>
+<div class="t fz" style="--x:7.2;--y:4.789;--w:5.3;--h:0.8;--fs:10.5;color:#2B2F38;"><div>JavaScript 改的是「瀏覽器記憶體裡的畫面」,<br>不是 HTML 檔案。檔案永遠是你打的那樣。</div></div>
+<div class="s rr" style="--x:0.6;--y:6.15;--w:12.1;--h:1;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.18;--w:11.7;--h:0.55;--fs:12;color:#2B2F38;font-weight:700;"><div>重要觀念:JS 改的是瀏覽器記憶體裡的「DOM」(網頁的即時版本),不是硬碟上的 .html 檔。按 F5 重新載入檔案,一切歸零。所以 JS 適合「互動」,不能拿來「儲存」——儲存要靠伺服器或第 27 講的 Web Storage。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.75;--w:11.7;--h:0.38;--fs:9.5;color:#6B7280;"><div>JavaScript changes the DOM — the live copy in memory — not the .html file. Refresh reloads the file and everything resets. JS is for interaction, not storage (that needs a server or Web Storage).</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>7</div></div>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.1181);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button><iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽" data-src="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;按鈕實驗室&lt;/title&gt;
+&lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;
+    &lt;button onclick=&quot;document.getElementById(&#x27;msg&#x27;)
+          .textContent = &#x27;你按了!&#x27;&quot;&gt;按我&lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;"></iframe><button class="cp" style="left:calc(var(--u)*5.25);top:calc(var(--u)*1.725);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;按鈕實驗室&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;
+    &lt;button onclick=&quot;document.getElementById(&#x27;msg&#x27;)
+          .textContent = &#x27;你按了!&#x27;&quot;&gt;按我&lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+</div></div>
+<div class="sbar"><span>7 / 15</span><button type="button" onclick="present(6)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 4 步:按了會變回來嗎?</p><p>Step 4: Does It Change Back?</p><p>STEP 4 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p>&lt;&gt;</p><p>counter.html</p><p>⧉</p><p>⌕</p><p>⑂</p><p>▷</p><p>⊞</p><p>⑂ main    ⓧ 0  ⚠ 0</p><p>Ln 8, Col 1    UTF-8    HTML</p><p>⋯ DOCTYPE、html、head 已折疊 ⋯</p><p>&lt;body&gt;</p><p>&lt;h1&gt;按鈕實驗室&lt;/h1&gt;</p><p>&lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;</p><p>&lt;button onclick=&quot;document.getElementById('msg')</p><p>.textContent = '你按了!'&quot;&gt;按我&lt;/button&gt;</p><p>&lt;/body&gt;</p><p>&lt;/html&gt;</p><p>▶</p><p>◍  按鈕實驗室</p><p>✕</p><p>←  →  ⟳</p><p>file:///C:/html/counter.html</p><p>按鈕實驗室</p><p>你按了!</p><p>按我</p><p>按 F5 重新整理 →  又變回「還沒按過」</p><p>JavaScript 改的是「瀏覽器記憶體裡的畫面」,<br>不是 HTML 檔案。檔案永遠是你打的那樣。</p><p>重要觀念:JS 改的是瀏覽器記憶體裡的「DOM」(網頁的即時版本),不是硬碟上的 .html 檔。按 F5 重新載入檔案,一切歸零。所以 JS 適合「互動」,不能拿來「儲存」——儲存要靠伺服器或第 27 講的 Web Storage。</p><p>JavaScript changes the DOM — the live copy in memory — not the .html file. Refresh reloads the file and everything resets. JS is for interaction, not storage (that needs a server or Web Storage).</p><p class="note"><b>教師備註:</b>F12 → Elements 看到的是 DOM(會變);檢視原始碼看到的是檔案(不變)。</p></details>
+</section>
+<section class="slide" id="s8">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 5 步:改樣式 .style</div></div>
+<div class="t fe" style="--x:0.6;--y:0.92;--w:9.5;--h:0.35;--fs:13;color:#E34F26;font-style:italic;"><div>Step 5: Change Style with .style</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:18;"><div><span style="color:#AEB4C0;font-size:calc(var(--u)*0.1389);">STEP </span><span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">5</span><span style="color:#AEB4C0;font-size:calc(var(--u)*0.1389);"> / 7</span></div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="t fz" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #3C3C3C;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.0139) solid #252526;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #1E1E1E;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>counter.html</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.0139) solid #333333;box-sizing:border-box;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.0139) solid #007ACC;box-sizing:border-box;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 6, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#6A9955;">⋯ DOCTYPE、html、head 已折疊 ⋯</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.44;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.44;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.679;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.679;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">按鈕實驗室</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.919;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.919;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">p</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">id</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;msg&quot;</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">還沒按過</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">p</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.158;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.158;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">button</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">onclick</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;document.getElementById('msg')</span></div></div>
+<div class="s" style="--x:1.02;--y:3.398;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:3.398;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.398;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.398;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#CE9178;">          .style.color = 'red'&quot;</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">變紅</span><span style="color:#D4D4D4;"></span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">button</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.638;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.638;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.877;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.877;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;"></span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">html</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #C8CCD2;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.0139) solid #DEE1E6;box-sizing:border-box;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #FFFFFF;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  按鈕實驗室</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/counter.html</div></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.489;--fs:22;font-weight:700;"><div>按鈕實驗室</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.239;--w:5.3;--h:0.4;--fs:12;color:#FF0000;"><div>還沒按過</div></div>
+<div class="s rr" style="--x:7.2;--y:3.739;--w:0.9;--h:0.38;background:#EFEFEF;border:calc(var(--u)*0.0139) solid #767676;box-sizing:border-box;--r:0.04;"></div>
+<div class="t fz ac vm" style="--x:7.2;--y:3.739;--w:0.9;--h:0.38;--fs:10.5;"><div>變紅</div></div>
+<div class="s rr" style="--x:7.12;--y:3.219;--w:5.46;--h:0.45;border:calc(var(--u)*0.0243) dashed #E34F26;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fz ar" style="--x:10.98;--y:2.959;--w:1.6;--h:0.24;--fs:8.5;color:#E34F26;font-weight:700;"><div>文字變紅</div></div>
+<div class="s rr" style="--x:0.6;--y:6.15;--w:12.1;--h:1;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.18;--w:11.7;--h:0.55;--fs:12;color:#2B2F38;font-weight:700;"><div>.style.color = 'red':元素的 style 屬性(第 07 講)也能用 JS 改。任何 CSS 屬性都可以:.style.fontSize = '30px'(注意:CSS 的 font-size 在 JS 裡寫成 fontSize,把連字號去掉、下一個字母大寫)。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.75;--w:11.7;--h:0.38;--fs:9.5;color:#6B7280;"><div>.style.color = 'red' edits the element's inline style from JS. Any CSS property works: .style.fontSize = '30px' (font-size becomes fontSize in JS).</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>8</div></div>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.1181);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button><iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽" data-src="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;按鈕實驗室&lt;/title&gt;
+&lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;
+    &lt;button onclick=&quot;document.getElementById(&#x27;msg&#x27;)
+          .style.color = &#x27;red&#x27;&quot;&gt;變紅&lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;"></iframe><button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;按鈕實驗室&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;
+    &lt;button onclick=&quot;document.getElementById(&#x27;msg&#x27;)
+          .style.color = &#x27;red&#x27;&quot;&gt;變紅&lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+</div></div>
+<div class="sbar"><span>8 / 15</span><button type="button" onclick="present(7)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 5 步:改樣式 .style</p><p>Step 5: Change Style with .style</p><p>STEP 5 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p>&lt;&gt;</p><p>counter.html</p><p>⧉</p><p>⌕</p><p>⑂</p><p>▷</p><p>⊞</p><p>⑂ main    ⓧ 0  ⚠ 0</p><p>Ln 6, Col 1    UTF-8    HTML</p><p>⋯ DOCTYPE、html、head 已折疊 ⋯</p><p>&lt;body&gt;</p><p>&lt;h1&gt;按鈕實驗室&lt;/h1&gt;</p><p>&lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;</p><p>&lt;button onclick=&quot;document.getElementById('msg')</p><p>.style.color = 'red'&quot;&gt;變紅&lt;/button&gt;</p><p>&lt;/body&gt;</p><p>&lt;/html&gt;</p><p>= 這一步新增/修改</p><p>▶</p><p>◍  按鈕實驗室</p><p>✕</p><p>←  →  ⟳</p><p>file:///C:/html/counter.html</p><p>按鈕實驗室</p><p>還沒按過</p><p>變紅</p><p>文字變紅</p><p>.style.color = 'red':元素的 style 屬性(第 07 講)也能用 JS 改。任何 CSS 屬性都可以:.style.fontSize = '30px'(注意:CSS 的 font-size 在 JS 裡寫成 fontSize,把連字號去掉、下一個字母大寫)。</p><p>.style.color = 'red' edits the element's inline style from JS. Any CSS property works: .style.fontSize = '30px' (font-size becomes fontSize in JS).</p></details>
+</section>
+<section class="slide" id="s9">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 6 步:把程式碼整理進 &lt;script&gt; 和 function</div></div>
+<div class="t fe" style="--x:0.6;--y:0.92;--w:9.5;--h:0.35;--fs:13;color:#E34F26;font-style:italic;"><div>Step 6: Tidy into &lt;script&gt; and a function</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:18;"><div><span style="color:#AEB4C0;font-size:calc(var(--u)*0.1389);">STEP </span><span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">6</span><span style="color:#AEB4C0;font-size:calc(var(--u)*0.1389);"> / 7</span></div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#D1D5DB;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="t fz" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #3C3C3C;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.0139) solid #252526;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #1E1E1E;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>counter.html</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.0139) solid #333333;box-sizing:border-box;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.0139) solid #007ACC;box-sizing:border-box;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 11, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#6A9955;">⋯ DOCTYPE、html、head 已折疊 ⋯</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.44;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.44;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.679;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.679;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">按鈕實驗室</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.919;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.919;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">p</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">id</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;msg&quot;</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">還沒按過</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">p</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:1.02;--y:3.158;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:3.158;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.158;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.158;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">button</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">onclick</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;sayHi()&quot;</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">按我</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">button</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:1.02;--y:3.398;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:3.398;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.398;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.398;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">script</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:1.02;--y:3.638;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:3.638;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.638;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.638;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">      </span><span style="color:#C4B5FD;">function</span><span style="color:#D4D4D4;"> </span><span style="color:#FBBF24;">sayHi</span><span style="color:#D4D4D4;">(</span><span style="color:#D4D4D4;">)</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">{</span></div></div>
+<div class="s" style="--x:1.02;--y:3.877;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:3.877;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.877;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.877;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">      </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">document</span><span style="color:#D4D4D4;">.</span><span style="color:#FBBF24;">getElementById</span><span style="color:#D4D4D4;">(</span><span style="color:#A5D6A7;">'msg'</span><span style="color:#D4D4D4;">)</span></div></div>
+<div class="s" style="--x:1.02;--y:4.117;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:4.117;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.117;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.117;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">      </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">.</span><span style="color:#D4D4D4;">textContent</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">=</span><span style="color:#D4D4D4;"> </span><span style="color:#A5D6A7;">'你按了!'</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="s" style="--x:1.02;--y:4.356;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:4.356;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.356;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.356;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">      </span><span style="color:#D4D4D4;">}</span></div></div>
+<div class="s" style="--x:1.02;--y:4.596;--w:5.68;--h:0.24;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:4.596;--w:0.06;--h:0.24;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.596;--w:0.4;--h:0.24;--fs:10;color:#C6C6C6;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.596;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">script</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.835;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.835;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.075;--w:0.4;--h:0.24;--fs:10;color:#858585;"><div>13</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.075;--w:5;--h:0.24;--fs:11.5;"><div><span style="color:#D4D4D4;"></span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">html</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #C8CCD2;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.0139) solid #DEE1E6;box-sizing:border-box;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #FFFFFF;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  按鈕實驗室</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/counter.html</div></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.489;--fs:22;font-weight:700;"><div>按鈕實驗室</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.239;--w:5.3;--h:0.4;--fs:12;"><div>你按了!</div></div>
+<div class="s rr" style="--x:7.2;--y:3.739;--w:0.9;--h:0.38;background:#EFEFEF;border:calc(var(--u)*0.0139) solid #767676;box-sizing:border-box;--r:0.04;"></div>
+<div class="t fz ac vm" style="--x:7.2;--y:3.739;--w:0.9;--h:0.38;--fs:10.5;"><div>按我</div></div>
+<div class="s rr" style="--x:7.12;--y:3.219;--w:5.46;--h:0.45;border:calc(var(--u)*0.0243) dashed #E34F26;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fz ar" style="--x:10.98;--y:2.959;--w:1.6;--h:0.24;--fs:8.5;color:#E34F26;font-weight:700;"><div>效果和第 3 步一樣</div></div>
+<div class="s rr" style="--x:0.6;--y:6.15;--w:12.1;--h:1;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.18;--w:11.7;--h:0.55;--fs:12;color:#2B2F38;font-weight:700;"><div>onclick 裡塞太多程式碼很難讀。把它搬進 &lt;script&gt; 裡,包成一個 function sayHi() { … },onclick 只寫 sayHi()。這和第 08 講把 style 搬進 &lt;style&gt; 是同一個道理:HTML 只留「觸發」,程式碼集中管理。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.75;--w:11.7;--h:0.38;--fs:9.5;color:#6B7280;"><div>Long onclick code is unreadable. Move it into &lt;script&gt; as function sayHi() { … } and call sayHi() from onclick — the same idea as moving CSS into &lt;style&gt;.</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>9</div></div>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.1181);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button><iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽" data-src="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;按鈕實驗室&lt;/title&gt;
+&lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;
+    &lt;button onclick=&quot;sayHi()&quot;&gt;按我&lt;/button&gt;
+    &lt;script&gt;
+      function sayHi() {
+        document.getElementById(&#x27;msg&#x27;)
+          .textContent = &#x27;你按了!&#x27;;
+      }
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;"></iframe><button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;按鈕實驗室&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;
+    &lt;button onclick=&quot;sayHi()&quot;&gt;按我&lt;/button&gt;
+    &lt;script&gt;
+      function sayHi() {
+        document.getElementById(&#x27;msg&#x27;)
+          .textContent = &#x27;你按了!&#x27;;
+      }
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+</div></div>
+<div class="sbar"><span>9 / 15</span><button type="button" onclick="present(8)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 6 步:把程式碼整理進 &lt;script&gt; 和 function</p><p>Step 6: Tidy into &lt;script&gt; and a function</p><p>STEP 6 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p>&lt;&gt;</p><p>counter.html</p><p>⧉</p><p>⌕</p><p>⑂</p><p>▷</p><p>⊞</p><p>⑂ main    ⓧ 0  ⚠ 0</p><p>Ln 11, Col 1    UTF-8    HTML</p><p>⋯ DOCTYPE、html、head 已折疊 ⋯</p><p>&lt;body&gt;</p><p>&lt;h1&gt;按鈕實驗室&lt;/h1&gt;</p><p>&lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;</p><p>&lt;button onclick=&quot;sayHi()&quot;&gt;按我&lt;/button&gt;</p><p>&lt;script&gt;</p><p>function sayHi() {</p><p>document.getElementById('msg')</p><p>.textContent = '你按了!';</p><p>}</p><p>&lt;/script&gt;</p><p>&lt;/body&gt;</p><p>&lt;/html&gt;</p><p>= 這一步新增/修改</p><p>▶</p><p>◍  按鈕實驗室</p><p>✕</p><p>←  →  ⟳</p><p>file:///C:/html/counter.html</p><p>按鈕實驗室</p><p>你按了!</p><p>按我</p><p>效果和第 3 步一樣</p><p>onclick 裡塞太多程式碼很難讀。把它搬進 &lt;script&gt; 裡,包成一個 function sayHi() { … },onclick 只寫 sayHi()。這和第 08 講把 style 搬進 &lt;style&gt; 是同一個道理:HTML 只留「觸發」,程式碼集中管理。</p><p>Long onclick code is unreadable. Move it into &lt;script&gt; as function sayHi() { … } and call sayHi() from onclick — the same idea as moving CSS into &lt;style&gt;.</p><p class="note"><b>教師備註:</b>script 放在 body 最後面,確保元素都載入了才執行。</p></details>
+</section>
+<section class="slide" id="s10">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.35;--w:9.5;--h:0.6;--fs:26;color:#1F2430;font-weight:700;"><div>第 7 步:記住狀態:計數器</div></div>
+<div class="t fe" style="--x:0.6;--y:0.92;--w:9.5;--h:0.35;--fs:13;color:#E34F26;font-style:italic;"><div>Step 7: Keep State: A Counter</div></div>
+<div class="s rr" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.1;"></div>
+<div class="t fe ac vm" style="--x:10.55;--y:0.45;--w:2.2;--h:0.55;--fs:18;"><div><span style="color:#AEB4C0;font-size:calc(var(--u)*0.1389);">STEP </span><span style="color:#E34F26;font-weight:700;font-size:calc(var(--u)*0.25);">7</span><span style="color:#AEB4C0;font-size:calc(var(--u)*0.1389);"> / 7</span></div></div>
+<div class="s ov" style="--x:10.55;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:10.864;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.179;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.493;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:11.807;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:12.121;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:12.436;--y:1.08;--w:0.12;--h:0.12;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t fz" style="--x:0.6;--y:1.35;--w:6.1;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>VS Code  ← 你打的程式碼</div></div>
+<div class="t fz" style="--x:6.95;--y:1.35;--w:5.8;--h:0.28;--fs:10;color:#6B7280;font-weight:700;"><div>瀏覽器  → 存檔、重新整理後看到的畫面</div></div>
+<div class="s rr" style="--x:0.6;--y:1.65;--w:6.1;--h:4.35;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #3C3C3C;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.65;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.0139) solid #252526;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #1E1E1E;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.65;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.65;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.65;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>counter.html</div></div>
+<div class="s" style="--x:0.6;--y:2.07;--w:0.42;--h:3.63;background:#333333;border:calc(var(--u)*0.0139) solid #333333;box-sizing:border-box;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.2;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.7;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.2;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:5.7;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.0139) solid #007ACC;box-sizing:border-box;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:5.7;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:5.7;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 11, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.2;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.2;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#6A9955;">⋯ DOCTYPE、html、head 已折疊 ⋯</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.419;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.419;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.638;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.638;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">按鈕實驗室</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.856;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.856;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">p</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">id</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;msg&quot;</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">還沒按過</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">p</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:1.02;--y:3.075;--w:5.68;--h:0.219;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:3.075;--w:0.06;--h:0.219;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.075;--w:0.4;--h:0.219;--fs:9;color:#C6C6C6;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.075;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">button</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">onclick</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;add()&quot;</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">+1</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">button</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.294;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.294;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">script</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:1.02;--y:3.513;--w:5.68;--h:0.219;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:3.513;--w:0.06;--h:0.219;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.513;--w:0.4;--h:0.219;--fs:9;color:#C6C6C6;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.513;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#D4D4D4;">      </span><span style="color:#C4B5FD;">let</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">count</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">=</span><span style="color:#D4D4D4;"> </span><span style="color:#F9A8D4;">0</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="s" style="--x:1.02;--y:3.731;--w:5.68;--h:0.219;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:3.731;--w:0.06;--h:0.219;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.731;--w:0.4;--h:0.219;--fs:9;color:#C6C6C6;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.731;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#D4D4D4;">      </span><span style="color:#C4B5FD;">function</span><span style="color:#D4D4D4;"> </span><span style="color:#FBBF24;">add</span><span style="color:#D4D4D4;">(</span><span style="color:#D4D4D4;">)</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">{</span></div></div>
+<div class="s" style="--x:1.02;--y:3.95;--w:5.68;--h:0.219;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:3.95;--w:0.06;--h:0.219;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.95;--w:0.4;--h:0.219;--fs:9;color:#C6C6C6;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.95;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#D4D4D4;">      </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">count</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">=</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">count</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">+</span><span style="color:#D4D4D4;"> </span><span style="color:#F9A8D4;">1</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.169;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.169;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#D4D4D4;">      </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">document</span><span style="color:#D4D4D4;">.</span><span style="color:#FBBF24;">getElementById</span><span style="color:#D4D4D4;">(</span><span style="color:#A5D6A7;">'msg'</span><span style="color:#D4D4D4;">)</span></div></div>
+<div class="s" style="--x:1.02;--y:4.388;--w:5.68;--h:0.219;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #3B3F2A;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.02;--y:4.388;--w:0.06;--h:0.219;background:#FBBF24;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.388;--w:0.4;--h:0.219;--fs:9;color:#C6C6C6;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.388;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#D4D4D4;">      </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">.</span><span style="color:#D4D4D4;">textContent</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">=</span><span style="color:#D4D4D4;"> </span><span style="color:#A5D6A7;">'按了 '</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">+</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">count</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">+</span><span style="color:#D4D4D4;"> </span><span style="color:#A5D6A7;">' 次'</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.606;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.606;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#D4D4D4;">      </span><span style="color:#D4D4D4;">}</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.825;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>13</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.825;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">script</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.044;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>14</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.044;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.263;--w:0.4;--h:0.219;--fs:9;color:#858585;"><div>15</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.263;--w:5;--h:0.219;--fs:10.5;"><div><span style="color:#D4D4D4;"></span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">html</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s" style="--x:5.15;--y:1.73;--w:0.16;--h:0.26;background:#3B3F2A;border:calc(var(--u)*0.0139) solid #FBBF24;box-sizing:border-box;"></div>
+<div class="t ns fz vm" style="--x:5.35;--y:1.73;--w:1.3;--h:0.26;--fs:8;color:#C6C6C6;"><div>= 這一步新增/修改</div></div>
+<div class="t fe ac vm" style="--x:6.68;--y:3.4;--w:0.3;--h:0.5;--fs:14;color:#E34F26;"><div>▶</div></div>
+<div class="s rr" style="--x:6.95;--y:1.65;--w:5.8;--h:4.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #C8CCD2;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:6.95;--y:1.65;--w:5.8;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.0139) solid #DEE1E6;box-sizing:border-box;"></div>
+<div class="s rr" style="--x:7.1;--y:1.72;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #FFFFFF;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.2;--y:1.72;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  按鈕實驗室</div></div>
+<div class="t fe vm" style="--x:9.2;--y:1.72;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:6.95;--y:2.07;--w:5.8;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;"></div>
+<div class="t fe vm" style="--x:7.07;--y:2.07;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:7.95;--y:2.13;--w:4.65;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.1;--y:2.13;--w:4.4;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/counter.html</div></div>
+<div class="t ft vm" style="--x:7.2;--y:2.7;--w:5.3;--h:0.489;--fs:22;font-weight:700;"><div>按鈕實驗室</div></div>
+<div class="t ft vm" style="--x:7.2;--y:3.239;--w:5.3;--h:0.4;--fs:12;"><div>按了 3 次</div></div>
+<div class="s rr" style="--x:7.2;--y:3.739;--w:0.7;--h:0.38;background:#EFEFEF;border:calc(var(--u)*0.0139) solid #767676;box-sizing:border-box;--r:0.04;"></div>
+<div class="t fz ac vm" style="--x:7.2;--y:3.739;--w:0.7;--h:0.38;--fs:10.5;"><div>+1</div></div>
+<div class="t fz vm" style="--x:8.1;--y:3.739;--w:3;--h:0.38;--fs:10;color:#6B7280;"><div>👆 每按一次數字 +1</div></div>
+<div class="s rr" style="--x:7.12;--y:3.219;--w:5.46;--h:0.45;border:calc(var(--u)*0.0243) dashed #E34F26;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fz ar" style="--x:10.98;--y:2.959;--w:1.6;--h:0.24;--fs:8.5;color:#E34F26;font-weight:700;"><div>會累加</div></div>
+<div class="s rr" style="--x:0.6;--y:6.15;--w:12.1;--h:1;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fz" style="--x:0.8;--y:6.18;--w:11.7;--h:0.55;--fs:12;color:#2B2F38;font-weight:700;"><div>let count = 0 宣告一個變數記住次數;每次 add() 被呼叫就 +1,再把「按了 N 次」寫回 p。變數活在記憶體裡,所以連按會累加;F5 之後歸零(第 4 步的觀念)。這是一個完整的小程式:狀態 + 事件 + 更新畫面。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.75;--w:11.7;--h:0.38;--fs:9.5;color:#6B7280;"><div>let count = 0 declares a variable; each add() adds one and writes '按了 N 次' back. The variable lives in memory, so clicks accumulate; refresh resets it. State + event + render: a complete tiny program.</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>10</div></div>
+<button class="lv" style="left:calc(var(--u)*11.18);top:calc(var(--u)*1.51);width:calc(var(--u)*1.45);height:calc(var(--u)*0.3);font-size:calc(var(--u)*0.1181);" type="button" onclick="toggleLive(this)">▶ 即時預覽 LIVE</button><iframe class="lf" style="left:calc(var(--u)*6.97);top:calc(var(--u)*2.49);width:calc(var(--u)*5.76);height:calc(var(--u)*3.49);" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin" title="即時預覽" data-src="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;按鈕實驗室&lt;/title&gt;
+&lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;
+    &lt;button onclick=&quot;add()&quot;&gt;+1&lt;/button&gt;
+    &lt;script&gt;
+      let count = 0;
+      function add() {
+        count = count + 1;
+        document.getElementById(&#x27;msg&#x27;)
+          .textContent = &#x27;按了 &#x27; + count + &#x27; 次&#x27;;
+      }
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;"></iframe><button class="cp" style="left:calc(var(--u)*5.35);top:calc(var(--u)*1.34);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;按鈕實驗室&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;
+    &lt;button onclick=&quot;add()&quot;&gt;+1&lt;/button&gt;
+    &lt;script&gt;
+      let count = 0;
+      function add() {
+        count = count + 1;
+        document.getElementById(&#x27;msg&#x27;)
+          .textContent = &#x27;按了 &#x27; + count + &#x27; 次&#x27;;
+      }
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+</div></div>
+<div class="sbar"><span>10 / 15</span><button type="button" onclick="present(9)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>第 7 步:記住狀態:計數器</p><p>Step 7: Keep State: A Counter</p><p>STEP 7 / 7</p><p>VS Code  ← 你打的程式碼</p><p>瀏覽器  → 存檔、重新整理後看到的畫面</p><p>&lt;&gt;</p><p>counter.html</p><p>⧉</p><p>⌕</p><p>⑂</p><p>▷</p><p>⊞</p><p>⑂ main    ⓧ 0  ⚠ 0</p><p>Ln 11, Col 1    UTF-8    HTML</p><p>⋯ DOCTYPE、html、head 已折疊 ⋯</p><p>&lt;body&gt;</p><p>&lt;h1&gt;按鈕實驗室&lt;/h1&gt;</p><p>&lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;</p><p>&lt;button onclick=&quot;add()&quot;&gt;+1&lt;/button&gt;</p><p>&lt;script&gt;</p><p>let count = 0;</p><p>function add() {</p><p>count = count + 1;</p><p>document.getElementById('msg')</p><p>.textContent = '按了 ' + count + ' 次';</p><p>}</p><p>&lt;/script&gt;</p><p>&lt;/body&gt;</p><p>&lt;/html&gt;</p><p>= 這一步新增/修改</p><p>▶</p><p>◍  按鈕實驗室</p><p>✕</p><p>←  →  ⟳</p><p>file:///C:/html/counter.html</p><p>按鈕實驗室</p><p>按了 3 次</p><p>+1</p><p>👆 每按一次數字 +1</p><p>會累加</p><p>let count = 0 宣告一個變數記住次數;每次 add() 被呼叫就 +1,再把「按了 N 次」寫回 p。變數活在記憶體裡,所以連按會累加;F5 之後歸零(第 4 步的觀念)。這是一個完整的小程式:狀態 + 事件 + 更新畫面。</p><p>let count = 0 declares a variable; each add() adds one and writes '按了 N 次' back. The variable lives in memory, so clicks accumulate; refresh resets it. State + event + render: a complete tiny program.</p><p class="note"><b>教師備註:</b>字串相接用 +:'按了 ' + count + ' 次'。</p></details>
+</section>
+<section class="slide" id="s11">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>原理:script 放哪裡?</div></div>
+<div class="t fe" style="--x:0.6;--y:1.15;--w:12;--h:0.45;--fs:18;color:#E34F26;font-style:italic;"><div>Where Does script Go?</div></div>
+<div class="t fz" style="--x:0.6;--y:1.8;--w:12.1;--h:0.62;--fs:12.5;color:#2B2F38;font-weight:700;"><div>和 CSS 一樣,JavaScript 有三種放法:行內(onclick)、內部(&lt;script&gt;)、外部(.js 檔 + src)。位置也重要:放在 body 最後,元素才都已經存在。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.45;--w:12.1;--h:0.4;--fs:9.5;color:#6B7280;"><div>Like CSS, JavaScript can be inline (onclick), internal (&lt;script&gt;) or external (.js with src). Place it at the end of body so elements exist before the code runs.</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>11</div></div>
+<div class="s rr" style="--x:0.6;--y:3.05;--w:3.9;--h:1.9;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #F4F5F7;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fm vm" style="--x:0.8;--y:3.12;--w:3.5;--h:0.5;--fs:12;color:#E34F26;font-weight:700;"><div>行內 onclick=&quot;…&quot;</div></div>
+<div class="t fz" style="--x:0.8;--y:3.65;--w:3.5;--h:0.6;--fs:11;color:#2B2F38;"><div>只做一件小事、教學示範</div></div>
+<div class="s rr" style="--x:0.8;--y:4.4;--w:1.6;--h:0.36;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fz ac vm" style="--x:0.8;--y:4.4;--w:1.6;--h:0.36;--fs:9.5;color:#FFFFFF;font-weight:700;"><div>本講 Step 2–5</div></div>
+<div class="s rr" style="--x:4.7;--y:3.05;--w:3.9;--h:1.9;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #F4F5F7;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fm vm" style="--x:4.9;--y:3.12;--w:3.5;--h:0.5;--fs:12;color:#0EA5E9;font-weight:700;"><div>內部 &lt;script&gt; 在 body 最後</div></div>
+<div class="t fz" style="--x:4.9;--y:3.65;--w:3.5;--h:0.6;--fs:11;color:#2B2F38;"><div>單頁、練習</div></div>
+<div class="s rr" style="--x:4.9;--y:4.4;--w:1.6;--h:0.36;background:#0EA5E9;border:calc(var(--u)*0.0139) solid #0EA5E9;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fz ac vm" style="--x:4.9;--y:4.4;--w:1.6;--h:0.36;--fs:9.5;color:#FFFFFF;font-weight:700;"><div>本講 Step 6–7</div></div>
+<div class="s rr" style="--x:8.8;--y:3.05;--w:3.9;--h:1.9;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fm vm" style="--x:9;--y:3.12;--w:3.5;--h:0.5;--fs:12;color:#16A34A;font-weight:700;"><div>外部 &lt;script src=&quot;app.js&quot;&gt;</div></div>
+<div class="t fz" style="--x:9;--y:3.65;--w:3.5;--h:0.6;--fs:11;color:#2B2F38;"><div>正式專案;多頁共用;可快取</div></div>
+<div class="s rr" style="--x:9;--y:4.4;--w:1.6;--h:0.36;background:#16A34A;border:calc(var(--u)*0.0139) solid #16A34A;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fz ac vm" style="--x:9;--y:4.4;--w:1.6;--h:0.36;--fs:9.5;color:#FFFFFF;font-weight:700;"><div>正式做法</div></div>
+<div class="s rr" style="--x:0.6;--y:5.1;--w:12.1;--h:0.9;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #F4F5F7;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fz vm" style="--x:0.8;--y:5.15;--w:11.7;--h:0.8;--fs:11;color:#2B2F38;"><div>為什麼放最後?瀏覽器由上往下讀:如果 script 在 &lt;p id=&quot;msg&quot;&gt; 之前執行,getElementById 會找不到東西(null)。放在 body 最後,或在 script 上加 defer,就不會有這個問題。</div></div>
+<div class="s rr" style="--x:0.6;--y:6.15;--w:12.1;--h:0.95;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fz vm" style="--x:0.8;--y:6.2;--w:11.7;--h:0.5;--fs:12;color:#2B2F38;font-weight:700;"><div>本課程到這裡為止:能讓按鈕做事就夠了。變數、判斷、迴圈、事件監聽,留給 JavaScript 課程。</div></div>
+<div class="t fe" style="--x:0.8;--y:6.7;--w:11.7;--h:0.3;--fs:9.5;color:#6B7280;"><div>This is as far as this course goes; variables, conditions, loops and listeners belong to a JavaScript course.</div></div>
+</div></div>
+<div class="sbar"><span>11 / 15</span><button type="button" onclick="present(10)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>原理:script 放哪裡?</p><p>Where Does script Go?</p><p>和 CSS 一樣,JavaScript 有三種放法:行內(onclick)、內部(&lt;script&gt;)、外部(.js 檔 + src)。位置也重要:放在 body 最後,元素才都已經存在。</p><p>Like CSS, JavaScript can be inline (onclick), internal (&lt;script&gt;) or external (.js with src). Place it at the end of body so elements exist before the code runs.</p><p>行內 onclick=&quot;…&quot;</p><p>只做一件小事、教學示範</p><p>本講 Step 2–5</p><p>內部 &lt;script&gt; 在 body 最後</p><p>單頁、練習</p><p>本講 Step 6–7</p><p>外部 &lt;script src=&quot;app.js&quot;&gt;</p><p>正式專案;多頁共用;可快取</p><p>正式做法</p><p>為什麼放最後?瀏覽器由上往下讀:如果 script 在 &lt;p id=&quot;msg&quot;&gt; 之前執行,getElementById 會找不到東西(null)。放在 body 最後,或在 script 上加 defer,就不會有這個問題。</p><p>本課程到這裡為止:能讓按鈕做事就夠了。變數、判斷、迴圈、事件監聽,留給 JavaScript 課程。</p><p>This is as far as this course goes; variables, conditions, loops and listeners belong to a JavaScript course.</p><p class="note"><b>教師備註:</b>對照第 08 講。</p></details>
+</section>
+<section class="slide" id="s12">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>完成!會計數的按鈕</div></div>
+<div class="t fe" style="--x:0.6;--y:1.15;--w:12;--h:0.45;--fs:18;color:#E34F26;font-style:italic;"><div>Done! A Counting Button</div></div>
+<div class="s rr" style="--x:0.6;--y:1.75;--w:6.1;--h:4.9;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #3C3C3C;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.3);"></div>
+<div class="s" style="--x:0.6;--y:1.75;--w:6.1;--h:0.42;background:#252526;border:calc(var(--u)*0.0139) solid #252526;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.75;--w:1.75;--h:0.42;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #1E1E1E;box-sizing:border-box;"></div>
+<div class="s" style="--x:1.15;--y:1.75;--w:1.75;--h:0.04;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t ns fm vm" style="--x:1.22;--y:1.75;--w:0.35;--h:0.42;--fs:9;color:#E34F26;font-weight:700;"><div>&lt;&gt;</div></div>
+<div class="t ns fe vm" style="--x:1.57;--y:1.75;--w:1.3;--h:0.42;--fs:10;color:#FFFFFF;"><div>counter.html</div></div>
+<div class="s" style="--x:0.6;--y:2.17;--w:0.42;--h:4.18;background:#333333;border:calc(var(--u)*0.0139) solid #333333;box-sizing:border-box;"></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.3;--w:0.42;--h:0.4;--fs:13;color:#FFFFFF;"><div>⧉</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:2.8;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⌕</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.3;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⑂</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:3.8;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>▷</div></div>
+<div class="t ns fe ac vm" style="--x:0.6;--y:4.3;--w:0.42;--h:0.4;--fs:13;color:#858585;"><div>⊞</div></div>
+<div class="s" style="--x:0.6;--y:6.35;--w:6.1;--h:0.3;background:#007ACC;border:calc(var(--u)*0.0139) solid #007ACC;box-sizing:border-box;"></div>
+<div class="t ns fe vm" style="--x:0.75;--y:6.35;--w:3;--h:0.3;--fs:8;color:#FFFFFF;"><div>⑂ main    ⓧ 0  ⚠ 0</div></div>
+<div class="t ns fe ar vm" style="--x:3.5;--y:6.35;--w:3.05;--h:0.3;--fs:8;color:#FFFFFF;"><div>Ln 15, Col 1    UTF-8    HTML</div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.3;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>1</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.3;--w:5;--h:0.208;--fs:10;"><div><span style="color:#6A9955;">⋯ DOCTYPE、html、head 已折疊 ⋯</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.508;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>2</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.508;--w:5;--h:0.208;--fs:10;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.717;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>3</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.717;--w:5;--h:0.208;--fs:10;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">按鈕實驗室</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">h1</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:2.925;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>4</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:2.925;--w:5;--h:0.208;--fs:10;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">p</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">id</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;msg&quot;</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">還沒按過</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">p</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.133;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>5</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.133;--w:5;--h:0.208;--fs:10;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">button</span><span style="color:#D4D4D4;"> </span><span style="color:#9CDCFE;">onclick</span><span style="color:#D4D4D4;">=</span><span style="color:#CE9178;">&quot;add()&quot;</span><span style="color:#808080;">&gt;</span><span style="color:#D4D4D4;">+1</span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">button</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.342;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>6</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.342;--w:5;--h:0.208;--fs:10;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;</span><span style="color:#569CD6;">script</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.55;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>7</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.55;--w:5;--h:0.208;--fs:10;"><div><span style="color:#D4D4D4;">      </span><span style="color:#C4B5FD;">let</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">count</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">=</span><span style="color:#D4D4D4;"> </span><span style="color:#F9A8D4;">0</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.758;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>8</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.758;--w:5;--h:0.208;--fs:10;"><div><span style="color:#D4D4D4;">      </span><span style="color:#C4B5FD;">function</span><span style="color:#D4D4D4;"> </span><span style="color:#FBBF24;">add</span><span style="color:#D4D4D4;">(</span><span style="color:#D4D4D4;">)</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">{</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:3.967;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>9</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:3.967;--w:5;--h:0.208;--fs:10;"><div><span style="color:#D4D4D4;">      </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">count</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">=</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">count</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">+</span><span style="color:#D4D4D4;"> </span><span style="color:#F9A8D4;">1</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.175;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>10</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.175;--w:5;--h:0.208;--fs:10;"><div><span style="color:#D4D4D4;">      </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">document</span><span style="color:#D4D4D4;">.</span><span style="color:#FBBF24;">getElementById</span><span style="color:#D4D4D4;">(</span><span style="color:#A5D6A7;">'msg'</span><span style="color:#D4D4D4;">)</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.383;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>11</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.383;--w:5;--h:0.208;--fs:10;"><div><span style="color:#D4D4D4;">      </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">.</span><span style="color:#D4D4D4;">textContent</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">=</span><span style="color:#D4D4D4;"> </span><span style="color:#A5D6A7;">'按了 '</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">+</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">count</span><span style="color:#D4D4D4;"> </span><span style="color:#D4D4D4;">+</span><span style="color:#D4D4D4;"> </span><span style="color:#A5D6A7;">' 次'</span><span style="color:#D4D4D4;">;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.592;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>12</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.592;--w:5;--h:0.208;--fs:10;"><div><span style="color:#D4D4D4;">      </span><span style="color:#D4D4D4;">}</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:4.8;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>13</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:4.8;--w:5;--h:0.208;--fs:10;"><div><span style="color:#D4D4D4;">    </span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">script</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.008;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>14</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.008;--w:5;--h:0.208;--fs:10;"><div><span style="color:#D4D4D4;">  </span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">body</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="t ns fm ar vm" style="--x:1.1;--y:5.217;--w:0.4;--h:0.208;--fs:8.5;color:#858585;"><div>15</div></div>
+<div class="t fm vm nw" style="--x:1.58;--y:5.217;--w:5;--h:0.208;--fs:10;"><div><span style="color:#D4D4D4;"></span><span style="color:#808080;">&lt;/</span><span style="color:#569CD6;">html</span><span style="color:#808080;">&gt;</span></div></div>
+<div class="s rr" style="--x:7.1;--y:1.75;--w:5.6;--h:4.9;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #C8CCD2;box-sizing:border-box;--r:0.08;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.18);"></div>
+<div class="s" style="--x:7.1;--y:1.75;--w:5.6;--h:0.42;background:#DEE1E6;border:calc(var(--u)*0.0139) solid #DEE1E6;box-sizing:border-box;"></div>
+<div class="s rr" style="--x:7.25;--y:1.82;--w:2.4;--h:0.35;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #FFFFFF;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fz vm" style="--x:7.35;--y:1.82;--w:2.2;--h:0.35;--fs:9;color:#2B2F38;"><div>◍  按鈕實驗室</div></div>
+<div class="t fe vm" style="--x:9.35;--y:1.82;--w:0.25;--h:0.35;--fs:8;color:#6B7280;"><div>✕</div></div>
+<div class="s" style="--x:7.1;--y:2.17;--w:5.6;--h:0.4;background:#F1F3F4;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;"></div>
+<div class="t fe vm" style="--x:7.22;--y:2.17;--w:0.9;--h:0.4;--fs:10;color:#6B7280;"><div>←  →  ⟳</div></div>
+<div class="s rr" style="--x:8.1;--y:2.23;--w:4.45;--h:0.28;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #E0E0E0;box-sizing:border-box;--r:0.14;"></div>
+<div class="t fe vm" style="--x:8.25;--y:2.23;--w:4.2;--h:0.28;--fs:8;color:#6B7280;"><div>file:///C:/html/counter.html</div></div>
+<div class="t ft vm" style="--x:7.35;--y:2.8;--w:5.1;--h:0.489;--fs:22;font-weight:700;"><div>按鈕實驗室</div></div>
+<div class="t ft vm" style="--x:7.35;--y:3.339;--w:5.1;--h:0.4;--fs:12;"><div>按了 3 次</div></div>
+<div class="s rr" style="--x:7.35;--y:3.839;--w:0.7;--h:0.38;background:#EFEFEF;border:calc(var(--u)*0.0139) solid #767676;box-sizing:border-box;--r:0.04;"></div>
+<div class="t fz ac vm" style="--x:7.35;--y:3.839;--w:0.7;--h:0.38;--fs:10.5;"><div>+1</div></div>
+<div class="t fz" style="--x:0.6;--y:6.8;--w:12.1;--h:0.4;--fs:10.5;color:#6B7280;"><div>HTML(p、button)+ JS(變數、函式、事件)。改文字、改樣式、記狀態,三件事都會了。</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>12</div></div>
+<button class="cp" style="left:calc(var(--u)*5.25);top:calc(var(--u)*1.825);width:calc(var(--u)*1.35);height:calc(var(--u)*0.27);font-size:calc(var(--u)*0.118);" type="button" title="複製這段程式碼(不含行號)" data-label="⧉ 複製程式碼" data-code="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;按鈕實驗室&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;按鈕實驗室&lt;/h1&gt;
+    &lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;
+    &lt;button onclick=&quot;add()&quot;&gt;+1&lt;/button&gt;
+    &lt;script&gt;
+      let count = 0;
+      function add() {
+        count = count + 1;
+        document.getElementById(&#x27;msg&#x27;)
+          .textContent = &#x27;按了 &#x27; + count + &#x27; 次&#x27;;
+      }
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;" onclick="copyCode(this)">⧉ 複製程式碼</button>
+</div></div>
+<div class="sbar"><span>12 / 15</span><button type="button" onclick="present(11)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>完成!會計數的按鈕</p><p>Done! A Counting Button</p><p>&lt;&gt;</p><p>counter.html</p><p>⧉</p><p>⌕</p><p>⑂</p><p>▷</p><p>⊞</p><p>⑂ main    ⓧ 0  ⚠ 0</p><p>Ln 15, Col 1    UTF-8    HTML</p><p>⋯ DOCTYPE、html、head 已折疊 ⋯</p><p>&lt;body&gt;</p><p>&lt;h1&gt;按鈕實驗室&lt;/h1&gt;</p><p>&lt;p id=&quot;msg&quot;&gt;還沒按過&lt;/p&gt;</p><p>&lt;button onclick=&quot;add()&quot;&gt;+1&lt;/button&gt;</p><p>&lt;script&gt;</p><p>let count = 0;</p><p>function add() {</p><p>count = count + 1;</p><p>document.getElementById('msg')</p><p>.textContent = '按了 ' + count + ' 次';</p><p>}</p><p>&lt;/script&gt;</p><p>&lt;/body&gt;</p><p>&lt;/html&gt;</p><p>◍  按鈕實驗室</p><p>✕</p><p>←  →  ⟳</p><p>file:///C:/html/counter.html</p><p>按鈕實驗室</p><p>按了 3 次</p><p>+1</p><p>HTML(p、button)+ JS(變數、函式、事件)。改文字、改樣式、記狀態,三件事都會了。</p><p class="note"><b>教師備註:</b>完成頁。</p></details>
+</section>
+<section class="slide" id="s13">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>原理:三個最常見的錯誤</div></div>
+<div class="t fe" style="--x:0.6;--y:1.15;--w:12;--h:0.45;--fs:18;color:#E34F26;font-style:italic;"><div>Three Common Mistakes</div></div>
+<div class="t fz" style="--x:0.6;--y:1.8;--w:12.1;--h:0.62;--fs:12.5;color:#2B2F38;font-weight:700;"><div>JS 出錯不會顯示在畫面上,要開 F12 → Console 看紅字。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.45;--w:12.1;--h:0.4;--fs:9.5;color:#6B7280;"><div>JS errors never show on the page — open DevTools → Console.</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>13</div></div>
+<div class="s rr" style="--x:0.6;--y:3.05;--w:12.1;--h:1.2;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="s ov" style="--x:0.8;--y:3.37;--w:0.55;--h:0.55;background:#DC2626;border:calc(var(--u)*0.0139) solid #DC2626;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:0.8;--y:3.37;--w:0.55;--h:0.55;--fs:15;color:#FFFFFF;font-weight:700;"><div>1</div></div>
+<div class="t fz vm" style="--x:1.55;--y:3.15;--w:3.4;--h:0.45;--fs:14;color:#1F2430;font-weight:700;"><div>引號打架</div></div>
+<div class="t fe" style="--x:1.55;--y:3.57;--w:3.4;--h:0.3;--fs:9.5;color:#6B7280;"><div>Quote clash</div></div>
+<div class="s rr" style="--x:5.1;--y:3.2;--w:4.5;--h:0.9;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #1E1E1E;box-sizing:border-box;--r:0.06;"></div>
+<div class="t ns fm vm" style="--x:5.25;--y:3.2;--w:4.3;--h:0.9;--fs:9.5;"><div><span style="color:#F87171;">onclick=&quot;alert(&quot;嗨&quot;)&quot;</span><br><span style="color:#6A9955;">  ← 裡面改用單引號:alert('嗨')</span></div></div>
+<div class="t fz vm" style="--x:9.8;--y:3.2;--w:2.8;--h:0.5;--fs:11;color:#2B2F38;font-weight:700;"><div>屬性在第二個雙引號就結束了。</div></div>
+<div class="t fe" style="--x:9.8;--y:3.7;--w:2.8;--h:0.4;--fs:9;color:#6B7280;"><div>The attribute ends early.</div></div>
+<div class="s rr" style="--x:0.6;--y:4.37;--w:12.1;--h:1.2;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #F4F5F7;box-sizing:border-box;--r:0.12;"></div>
+<div class="s ov" style="--x:0.8;--y:4.69;--w:0.55;--h:0.55;background:#DC2626;border:calc(var(--u)*0.0139) solid #DC2626;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:0.8;--y:4.69;--w:0.55;--h:0.55;--fs:15;color:#FFFFFF;font-weight:700;"><div>2</div></div>
+<div class="t fz vm" style="--x:1.55;--y:4.47;--w:3.4;--h:0.45;--fs:14;color:#1F2430;font-weight:700;"><div>大小寫</div></div>
+<div class="t fe" style="--x:1.55;--y:4.89;--w:3.4;--h:0.3;--fs:9.5;color:#6B7280;"><div>Case</div></div>
+<div class="s rr" style="--x:5.1;--y:4.52;--w:4.5;--h:0.9;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #1E1E1E;box-sizing:border-box;--r:0.06;"></div>
+<div class="t ns fm vm" style="--x:5.25;--y:4.52;--w:4.3;--h:0.9;--fs:9.5;"><div><span style="color:#F87171;">document.getElementByID('msg')</span><br><span style="color:#6A9955;">  ← 是 getElementById(d 小寫)</span></div></div>
+<div class="t fz vm" style="--x:9.8;--y:4.52;--w:2.8;--h:0.5;--fs:11;color:#2B2F38;font-weight:700;"><div>Console:is not a function。</div></div>
+<div class="t fe" style="--x:9.8;--y:5.02;--w:2.8;--h:0.4;--fs:9;color:#6B7280;"><div>'is not a function'.</div></div>
+<div class="s rr" style="--x:0.6;--y:5.69;--w:12.1;--h:1.2;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #F4F5F7;box-sizing:border-box;--r:0.12;"></div>
+<div class="s ov" style="--x:0.8;--y:6.01;--w:0.55;--h:0.55;background:#DC2626;border:calc(var(--u)*0.0139) solid #DC2626;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:0.8;--y:6.01;--w:0.55;--h:0.55;--fs:15;color:#FFFFFF;font-weight:700;"><div>3</div></div>
+<div class="t fz vm" style="--x:1.55;--y:5.79;--w:3.4;--h:0.45;--fs:14;color:#1F2430;font-weight:700;"><div>script 放在元素前面</div></div>
+<div class="t fe" style="--x:1.55;--y:6.21;--w:3.4;--h:0.3;--fs:9.5;color:#6B7280;"><div>Script before the element</div></div>
+<div class="s rr" style="--x:5.1;--y:5.84;--w:4.5;--h:0.9;background:#1E1E1E;border:calc(var(--u)*0.0139) solid #1E1E1E;box-sizing:border-box;--r:0.06;"></div>
+<div class="t ns fm vm" style="--x:5.25;--y:5.84;--w:4.3;--h:0.9;--fs:9.5;"><div><span style="color:#F87171;">&lt;script&gt;…getElementById('msg')…&lt;/script&gt;</span><br><span style="color:#6A9955;">&lt;p id=&quot;msg&quot;&gt;  ← 執行時 p 還不存在</span></div></div>
+<div class="t fz vm" style="--x:9.8;--y:5.84;--w:2.8;--h:0.5;--fs:11;color:#2B2F38;font-weight:700;"><div>Console:null。</div></div>
+<div class="t fe" style="--x:9.8;--y:6.34;--w:2.8;--h:0.4;--fs:9;color:#6B7280;"><div>Cannot read properties of null.</div></div>
+<div class="t fz" style="--x:0.6;--y:7;--w:12.1;--h:0.3;--fs:10;color:#E34F26;"><div>除錯三步:F12 → Console → 看第一行紅字 → 點右邊的檔名行號跳到出錯處。</div></div>
+</div></div>
+<div class="sbar"><span>13 / 15</span><button type="button" onclick="present(12)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>原理:三個最常見的錯誤</p><p>Three Common Mistakes</p><p>JS 出錯不會顯示在畫面上,要開 F12 → Console 看紅字。</p><p>JS errors never show on the page — open DevTools → Console.</p><p>引號打架</p><p>Quote clash</p><p>onclick=&quot;alert(&quot;嗨&quot;)&quot;  ← 裡面改用單引號:alert('嗨')</p><p>屬性在第二個雙引號就結束了。</p><p>The attribute ends early.</p><p>大小寫</p><p>Case</p><p>document.getElementByID('msg')  ← 是 getElementById(d 小寫)</p><p>Console:is not a function。</p><p>'is not a function'.</p><p>script 放在元素前面</p><p>Script before the element</p><p>&lt;script&gt;…getElementById('msg')…&lt;/script&gt;&lt;p id=&quot;msg&quot;&gt;  ← 執行時 p 還不存在</p><p>Console:null。</p><p>Cannot read properties of null.</p><p>除錯三步:F12 → Console → 看第一行紅字 → 點右邊的檔名行號跳到出錯處。</p></details>
+</section>
+<section class="slide" id="s14">
+<div class="wrap"><div class="canvas" style="background:#1F2430">
+<div class="t fz" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#FFFFFF;font-weight:700;"><div>重點整理</div></div>
+<div class="t fe" style="--x:0.6;--y:1.15;--w:12;--h:0.45;--fs:18;color:#C9CDD6;font-style:italic;"><div>Summary</div></div>
+<div class="s rr" style="--x:0.6;--y:1.9;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.0139) solid #2A3040;box-sizing:border-box;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:2.035;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:2.035;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>&lt;button&gt;</div></div>
+<div class="t fz vm" style="--x:2.95;--y:1.96;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>不在 form 裡就是純按鈕;要做事靠 JS</div></div>
+<div class="t fe vm" style="--x:2.95;--y:2.26;--w:9.6;--h:0.302;--fs:10.5;color:#AEB4C0;"><div>Plain button; JS makes it act</div></div>
+<div class="s rr" style="--x:0.6;--y:2.72;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.0139) solid #2A3040;box-sizing:border-box;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:2.855;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:2.855;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>onclick</div></div>
+<div class="t fz vm" style="--x:2.95;--y:2.78;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>事件屬性;值是一段 JS</div></div>
+<div class="t fe vm" style="--x:2.95;--y:3.08;--w:9.6;--h:0.302;--fs:10.5;color:#AEB4C0;"><div>Event attribute holding JS</div></div>
+<div class="s rr" style="--x:0.6;--y:3.54;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.0139) solid #2A3040;box-sizing:border-box;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:3.675;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:3.675;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>alert / getElementById</div></div>
+<div class="t fz vm" style="--x:2.95;--y:3.6;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>跳訊息 / 用 id 找元素</div></div>
+<div class="t fe vm" style="--x:2.95;--y:3.9;--w:9.6;--h:0.302;--fs:10.5;color:#AEB4C0;"><div>Message box / find by id</div></div>
+<div class="s rr" style="--x:0.6;--y:4.36;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.0139) solid #2A3040;box-sizing:border-box;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:4.495;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:4.495;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>.textContent / .style</div></div>
+<div class="t fz vm" style="--x:2.95;--y:4.42;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>改文字 / 改樣式;改的是 DOM 不是檔案</div></div>
+<div class="t fe vm" style="--x:2.95;--y:4.72;--w:9.6;--h:0.302;--fs:10.5;color:#AEB4C0;"><div>Change text / style in the DOM</div></div>
+<div class="s rr" style="--x:0.6;--y:5.18;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.0139) solid #2A3040;box-sizing:border-box;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:5.315;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:5.315;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>&lt;script&gt; + function</div></div>
+<div class="t fz vm" style="--x:2.95;--y:5.24;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>程式碼集中;onclick 只呼叫函式;放 body 最後</div></div>
+<div class="t fe vm" style="--x:2.95;--y:5.54;--w:9.6;--h:0.302;--fs:10.5;color:#AEB4C0;"><div>Centralise code; call functions; end of body</div></div>
+<div class="s rr" style="--x:0.6;--y:6;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.0139) solid #2A3040;box-sizing:border-box;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:6.135;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:6.135;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>變數</div></div>
+<div class="t fz vm" style="--x:2.95;--y:6.06;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>let count 記住狀態;F5 歸零</div></div>
+<div class="t fe vm" style="--x:2.95;--y:6.36;--w:9.6;--h:0.302;--fs:10.5;color:#AEB4C0;"><div>State in memory; resets on refresh</div></div>
+<div class="t fz" style="--x:0.6;--y:6.85;--w:12.1;--h:0.4;--fs:10;color:#AEB4C0;"><div>來源:W3Schools HTML Buttons / HTML JavaScript;範例「按鈕實驗室」為本教材自編</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>14</div></div>
+</div></div>
+<div class="sbar"><span>14 / 15</span><button type="button" onclick="present(13)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>重點整理</p><p>Summary</p><p>&lt;button&gt;</p><p>不在 form 裡就是純按鈕;要做事靠 JS</p><p>Plain button; JS makes it act</p><p>onclick</p><p>事件屬性;值是一段 JS</p><p>Event attribute holding JS</p><p>alert / getElementById</p><p>跳訊息 / 用 id 找元素</p><p>Message box / find by id</p><p>.textContent / .style</p><p>改文字 / 改樣式;改的是 DOM 不是檔案</p><p>Change text / style in the DOM</p><p>&lt;script&gt; + function</p><p>程式碼集中;onclick 只呼叫函式;放 body 最後</p><p>Centralise code; call functions; end of body</p><p>變數</p><p>let count 記住狀態;F5 歸零</p><p>State in memory; resets on refresh</p><p>來源:W3Schools HTML Buttons / HTML JavaScript;範例「按鈕實驗室」為本教材自編</p><p class="note"><b>教師備註:</b>下一講:影片與音訊。</p></details>
+</section>
+<section class="slide" id="s15">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>課堂練習</div></div>
+<div class="t fe" style="--x:0.6;--y:1.15;--w:12;--h:0.45;--fs:18;color:#E34F26;font-style:italic;"><div>Try It Yourself</div></div>
+<div class="t fz" style="--x:0.6;--y:1.85;--w:6.4;--h:0.5;--fs:16;color:#2B2F38;font-weight:700;"><div>做三個按鈕</div></div>
+<div class="t fe" style="--x:0.6;--y:2.35;--w:6.4;--h:0.4;--fs:12;color:#6B7280;"><div>Build three buttons</div></div>
+<div class="s ov" style="--x:0.6;--y:3.06;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:3.06;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>1</div></div>
+<div class="t fz vm" style="--x:1.25;--y:3;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>按鈕 A:alert 你的名字</div></div>
+<div class="t fe vm" style="--x:1.25;--y:3.31;--w:5.75;--h:0.28;--fs:10;color:#6B7280;"><div>A: alert your name</div></div>
+<div class="s ov" style="--x:0.6;--y:3.76;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:3.76;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>2</div></div>
+<div class="t fz vm" style="--x:1.25;--y:3.7;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>按鈕 B:把 p 的文字改成今天日期</div></div>
+<div class="t fe vm" style="--x:1.25;--y:4.01;--w:5.75;--h:0.28;--fs:10;color:#6B7280;"><div>B: change a p's text</div></div>
+<div class="s ov" style="--x:0.6;--y:4.46;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:4.46;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>3</div></div>
+<div class="t fz vm" style="--x:1.25;--y:4.4;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>按鈕 C:把 h1 變成藍色、字 40px</div></div>
+<div class="t fe vm" style="--x:1.25;--y:4.71;--w:5.75;--h:0.28;--fs:10;color:#6B7280;"><div>C: change h1 colour and size</div></div>
+<div class="s ov" style="--x:0.6;--y:5.16;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:5.16;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>4</div></div>
+<div class="t fz vm" style="--x:1.25;--y:5.1;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>把三段程式碼搬進 &lt;script&gt;,各包成一個 function</div></div>
+<div class="t fe vm" style="--x:1.25;--y:5.41;--w:5.75;--h:0.28;--fs:10;color:#6B7280;"><div>Move into script as three functions</div></div>
+<div class="s ov" style="--x:0.6;--y:5.86;--w:0.48;--h:0.48;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:5.86;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>5</div></div>
+<div class="t fz vm" style="--x:1.25;--y:5.8;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>加一個 -1 按鈕讓計數器可以減</div></div>
+<div class="t fe vm" style="--x:1.25;--y:6.11;--w:5.75;--h:0.28;--fs:10;color:#6B7280;"><div>Add a −1 button to the counter</div></div>
+<div class="s rr" style="--x:7.4;--y:1.85;--w:5.35;--h:4.9;background:#282C34;border:calc(var(--u)*0.0139) solid #282C34;box-sizing:border-box;--r:0.12;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.25);"></div>
+<div class="s ov" style="--x:7.6;--y:2.03;--w:0.13;--h:0.13;background:#FF5F56;border:calc(var(--u)*0.0139) solid #FF5F56;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:7.82;--y:2.03;--w:0.13;--h:0.13;background:#FFBD2E;border:calc(var(--u)*0.0139) solid #FFBD2E;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:8.04;--y:2.03;--w:0.13;--h:0.13;background:#27C93F;border:calc(var(--u)*0.0139) solid #27C93F;box-sizing:border-box;"></div>
+<div class="t fm" style="--x:7.7;--y:2.35;--w:4.75;--h:4.25;--fs:10;line-height:1.38;"><div><span style="color:#569CD6;">&lt;h1 id=&quot;t&quot;&gt;實驗&lt;/h1&gt;</span><br><span style="color:#569CD6;">&lt;p id=&quot;msg&quot;&gt;…&lt;/p&gt;</span><br><span style="color:#569CD6;">&lt;button onclick=&quot;a()&quot;&gt;A&lt;/button&gt;</span><br><span style="color:#569CD6;">&lt;button onclick=&quot;b()&quot;&gt;B&lt;/button&gt;</span><br><span style="color:#569CD6;">&lt;button onclick=&quot;c()&quot;&gt;C&lt;/button&gt;</span><br><span style="color:#569CD6;">&lt;script&gt;</span><br><span style="color:#D4D4D4;">  function a() { alert('______'); }</span><br><span style="color:#D4D4D4;">  function b() {</span><br><span style="color:#D4D4D4;">    document.getElementById('msg')</span><br><span style="color:#D4D4D4;">      .textContent = '______'; }</span><br><span style="color:#D4D4D4;">  function c() { … .style.color = '____'; }</span><br><span style="color:#569CD6;">&lt;/script&gt;</span></div></div>
+<div class="t fz" style="--x:0.6;--y:6.95;--w:11;--h:0.35;--fs:10;color:#6B7280;"><div>參考資料 Reference:W3Schools HTML JavaScript — https://www.w3schools.com/html/html_scripts.asp</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>15</div></div>
+</div></div>
+<div class="sbar"><span>15 / 15</span><button type="button" onclick="present(14)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>課堂練習</p><p>Try It Yourself</p><p>做三個按鈕</p><p>Build three buttons</p><p>按鈕 A:alert 你的名字</p><p>A: alert your name</p><p>按鈕 B:把 p 的文字改成今天日期</p><p>B: change a p's text</p><p>按鈕 C:把 h1 變成藍色、字 40px</p><p>C: change h1 colour and size</p><p>把三段程式碼搬進 &lt;script&gt;,各包成一個 function</p><p>Move into script as three functions</p><p>加一個 -1 按鈕讓計數器可以減</p><p>Add a −1 button to the counter</p><p>&lt;h1 id=&quot;t&quot;&gt;實驗&lt;/h1&gt;&lt;p id=&quot;msg&quot;&gt;…&lt;/p&gt;&lt;button onclick=&quot;a()&quot;&gt;A&lt;/button&gt;&lt;button onclick=&quot;b()&quot;&gt;B&lt;/button&gt;&lt;button onclick=&quot;c()&quot;&gt;C&lt;/button&gt;&lt;script&gt;  function a() { alert('______'); }  function b() {    document.getElementById('msg')      .textContent = '______'; }  function c() { … .style.color = '____'; }&lt;/script&gt;</p><p>參考資料 Reference:W3Schools HTML JavaScript — https://www.w3schools.com/html/html_scripts.asp</p><p class="note"><b>教師備註:</b>檢查:F12 Console 沒有紅字?script 在元素後面?</p></details>
+</section>
+<div class="ex"><b>完整範例檔</b><br><span style="color:var(--muted);font-size:14px">本講最後完成的程式碼,可以直接在瀏覽器打開,或下載後用 VS Code 對照。</span><br><a class="btn" href="../examples/counter.html" target="_blank" rel="noopener">▶ 開啟 加強版17_按鈕與JavaScript_counter.html</a></div>
+<div class="ex rel"><b>對應的觀念教材(原版)</b><br><span style="color:var(--muted);font-size:14px">先讀原理再回來打,理解會更完整。</span><br><a class="btn alt" href="js-index.html">第 15 講 HTML 按鈕</a><a class="btn alt" href="html16.html">第 16 講 HTML JavaScript</a></div>
+<div class="pn"><a href="js-index.html">‹ 上一講</a><a href="js-index.html">回課程索引</a><a href="js-index.html">下一講 ›</a></div>
+</main>
+<footer><img src="../images/shuge-portrait.png" alt="">樹哥學習天地 · 學習 · 成長 · 分享 · 共好 · © 2026<br>內容依 <a href="https://www.w3schools.com/html/" target="_blank" rel="noopener">W3Schools HTML Tutorial</a> 編寫製作,範例為自行設計;僅供教學使用。</footer>
+<div class="pv" id="pv"><div class="stage" id="pvStage"></div><div class="bar"><button type="button" onclick="pvGo(-1)">‹ 上一頁</button><span id="pvNo"></span><button type="button" onclick="pvGo(1)">下一頁 ›</button><button type="button" onclick="pvExit()">✕ 離開 (Esc)</button></div></div>
+<script>
+function toggleLive(b){var f=b.parentNode.querySelector('.lf');if(!f)return;if(!f.getAttribute('srcdoc'))f.setAttribute('srcdoc',f.getAttribute('data-src'));f.classList.toggle('on');b.classList.toggle('on');b.textContent=f.classList.contains('on')?'■ 關閉預覽':'▶ 即時預覽 LIVE';}
+function copyCode(b){var t=b.getAttribute('data-code');function done(ok){b.textContent=ok?'✓ 已複製':'✕ 請手動複製';b.classList.toggle('on',ok);setTimeout(function(){b.textContent=b.getAttribute('data-label');b.classList.remove('on');},1500);}
+function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(a);done(ok);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},fb);}else fb();}
+var pvI=0,pvN=15;
+function present(i){pvI=i;document.body.classList.add('present');pvShow();}
+function pvShow(){var src=document.querySelectorAll('.slide .canvas')[pvI];var st=document.getElementById('pvStage');st.innerHTML='';var c=src.cloneNode(true);c.querySelectorAll('.lf').forEach(function(f){var d=f.getAttribute('data-src');if(f.classList.contains('on'))f.setAttribute('srcdoc',d);});st.appendChild(c);document.getElementById('pvNo').textContent=(pvI+1)+' / '+pvN;}
+function pvGo(d){pvI=Math.min(pvN-1,Math.max(0,pvI+d));pvShow();}
+function pvExit(){document.body.classList.remove('present');document.getElementById('s'+(pvI+1)).scrollIntoView();}
+document.addEventListener('keydown',function(e){if(!document.body.classList.contains('present'))return;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')pvGo(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')pvGo(-1);else if(e.key==='Escape')pvExit();});
+</script>
+</body>
+</html>

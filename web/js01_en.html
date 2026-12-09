@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-bi="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JS 第 1 課 JavaScript 是什麼 What Is JavaScript? | 樹哥學習天地</title>
+<meta name="description" content="JavaScript 基礎第 1 課：JavaScript 是什麼 學完這一課，你會知道 JavaScript 在網頁裡負責什麼。 影片、可直接執行的練習、小測驗與重點整理。">
+<meta name="keywords" content="JavaScript教學,JS入門,JavaScript 基礎,網頁設計教學,樹哥,樹哥學習天地,樹哥學習平台,樹哥教學平台">
+<link rel="canonical" href="https://cc5.ocu.edu.tw/wu/w3c_html/web/js01_en.html">
+<meta property="og:title" content="JS 第 1 課 JavaScript 是什麼 What Is JavaScript?">
+<meta property="og:description" content="JavaScript 基礎第 1 課：JavaScript 是什麼 學完這一課，你會知道 JavaScript 在網頁裡負責什麼。 影片、可直接執行的練習、小測驗與重點整理。">
+<meta property="og:site_name" content="樹哥學習天地">
+<meta property="og:image" content="https://cc5.ocu.edu.tw/wu/w3c_html/images/shuge-portrait.png">
+<link rel="icon" type="image/png" href="../images/shuge-portrait.png">
+<style>
+:root{--navy:#1F3A5F;--orange:#E34F26;--ink:#2B2F38;--muted:#5b6478;--bg:#F4F5F7;--line:#e2e5ea}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC','Segoe UI',sans-serif;line-height:1.7;font-size:17px}
+a{color:var(--navy)}
+.en{display:block;color:var(--muted);font-weight:400}
+.en-i{color:var(--muted);font-weight:400;margin-left:.35em}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:6px 16px;flex-wrap:wrap}
+.top .brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;min-height:44px}
+.top .brand img{width:28px;height:28px;border-radius:50%;border:1.5px solid #fff;background:#fff}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;padding:0 12px;border-radius:6px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.top nav a.on{background:var(--orange);font-weight:700}.top nav a:hover{background:rgba(255,255,255,.18)}
+header.hero{background:linear-gradient(135deg,#1F3A5F,#2C5282 60%,#2F6B8F);color:#fff;padding:clamp(22px,4vw,44px) 16px}
+header.hero .in,main{max-width:900px;margin:0 auto}
+header.hero .tag{display:inline-block;background:var(--orange);font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:10px}
+header.hero h1{font-size:clamp(26px,5vw,38px);margin:0 0 4px;line-height:1.25}
+header.hero .h1en{font-size:clamp(20px,3.6vw,28px);opacity:.9;font-style:italic;margin-bottom:12px}
+header.hero .goal{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 14px}
+header.hero .en{color:#d6e2f0}
+main{padding:16px}
+section.card{background:#fff;border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+h2{font-size:22px;color:var(--navy);margin:0 0 10px;padding-left:12px;border-left:5px solid var(--orange);line-height:1.35}
+h2 .en{font-size:1em}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:26px}li{margin-bottom:8px}
+.note{background:#FFF7ED;border-left:4px solid var(--orange);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px}th .en{color:#d6e2f0}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+code,pre,textarea.ed{font-family:Consolas,'Courier New',monospace}
+pre.code{background:#1F2430;color:#E6EDF3;border-radius:10px;padding:14px;overflow-x:auto;font-size:15px;line-height:1.6;margin:10px 0;white-space:pre}
+.try{border:2px solid #cfd8e3;border-radius:12px;margin:14px 0;overflow:hidden;background:#fafbfc}
+.try .hd{background:#eef2f7;padding:10px 14px;font-weight:700;color:var(--navy)}
+.try .hd .en{font-weight:400}
+textarea.ed{display:block;width:100%;border:0;border-top:1px solid #cfd8e3;border-bottom:1px solid #cfd8e3;background:#1F2430;color:#E6EDF3;padding:14px;font-size:16px;line-height:1.6;resize:vertical;min-height:120px;tab-size:2}
+.try .bar{display:flex;gap:8px;padding:10px 14px;flex-wrap:wrap}
+button.b{font:inherit;font-weight:700;border:0;border-radius:8px;padding:0 18px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff}
+button.b.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}button.b .en-i{color:inherit;opacity:.9}
+.try .lab{font-size:14px;font-weight:700;color:var(--muted);padding:4px 14px 0}
+iframe.pv{display:block;width:100%;height:150px;border:0;border-top:1px solid #cfd8e3;background:#fff}
+pre.con{margin:0;background:#0d1117;color:#7ee787;padding:10px 14px;min-height:44px;font-size:15px;white-space:pre-wrap;word-break:break-word}
+video{display:block;width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}
+.vnote{font-size:15px;color:var(--muted);margin-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q button{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid #cfd8e3;border-radius:8px;padding:10px 12px;min-height:44px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#e8f7ee;border-color:#2e9e5b}.q button.no{background:#fdecec;border-color:#d64545}
+.q .fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;background:#f1f5f9}
+.q .fb.show{display:block}
+.pn{display:flex;gap:10px;margin:8px 0 24px;flex-wrap:wrap}
+.pn a{flex:1 1 220px;background:#fff;border-radius:12px;padding:14px;text-decoration:none;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.07);min-height:44px}
+.pn a.next{text-align:right;background:var(--navy);color:#fff}.pn a.next .en{color:#d6e2f0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.lc{display:block;background:#fff;border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.07);border-top:5px solid var(--orange)}
+.lc b{display:block;font-size:19px;color:var(--navy)}.lc .no{color:var(--orange);font-weight:700}
+footer{background:#1F2430;color:#AEB4C0;text-align:center;padding:22px 16px;font-size:15px}
+@media(max-width:700px){.top{position:static}}
+@media(max-width:600px){body{font-size:16px}section.card{padding:14px}.top nav a{padding:0 9px}}
+</style>
+</head>
+<body>
+<div class="top"><a class="brand" href="js-index.html"><img src="../images/shuge-portrait.png" alt="樹哥" onerror="this.style.display='none'">樹哥學習天地</a><nav aria-label="課程 Lessons"><a href="js-index_en.html">JS 課程 Index</a><a href="js01_en.html" class="on" aria-current="page">1</a><a href="js02_en.html">2</a><a href="js03_en.html">3</a><a href="js04_en.html">4</a><a href="js05_en.html">5</a><a href="js01.html">中文</a><a href="js01_en.html" class="on">中英 EN</a></nav></div><header class="hero"><div class="in"><span class="tag">JavaScript 基礎 · 第 1 課 / 共 5 課</span><h1>JavaScript 是什麼</h1><div class="h1en" lang="en">Lesson 1: What Is JavaScript?</div><div class="goal">🎯 學完這一課，你會知道 JavaScript 在網頁裡負責什麼。<span class="en" lang="en">After this lesson you will know what JavaScript does on a web page.</span></div></div></header>
+<main>
+<section class="card">
+<h2>教學影片<span class="en" lang="en">Lesson video</span></h2>
+<video controls preload="none" poster="../video/js01.jpg"><source src="../video/js01.mp4" type="video/mp4"></video>
+<p class="vnote">影片放在 video 資料夾。如果無法播放，請向老師索取影片檔。<span class="en" lang="en">The video is in the video folder. If it does not play, ask your teacher for the file.</span></p>
+</section>
+<section class="card">
+<h2>JavaScript 讓網頁可以互動<span class="en" lang="en">JavaScript makes pages interactive</span></h2>
+<p>JavaScript 是一種程式語言，簡稱 JS。它的工作是讓網頁變得可以互動。<span class="en" lang="en">JavaScript is a programming language, JS for short. Its job is to make web pages interactive.</span></p>
+<div class="tw"><table><tr><th>角色<span class="en" lang="en">Part</span></th><th>比喻（遊樂園）<span class="en" lang="en">Amusement-park metaphor</span></th><th>負責什麼<span class="en" lang="en">What it does</span></th></tr><tr><td>HTML</td><td>設施：旋轉木馬、雲霄飛車<span class="en" lang="en">The rides: carousel, roller coaster</span></td><td>內容與結構<span class="en" lang="en">Content and structure</span></td></tr><tr><td>CSS</td><td>設施的外觀：顏色和裝飾<span class="en" lang="en">How the rides look: colors and decoration</span></td><td>樣式與版面<span class="en" lang="en">Style and layout</span></td></tr><tr><td>JavaScript</td><td>讓設施動起來的電力<span class="en" lang="en">The electricity that makes rides move</span></td><td>互動與行為<span class="en" lang="en">Interaction and behavior</span></td></tr></table></div>
+<div class="note">沒有 JavaScript，遊樂設施只是靜態的裝飾品。在「網頁三兄弟」裡，JavaScript 是小弟，像一位程式設計師，負責讓網頁活起來。<span class="en" lang="en">Without JavaScript the rides are only decoration. Among the &quot;three web brothers&quot;, JavaScript is the youngest: the programmer who brings the page to life.</span></div>
+</section>
+<section class="card">
+<h2>JavaScript 可以做四件事<span class="en" lang="en">Four things JavaScript can do</span></h2>
+<ul><li>回應使用者的動作：點擊按鈕、移動滑鼠<span class="en" lang="en">Respond to what users do: clicking a button, moving the mouse</span></li><li>改變網頁內容：更新文字、顯示或隱藏元素<span class="en" lang="en">Change the page: update text, show or hide elements</span></li><li>製作互動效果：動畫、遊戲、表單驗證<span class="en" lang="en">Create interactive effects: animation, games, form validation</span></li><li>和伺服器溝通：載入資料、送出表單<span class="en" lang="en">Talk to a server: load data, submit forms</span></li></ul>
+</section>
+<section class="card">
+<h2>事件：JavaScript 和使用者互動的方式<span class="en" lang="en">Events: how JavaScript interacts with users</span></h2>
+<p>事件就是使用者做的動作，像是點擊、滑鼠移動、鍵盤輸入。事件發生了，JavaScript 就去做對應的事。<span class="en" lang="en">An event is something the user does, such as a click, a mouse move or a key press. When an event happens, JavaScript runs the matching code.</span></p>
+<div class="try"><div class="hd">✏️ 動手試試：點按鈕，看 JavaScript 回應你的動作。<span class="en" lang="en">Try it: Click the button and watch JavaScript respond.</span></div><textarea class="ed" rows="3" spellcheck="false" aria-label="程式碼 Code">&lt;button onclick=&quot;document.getElementById(&#x27;msg&#x27;).innerHTML = &#x27;你點了按鈕！ You clicked!&#x27;&quot;&gt;點我 Click me&lt;/button&gt;
+&lt;p id=&quot;msg&quot;&gt;還沒有人點按鈕。&lt;/p&gt;</textarea><div class="bar"><button class="b" type="button" data-act="run">▶ 執行 <span class="en-i" lang="en">Run</span></button><button class="b alt" type="button" data-act="reset">還原 <span class="en-i" lang="en">Reset</span></button></div><div class="lab">網頁預覽 <span class="en-i" lang="en">Page preview</span></div><iframe class="pv" title="預覽 Preview"></iframe><div class="lab">主控台 console.log <span class="en-i" lang="en">Console</span></div><pre class="con" aria-live="polite"></pre></div>
+</section>
+<section class="card">
+<h2>先認識四個基本概念<span class="en" lang="en">Four basic concepts</span></h2>
+<div class="tw"><table><tr><th>概念<span class="en" lang="en">Concept</span></th><th>意思<span class="en" lang="en">Meaning</span></th><th>在第幾課學<span class="en" lang="en">Lesson</span></th></tr><tr><td>變數 Variable<span class="en" lang="en">Variable</span></td><td>儲存資料的容器，像一個箱子<span class="en" lang="en">A container that stores data, like a box</span></td><td>第 3 課<span class="en" lang="en">Lesson 3</span></td></tr><tr><td>函式 Function<span class="en" lang="en">Function</span></td><td>把一段程式碼包起來，可以重複使用<span class="en" lang="en">A named block of code you can reuse</span></td><td>第 3 課<span class="en" lang="en">Lesson 3</span></td></tr><tr><td>條件判斷 Condition<span class="en" lang="en">Condition</span></td><td>根據條件決定要做什麼事<span class="en" lang="en">Decides what to do based on a condition</span></td><td>第 4 課<span class="en" lang="en">Lesson 4</span></td></tr><tr><td>迴圈 Loop<span class="en" lang="en">Loop</span></td><td>重複執行某一段程式碼<span class="en" lang="en">Repeats a block of code</span></td><td>第 4 課<span class="en" lang="en">Lesson 4</span></td></tr></table></div>
+</section>
+<section class="card">
+<h2>重點整理<span class="en" lang="en">Summary</span></h2>
+<ul><li>HTML 是設施，CSS 是外觀，JavaScript 是電力。<span class="en" lang="en">HTML is the rides, CSS is how they look, JavaScript is the electricity.</span></li><li>JavaScript 靠事件和使用者互動。<span class="en" lang="en">JavaScript interacts with users through events.</span></li><li>四個基本概念：變數、函式、條件判斷、迴圈。<span class="en" lang="en">Four basic concepts: variables, functions, conditions and loops.</span></li></ul>
+</section>
+<section class="card">
+<h2>小測驗<span class="en" lang="en">Quick quiz</span></h2>
+<div class="q" data-a="2"><div class="qt">1. 在遊樂園的比喻裡，JavaScript 是什麼？<span class="en" lang="en">In the amusement-park metaphor, what is JavaScript?</span></div><button type="button" data-i="0">A. 設施 <span class="en-i" lang="en">The rides</span></button><button type="button" data-i="1">B. 設施的外觀 <span class="en-i" lang="en">How the rides look</span></button><button type="button" data-i="2">C. 讓設施動起來的電力 <span class="en-i" lang="en">The electricity that makes the rides move</span></button><button type="button" data-i="3">D. 售票口 <span class="en-i" lang="en">The ticket booth</span></button><div class="fb"><b class="r"></b><div class="x">HTML 是設施，CSS 是外觀，JavaScript 是電力。<span class="en" lang="en">HTML is the rides, CSS the look, JavaScript the electricity.</span></div></div></div>
+<div class="q" data-a="0"><div class="qt">2. 下列哪一個是「事件」？<span class="en" lang="en">Which of these is an event?</span></div><button type="button" data-i="0">A. 使用者點擊按鈕 <span class="en-i" lang="en">The user clicks a button</span></button><button type="button" data-i="1">B. 網頁的背景顏色 <span class="en-i" lang="en">The page background color</span></button><button type="button" data-i="2">C. 一張圖片 <span class="en-i" lang="en">An image</span></button><button type="button" data-i="3">D. 標題文字 <span class="en-i" lang="en">A heading</span></button><div class="fb"><b class="r"></b><div class="x">事件是使用者做的動作，例如點擊、滑鼠移動、鍵盤輸入。<span class="en" lang="en">An event is something the user does: a click, a mouse move, a key press.</span></div></div></div>
+<div class="q" data-a="3"><div class="qt">3. 「重複執行某一段程式碼」是哪一個概念？<span class="en" lang="en">Which concept means &quot;repeat a block of code&quot;?</span></div><button type="button" data-i="0">A. 變數 <span class="en-i" lang="en">Variable</span></button><button type="button" data-i="1">B. 函式 <span class="en-i" lang="en">Function</span></button><button type="button" data-i="2">C. 條件判斷 <span class="en-i" lang="en">Condition</span></button><button type="button" data-i="3">D. 迴圈 <span class="en-i" lang="en">Loop</span></button><div class="fb"><b class="r"></b><div class="x">迴圈讓程式重複做同一件事。<span class="en" lang="en">A loop makes the program do the same thing again and again.</span></div></div></div>
+</section>
+<div class="pn"><a href="js-index_en.html">← JS 課程首頁<span class="en" lang="en">JS course index</span></a><a class="next" href="js02_en.html">第 2 課 寫第一個程式：三種輸出方法<span class="en" lang="en">Lesson 2: Your First Program: Three Ways to Output</span> →</a></div>
+</main>
+<footer>樹哥學習天地 · JavaScript 基礎課程 © 2026</footer>
+<script>
+function runTry(box){
+  var code=box.querySelector('textarea').value, con=box.querySelector('pre.con'), old=box.querySelector('iframe');
+  con.textContent='';
+  var f=document.createElement('iframe'); f.className='pv'; f.setAttribute('sandbox','allow-scripts allow-modals'); f.title='預覽 Preview';
+  var id='t'+Math.random().toString(36).slice(2);
+  var pre='<!DOCTYPE html><meta charset="utf-8"><style>body{font-family:"Microsoft JhengHei",sans-serif;font-size:17px;padding:10px;margin:0}button{font-size:16px;padding:8px 14px;margin:2px}</style><script>(function(){function s(k,a){parent.postMessage({id:"'+id+'",k:k,t:Array.prototype.map.call(a,function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ")},"*")}console.log=function(){s("log",arguments)};console.error=function(){s("err",arguments)};window.onerror=function(m,u,l){s("err",["錯誤 Error: "+m+(l?"（第 "+l+" 行）":"")])}})();<\/script>';
+  f.srcdoc=pre+code; box.dataset.id=id; old.parentNode.replaceChild(f,old);
+}
+window.addEventListener('message',function(e){
+  var d=e.data; if(!d||!d.id) return;
+  var box=document.querySelector('.try[data-id="'+d.id+'"]'); if(!box) return;
+  var con=box.querySelector('pre.con'); con.textContent+=(d.k==='err'?'⚠ ':'')+d.t+'\n';
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(b){var box=b.closest('.try');
+    if(b.dataset.act==='run') runTry(box);
+    if(b.dataset.act==='reset'){box.querySelector('textarea').value=box.dataset.src; runTry(box);} return;}
+  var o=e.target.closest('.q button'); if(o){var q=o.closest('.q'), ok=o.dataset.i===q.dataset.a;
+    q.querySelectorAll('button').forEach(function(x){x.classList.remove('ok','no')});
+    o.classList.add(ok?'ok':'no'); var fb=q.querySelector('.fb'); fb.classList.add('show');
+    fb.querySelector('.r').textContent=ok?'✔ 答對了！ Correct!':'✘ 再想想 Try again'; fb.querySelector('.x').style.display=ok?'':'none';}
+});
+document.querySelectorAll('.try').forEach(function(b){b.dataset.src=b.querySelector('textarea').value; if(!/alert\(/.test(b.dataset.src)) runTry(b);});
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 16 講 HTML JavaScript HTML JavaScript | 樹哥學習天地</title>
+<meta name="description" content="HTML JavaScript(HTML JavaScript):&lt;script&gt; · getElementById · 內容/樣式/屬性 · &lt;noscript&gt;。觀念、語法、範例與標籤表,中英對照 HTML 教學,依 W3Schools HTML Tutorial 編寫 — 樹哥學習天地">
+<meta name="keywords" content="HTML教學,HTML JavaScript,HTML JavaScript,HTML HTML JavaScript,W3Schools 中文,網頁設計教學,樹哥,樹哥學習天地,樹哥學習平台,樹哥教學平台">
+<meta name="author" content="樹哥(樹哥學習天地)">
+<link rel="canonical" href="https://cc5.ocu.edu.tw/wu/w3c_html/web/html16.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="第 16 講 HTML JavaScript HTML JavaScript | 樹哥學習天地">
+<meta property="og:description" content="HTML JavaScript(HTML JavaScript):&lt;script&gt; · getElementById · 內容/樣式/屬性 · &lt;noscript&gt;。觀念、語法、範例與標籤表,中英對照 HTML 教學,依 W3Schools HTML Tutorial 編寫 — 樹哥學習天地">
+<meta property="og:site_name" content="樹哥學習天地">
+<meta property="og:url" content="https://cc5.ocu.edu.tw/wu/w3c_html/web/html16.html">
+<meta property="og:image" content="https://cc5.ocu.edu.tw/wu/w3c_html/images/shuge-portrait.png">
+<link rel="icon" type="image/png" href="../images/shuge-portrait.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"第 16 講 HTML JavaScript HTML JavaScript | 樹哥學習天地","description":"HTML JavaScript(HTML JavaScript):<script> · getElementById · 內容/樣式/屬性 · <noscript>。觀念、語法、範例與標籤表,中英對照 HTML 教學,依 W3Schools HTML Tutorial 編寫 — 樹哥學習天地","inLanguage":["zh-Hant","en"],"author":{"@type":"Person","name":"樹哥"},"publisher":{"@type":"Organization","name":"樹哥學習天地"},"isBasedOn":"https://www.w3schools.com/html/","educationalLevel":"Beginner"}</script>
+<style>
+:root{--navy:#1F3A5F;--orange:#E34F26;--ink:#2B2F38;--muted:#6B7280;--bg:#F4F5F7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',Segoe UI,sans-serif;line-height:1.6}
+a{color:var(--navy)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 16px;flex-wrap:wrap}
+.top .brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;min-height:44px}
+.top .brand img{width:26px;height:26px;border-radius:50%;border:1.5px solid #fff;background:#fff}
+.top nav{margin-left:auto;display:flex;gap:6px}
+.top nav a,.top nav span{color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{background:rgba(255,255,255,.15)}
+header.hero{background:linear-gradient(135deg,#1F3A5F,#2C5282 60%,#2F6B8F);color:#fff;padding:clamp(20px,4vw,40px) 16px}
+header.hero .in{max-width:1180px;margin:0 auto}
+header.hero .tag{display:inline-block;background:var(--orange);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+header.hero h1{font-size:clamp(22px,4vw,34px);margin:0 0 4px}
+header.hero .en{font-size:clamp(14px,2vw,18px);opacity:.85;font-style:italic}
+header.hero .sub{margin-top:8px;font-size:15px;opacity:.9}
+header.hero .src{margin-top:12px;font-size:12px;opacity:.75}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.toc{background:#fff;border-radius:10px;padding:12px 16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.toc summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.toc div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:2px 16px;font-size:14px}
+.toc a{text-decoration:none;padding:6px 0;display:block;border-bottom:1px dashed #e5e7eb}
+.slide{margin:0 0 22px;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow:hidden;scroll-margin-top:64px}
+.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.canvas{position:relative;width:100%;min-width:760px;aspect-ratio:13.33/7.5;container-type:inline-size;--u:calc(100cqw/13.33);overflow:hidden;font-family:Calibri,'Microsoft JhengHei',sans-serif}
+.canvas .t,.canvas .s,.canvas .tb{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w))}
+.canvas .t,.canvas .s{height:calc(var(--u)*var(--h))}
+.canvas .t{display:flex;flex-direction:column;line-height:1.2;overflow:visible;word-break:break-word;white-space:pre-wrap;color:#000;font-size:calc(var(--u)*var(--fs)/72)}
+.canvas .fz{font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif}.canvas .fe{font-family:Calibri,'Segoe UI','Noto Sans TC',sans-serif}.canvas .fm{font-family:Consolas,'Courier New',monospace}.canvas .ft{font-family:'Times New Roman',Times,serif}
+.canvas .ac{text-align:center}.canvas .ar{text-align:right}.canvas .vm{justify-content:center}.canvas .vb{justify-content:flex-end}.canvas .nw{white-space:pre}
+.canvas .rr{border-radius:calc(var(--u)*var(--r))}.canvas .ov{border-radius:50%}
+.canvas .im{position:absolute;object-fit:contain}
+.canvas .tb{border-collapse:collapse;table-layout:fixed;line-height:1.25}
+.canvas .tb td{border:var(--bw) solid;border-color:inherit;padding:var(--pad);overflow:hidden;vertical-align:middle}
+.canvas .lv{position:absolute;z-index:5;border:1px solid var(--orange);background:#fff;color:var(--orange);border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;padding:0}
+.canvas .lv.on{background:var(--orange);color:#fff}
+.canvas .lv.off{opacity:.55;cursor:not-allowed;border-color:#9CA3AF;color:#6B7280}
+.canvas .lf{position:absolute;z-index:4;border:0;background:#fff;display:none}
+.canvas .lf.on{display:block}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:4px 12px;font-size:12px;color:var(--muted);border-top:1px solid #eef0f3}
+.sbar button{border:1px solid #d1d5db;background:#fff;border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer;min-height:36px}
+.txt{padding:6px 14px 10px;border-top:1px solid #eef0f3;font-size:14px}
+.txt summary{cursor:pointer;color:var(--muted);font-size:13px;min-height:40px;display:flex;align-items:center}
+.txt p{margin:6px 0;white-space:pre-wrap}
+.txt .note{color:var(--muted);font-size:13px;border-left:3px solid var(--orange);padding-left:8px}
+.ex{background:#fff;border-radius:10px;padding:16px;margin:8px 0 20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ex a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--orange);color:#fff;border-radius:8px;text-decoration:none;font-weight:700;margin:6px 8px 0 0}
+.ex a.btn.alt{background:var(--navy)}
+.ex.rel{border-left:5px solid var(--orange)}
+.pn{display:flex;justify-content:space-between;gap:8px;margin:10px 0 24px}
+.pn a{flex:1;text-align:center;background:#fff;border-radius:10px;padding:14px;text-decoration:none;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.06);min-height:44px}
+footer{background:#1F2430;color:#AEB4C0;text-align:center;padding:24px 16px;font-size:13px;line-height:1.8}
+footer img{width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-right:6px;border:1px solid #fff;background:#fff}
+footer a{color:#fff}
+body.present{overflow:hidden}
+.pv{position:fixed;inset:0;background:#000;z-index:100;display:none;flex-direction:column}
+body.present .pv{display:flex}
+.pv .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:8px}
+.pv .stage .canvas{min-width:0;width:min(100%,calc((100vh - 60px)*13.33/7.5));box-shadow:0 0 30px rgba(0,0,0,.6)}
+.pv .bar{display:flex;justify-content:center;gap:10px;padding:8px;color:#fff;font-size:14px}
+.pv .bar button{background:#333;color:#fff;border:1px solid #555;border-radius:6px;padding:8px 14px;cursor:pointer;min-height:44px;font-size:14px}
+@media (max-width:700px){.txt{font-size:15px}.top nav a{padding:10px 8px;font-size:13px}.top .brand{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="top"><a class="brand" href="js-index.html"><img src="../images/shuge-portrait.png" alt="樹哥">樹哥學習天地</a><nav><a href="js-index.html">‹ 上一講</a><a href="js-index.html">課程索引</a><a href="js-index.html">下一講 ›</a></nav></div>
+<header class="hero"><div class="in">
+<span class="tag">原版 第 16 講 · W3Schools 章節(觀念教材)</span>
+<h1>HTML JavaScript</h1>
+<div class="en">HTML JavaScript</div>
+<div class="sub">&lt;script&gt; · getElementById · 內容/樣式/屬性 · &lt;noscript&gt;</div>
+<div class="src">教材來源:本單元依 <a href="https://www.w3schools.com/html/" target="_blank" rel="noopener" style="color:#fff">W3Schools HTML Tutorial</a> 章節架構編寫,所有範例為樹哥學習天地自行設計。共 6 頁。</div>
+</div></header>
+<main>
+<details class="toc"><summary>本講目錄(6 頁)</summary><div><a href="#s1">1. &lt; &gt;</a><a href="#s2">2. HTML 的 &lt;script&gt; 標籤</a><a href="#s3">3. JavaScript 初體驗</a><a href="#s4">4. HTML 的 &lt;noscript&gt; 標籤</a><a href="#s5">5. 本單元重點回顧</a><a href="#s6">6. 課堂練習</a></div></details>
+<section class="slide" id="s1">
+<div class="wrap"><div class="canvas" style="background:#1F2430">
+<div class="t fm ac vm" style="--x:7.6;--y:1.3;--w:5.2;--h:4.2;--fs:200;color:#2C3342;font-weight:700;"><div>&lt; &gt;</div></div>
+<div class="t fe ac vm" style="--x:7.6;--y:2.75;--w:5.2;--h:1.3;--fs:66;color:#E34F26;font-weight:700;"><div>JS</div></div>
+<div class="t fz" style="--x:0.8;--y:2.2;--w:6.8;--h:1.1;--fs:46;color:#FFFFFF;font-weight:700;"><div>HTML JavaScript</div></div>
+<div class="t fe" style="--x:0.8;--y:3.25;--w:6.8;--h:0.6;--fs:26;color:#C9CDD6;"><div>HTML JavaScript</div></div>
+<div class="t fz" style="--x:0.8;--y:4.1;--w:6.8;--h:0.5;--fs:15;color:#E34F26;"><div>&lt;script&gt; · getElementById · 內容/樣式/屬性 · &lt;noscript&gt;</div></div>
+<div class="t fz" style="--x:0.8;--y:6.5;--w:8;--h:0.4;--fs:12;color:#8A909C;"><div>教材來源:W3Schools — HTML Tutorial / HTML JavaScript</div></div>
+</div></div>
+<div class="sbar"><span>1 / 6</span><button type="button" onclick="present(0)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>&lt; &gt;</p><p>JS</p><p>HTML JavaScript</p><p>&lt;script&gt; · getElementById · 內容/樣式/屬性 · &lt;noscript&gt;</p><p>教材來源:W3Schools — HTML Tutorial / HTML JavaScript</p><p class="note"><b>教師備註:</b>本單元介紹 &lt;script&gt; 標籤、JavaScript 能做的三件事(改內容、改樣式、改屬性),以及 &lt;noscript&gt;。</p></details>
+</section>
+<section class="slide" id="s2">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>HTML 的 &lt;script&gt; 標籤</div></div>
+<div class="t fe" style="--x:0.6;--y:1.15;--w:12;--h:0.45;--fs:18;color:#E34F26;font-style:italic;"><div>The HTML &lt;script&gt; Tag</div></div>
+<div class="t fz" style="--x:0.6;--y:1.85;--w:12.1;--h:0.45;--fs:13;color:#2B2F38;font-weight:700;"><div>JavaScript 讓 HTML 網頁更有動態與互動性。&lt;script&gt; 標籤用來定義「用戶端腳本」(JavaScript)。它可以直接包含腳本敘述,或用 src 屬性指向外部的腳本檔案。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.3;--w:12.1;--h:0.4;--fs:12;color:#6B7280;"><div>JavaScript makes HTML pages more dynamic and interactive. The &lt;script&gt; tag is used to define a client-side script (JavaScript). It either contains script statements, or points to an external script file through the src attribute.</div></div>
+<div class="s rr" style="--x:0.6;--y:3.05;--w:6.2;--h:2;background:#282C34;border:calc(var(--u)*0.0139) solid #282C34;box-sizing:border-box;--r:0.12;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.25);"></div>
+<div class="s ov" style="--x:0.8;--y:3.23;--w:0.13;--h:0.13;background:#FF5F56;border:calc(var(--u)*0.0139) solid #FF5F56;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:1.02;--y:3.23;--w:0.13;--h:0.13;background:#FFBD2E;border:calc(var(--u)*0.0139) solid #FFBD2E;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:1.24;--y:3.23;--w:0.13;--h:0.13;background:#27C93F;border:calc(var(--u)*0.0139) solid #27C93F;box-sizing:border-box;"></div>
+<div class="t fm" style="--x:0.9;--y:3.55;--w:5.6;--h:1.35;--fs:10.5;line-height:1.38;"><div><span style="color:#7DD3FC;font-weight:700;">&lt;script&gt;</span><br><span style="color:#E6E6E6;">document.</span><span style="color:#7DD3FC;font-weight:700;">getElementById</span><span style="color:#E6E6E6;">(</span><span style="color:#A5D6A7;">&quot;demo&quot;</span><span style="color:#E6E6E6;">)</span><span style="color:#E6E6E6;">.innerHTML = </span><span style="color:#A5D6A7;">&quot;Hello JavaScript!&quot;</span><span style="color:#E6E6E6;">;</span><br><span style="color:#7DD3FC;font-weight:700;">&lt;/script&gt;</span></div></div>
+<div class="s rr" style="--x:0.6;--y:5.2;--w:6.2;--h:1.8;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fz" style="--x:0.85;--y:5.3;--w:5.7;--h:0.35;--fs:12;color:#E34F26;font-weight:700;"><div>JavaScript 常見的用途  Common uses</div></div>
+<div class="t fz" style="--x:0.85;--y:5.65;--w:5.7;--h:0.5;--fs:11;color:#2B2F38;"><div>圖片操作、表單驗證、動態改變內容。  Image manipulation, form validation, and dynamic changes of content.</div></div>
+<div class="t fz" style="--x:0.85;--y:6.15;--w:5.7;--h:0.75;--fs:10;color:#6B7280;"><div>要選取 HTML 元素,JavaScript 最常用 document.getElementById() 方法。  To select an HTML element, JavaScript most often uses the document.getElementById() method.</div></div>
+<div class="s rr" style="--x:7.1;--y:3.05;--w:5.65;--h:3.95;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #F4F5F7;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fz" style="--x:7.35;--y:3.15;--w:5.2;--h:0.35;--fs:12.5;color:#E34F26;font-weight:700;"><div>兩種寫法  Two ways to add a script</div></div>
+<div class="t fz" style="--x:7.35;--y:3.6;--w:5.2;--h:0.3;--fs:12;color:#2B2F38;font-weight:700;"><div>內嵌  Inline</div></div>
+<div class="t fz" style="--x:7.35;--y:3.88;--w:5.2;--h:0.3;--fs:9.5;color:#6B7280;"><div>直接把程式碼寫在 &lt;script&gt; 裡  Statements inside &lt;script&gt;</div></div>
+<div class="s rr" style="--x:7.35;--y:4.2;--w:5.15;--h:0.95;background:#282C34;border:calc(var(--u)*0.0139) solid #282C34;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm vm" style="--x:7.5;--y:4.2;--w:4.9;--h:0.95;--fs:10.5;line-height:1.32;"><div><span style="color:#7DD3FC;">&lt;script&gt;</span><br><span style="color:#7F8C9A;">  // 程式碼寫在這裡</span><br><span style="color:#7DD3FC;">&lt;/script&gt;</span></div></div>
+<div class="t fz" style="--x:7.35;--y:5.25;--w:5.2;--h:0.3;--fs:12;color:#2B2F38;font-weight:700;"><div>外部  External</div></div>
+<div class="t fz" style="--x:7.35;--y:5.53;--w:5.2;--h:0.3;--fs:9.5;color:#6B7280;"><div>用 src 指向 .js 檔案(建議)  Point to a .js file with src (recommended)</div></div>
+<div class="s rr" style="--x:7.35;--y:5.85;--w:5.15;--h:0.5;background:#282C34;border:calc(var(--u)*0.0139) solid #282C34;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm vm" style="--x:7.5;--y:5.85;--w:4.9;--h:0.5;--fs:10.5;line-height:1.32;"><div><span style="color:#F38A5D;">&lt;script</span><span style="color:#E6E6E6;"> </span><span style="color:#7DD3FC;font-weight:700;">src</span><span style="color:#E6E6E6;">=</span><span style="color:#A5D6A7;">&quot;myscript.js&quot;</span><span style="color:#F38A5D;">&gt;</span><span style="color:#F38A5D;">&lt;/script&gt;</span></div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>2</div></div>
+</div></div>
+<div class="sbar"><span>2 / 6</span><button type="button" onclick="present(1)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>HTML 的 &lt;script&gt; 標籤</p><p>The HTML &lt;script&gt; Tag</p><p>JavaScript 讓 HTML 網頁更有動態與互動性。&lt;script&gt; 標籤用來定義「用戶端腳本」(JavaScript)。它可以直接包含腳本敘述,或用 src 屬性指向外部的腳本檔案。</p><p>JavaScript makes HTML pages more dynamic and interactive. The &lt;script&gt; tag is used to define a client-side script (JavaScript). It either contains script statements, or points to an external script file through the src attribute.</p><p>&lt;script&gt;document.getElementById(&quot;demo&quot;).innerHTML = &quot;Hello JavaScript!&quot;;&lt;/script&gt;</p><p>JavaScript 常見的用途  Common uses</p><p>圖片操作、表單驗證、動態改變內容。  Image manipulation, form validation, and dynamic changes of content.</p><p>要選取 HTML 元素,JavaScript 最常用 document.getElementById() 方法。  To select an HTML element, JavaScript most often uses the document.getElementById() method.</p><p>兩種寫法  Two ways to add a script</p><p>內嵌  Inline</p><p>直接把程式碼寫在 &lt;script&gt; 裡  Statements inside &lt;script&gt;</p><p>&lt;script&gt;  // 程式碼寫在這裡&lt;/script&gt;</p><p>外部  External</p><p>用 src 指向 .js 檔案(建議)  Point to a .js file with src (recommended)</p><p>&lt;script src=&quot;myscript.js&quot;&gt;&lt;/script&gt;</p><p class="note"><b>教師備註:</b>&lt;script&gt; 可以放在 &lt;head&gt; 或 &lt;body&gt;。放在 &lt;body&gt; 最後面是常見做法,確保 HTML 元素都載入了才執行。</p></details>
+</section>
+<section class="slide" id="s3">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>JavaScript 初體驗</div></div>
+<div class="t fe" style="--x:0.6;--y:1.15;--w:12;--h:0.45;--fs:18;color:#E34F26;font-style:italic;"><div>A Taste of JavaScript</div></div>
+<div class="t fz" style="--x:0.6;--y:1.85;--w:12.1;--h:0.45;--fs:15;color:#2B2F38;font-weight:700;"><div>以下是 JavaScript 能做的幾件事:改變 HTML 的內容、改變 HTML 的樣式、改變 HTML 的屬性。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.3;--w:12.1;--h:0.4;--fs:12;color:#6B7280;"><div>Here are some examples of what JavaScript can do: change HTML content, change HTML styles, and change HTML attributes.</div></div>
+<div class="s rr" style="--x:0.6;--y:2.95;--w:3.8;--h:4.05;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #F4F5F7;box-sizing:border-box;--r:0.12;"></div>
+<div class="s ov" style="--x:0.8;--y:3.15;--w:0.45;--h:0.45;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:0.8;--y:3.15;--w:0.45;--h:0.45;--fs:13;color:#FFFFFF;font-weight:700;"><div>1</div></div>
+<div class="t fz vm" style="--x:1.4;--y:3.12;--w:2.8;--h:0.3;--fs:14;color:#2B2F38;font-weight:700;"><div>改變內容</div></div>
+<div class="t fe vm" style="--x:1.4;--y:3.4;--w:2.8;--h:0.25;--fs:9.5;color:#E34F26;font-style:italic;"><div>JavaScript Can Change Content</div></div>
+<div class="s rr" style="--x:0.8;--y:3.8;--w:3.4;--h:1.7;background:#282C34;border:calc(var(--u)*0.0139) solid #282C34;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm vm" style="--x:0.9;--y:3.85;--w:3.2;--h:1.6;--fs:8.5;line-height:1.38;"><div><span style="color:#E6E6E6;">document.</span><span style="color:#7DD3FC;font-weight:700;">getElementById</span><span style="color:#E6E6E6;">(</span><span style="color:#A5D6A7;">&quot;demo&quot;</span><span style="color:#E6E6E6;">)</span><span style="color:#E6E6E6;">.innerHTML</span><br><span style="color:#E6E6E6;">  = </span><span style="color:#A5D6A7;">&quot;Hello JavaScript!&quot;</span><span style="color:#E6E6E6;">;</span></div></div>
+<div class="s rr" style="--x:0.8;--y:5.65;--w:3.4;--h:1.2;background:#FFFFFF;border:calc(var(--u)*0.0208) solid #D1D5DB;box-sizing:border-box;--r:0.1;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.15);"></div>
+<div class="s" style="--x:0.8;--y:5.65;--w:3.4;--h:0.5;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s rr" style="--x:0.95;--y:5.74;--w:1.6;--h:0.32;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fe vm" style="--x:1.05;--y:5.74;--w:1.5;--h:0.32;--fs:9;color:#2B2F38;"><div>result</div></div>
+<div class="t ft vm" style="--x:1;--y:6.25;--w:3;--h:0.4;--fs:12;"><div>Hello JavaScript!</div></div>
+<div class="s rr" style="--x:4.75;--y:2.95;--w:3.8;--h:4.05;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="s ov" style="--x:4.95;--y:3.15;--w:0.45;--h:0.45;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:4.95;--y:3.15;--w:0.45;--h:0.45;--fs:13;color:#FFFFFF;font-weight:700;"><div>2</div></div>
+<div class="t fz vm" style="--x:5.55;--y:3.12;--w:2.8;--h:0.3;--fs:14;color:#2B2F38;font-weight:700;"><div>改變樣式</div></div>
+<div class="t fe vm" style="--x:5.55;--y:3.4;--w:2.8;--h:0.25;--fs:9.5;color:#E34F26;font-style:italic;"><div>JavaScript Can Change Styles</div></div>
+<div class="s rr" style="--x:4.95;--y:3.8;--w:3.4;--h:1.7;background:#282C34;border:calc(var(--u)*0.0139) solid #282C34;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm vm" style="--x:5.05;--y:3.85;--w:3.2;--h:1.6;--fs:8.5;line-height:1.38;"><div><span style="color:#E6E6E6;">document.</span><span style="color:#7DD3FC;font-weight:700;">getElementById</span><span style="color:#E6E6E6;">(</span><span style="color:#A5D6A7;">&quot;demo&quot;</span><span style="color:#E6E6E6;">)</span><span style="color:#E6E6E6;">.style</span><br><span style="color:#E6E6E6;">  .fontSize = </span><span style="color:#A5D6A7;">&quot;25px&quot;</span><span style="color:#E6E6E6;">;</span><br><span style="color:#E6E6E6;">  .color = </span><span style="color:#A5D6A7;">&quot;red&quot;</span><span style="color:#E6E6E6;">;</span><br><span style="color:#E6E6E6;">  .backgroundColor = </span><span style="color:#A5D6A7;">&quot;yellow&quot;</span><span style="color:#E6E6E6;">;</span></div></div>
+<div class="s rr" style="--x:4.95;--y:5.65;--w:3.4;--h:1.2;background:#FFFFFF;border:calc(var(--u)*0.0208) solid #D1D5DB;box-sizing:border-box;--r:0.1;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.15);"></div>
+<div class="s" style="--x:4.95;--y:5.65;--w:3.4;--h:0.5;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s rr" style="--x:5.1;--y:5.74;--w:1.6;--h:0.32;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fe vm" style="--x:5.2;--y:5.74;--w:1.5;--h:0.32;--fs:9;color:#2B2F38;"><div>result</div></div>
+<div class="s" style="--x:5.15;--y:6.2;--w:3;--h:0.5;background:#FFFF00;border:calc(var(--u)*0.0139) solid #FFFF00;box-sizing:border-box;"></div>
+<div class="t ft vm" style="--x:5.15;--y:6.2;--w:3;--h:0.5;--fs:16;color:#FF0000;"><div>Hello JavaScript!</div></div>
+<div class="s rr" style="--x:8.9;--y:2.95;--w:3.8;--h:4.05;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #F4F5F7;box-sizing:border-box;--r:0.12;"></div>
+<div class="s ov" style="--x:9.1;--y:3.15;--w:0.45;--h:0.45;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:9.1;--y:3.15;--w:0.45;--h:0.45;--fs:13;color:#FFFFFF;font-weight:700;"><div>3</div></div>
+<div class="t fz vm" style="--x:9.7;--y:3.12;--w:2.8;--h:0.3;--fs:14;color:#2B2F38;font-weight:700;"><div>改變屬性</div></div>
+<div class="t fe vm" style="--x:9.7;--y:3.4;--w:2.8;--h:0.25;--fs:9.5;color:#E34F26;font-style:italic;"><div>JavaScript Can Change Attributes</div></div>
+<div class="s rr" style="--x:9.1;--y:3.8;--w:3.4;--h:1.7;background:#282C34;border:calc(var(--u)*0.0139) solid #282C34;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm vm" style="--x:9.2;--y:3.85;--w:3.2;--h:1.6;--fs:8.5;line-height:1.38;"><div><span style="color:#E6E6E6;">document.</span><span style="color:#7DD3FC;font-weight:700;">getElementById</span><span style="color:#E6E6E6;">(</span><span style="color:#A5D6A7;">&quot;image&quot;</span><span style="color:#E6E6E6;">)</span><span style="color:#E6E6E6;">.src</span><br><span style="color:#E6E6E6;">  = </span><span style="color:#A5D6A7;">&quot;picture.gif&quot;</span><span style="color:#E6E6E6;">;</span></div></div>
+<div class="s rr" style="--x:9.1;--y:5.65;--w:3.4;--h:1.2;background:#FFFFFF;border:calc(var(--u)*0.0208) solid #D1D5DB;box-sizing:border-box;--r:0.1;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.15);"></div>
+<div class="s" style="--x:9.1;--y:5.65;--w:3.4;--h:0.5;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s rr" style="--x:9.25;--y:5.74;--w:1.6;--h:0.32;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fe vm" style="--x:9.35;--y:5.74;--w:1.5;--h:0.32;--fs:9;color:#2B2F38;"><div>result</div></div>
+<div class="s" style="--x:9.3;--y:6.2;--w:0.7;--h:0.5;background:#DDE3EA;border:calc(var(--u)*0.0139) solid #9CA3AF;box-sizing:border-box;"></div>
+<div class="t fm ac vm" style="--x:9.3;--y:6.2;--w:0.7;--h:0.5;--fs:8;color:#6B7280;"><div>img</div></div>
+<div class="t fz vm" style="--x:10.1;--y:6.25;--w:2.2;--h:0.4;--fs:9;color:#E34F26;"><div>→ 換成 picture.gif</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>3</div></div>
+</div></div>
+<div class="sbar"><span>3 / 6</span><button type="button" onclick="present(2)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>JavaScript 初體驗</p><p>A Taste of JavaScript</p><p>以下是 JavaScript 能做的幾件事:改變 HTML 的內容、改變 HTML 的樣式、改變 HTML 的屬性。</p><p>Here are some examples of what JavaScript can do: change HTML content, change HTML styles, and change HTML attributes.</p><p>改變內容</p><p>JavaScript Can Change Content</p><p>document.getElementById(&quot;demo&quot;).innerHTML  = &quot;Hello JavaScript!&quot;;</p><p>result</p><p>Hello JavaScript!</p><p>改變樣式</p><p>JavaScript Can Change Styles</p><p>document.getElementById(&quot;demo&quot;).style  .fontSize = &quot;25px&quot;;  .color = &quot;red&quot;;  .backgroundColor = &quot;yellow&quot;;</p><p>改變屬性</p><p>JavaScript Can Change Attributes</p><p>document.getElementById(&quot;image&quot;).src  = &quot;picture.gif&quot;;</p><p>img</p><p>→ 換成 picture.gif</p><p class="note"><b>教師備註:</b>三個範例都以 getElementById 開頭:先「找到」元素,再「改」它的 innerHTML / style / src。這是 DOM 操作的基本模式。</p></details>
+</section>
+<section class="slide" id="s4">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>HTML 的 &lt;noscript&gt; 標籤</div></div>
+<div class="t fe" style="--x:0.6;--y:1.15;--w:12;--h:0.45;--fs:18;color:#E34F26;font-style:italic;"><div>The HTML &lt;noscript&gt; Tag</div></div>
+<div class="t fz" style="--x:0.6;--y:1.85;--w:12.1;--h:0.45;--fs:15;color:#2B2F38;font-weight:700;"><div>&lt;noscript&gt; 標籤用來定義替代內容,顯示給「瀏覽器停用了腳本」或「瀏覽器不支援腳本」的使用者看。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.3;--w:12.1;--h:0.4;--fs:12;color:#6B7280;"><div>The &lt;noscript&gt; tag defines an alternate content to be displayed to users that have disabled scripts in their browser or have a browser that doesn't support scripts.</div></div>
+<div class="s rr" style="--x:0.6;--y:2.95;--w:6.6;--h:2.6;background:#282C34;border:calc(var(--u)*0.0139) solid #282C34;box-sizing:border-box;--r:0.12;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.25);"></div>
+<div class="s ov" style="--x:0.8;--y:3.13;--w:0.13;--h:0.13;background:#FF5F56;border:calc(var(--u)*0.0139) solid #FF5F56;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:1.02;--y:3.13;--w:0.13;--h:0.13;background:#FFBD2E;border:calc(var(--u)*0.0139) solid #FFBD2E;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:1.24;--y:3.13;--w:0.13;--h:0.13;background:#27C93F;border:calc(var(--u)*0.0139) solid #27C93F;box-sizing:border-box;"></div>
+<div class="t fm" style="--x:0.9;--y:3.45;--w:6;--h:1.95;--fs:10.5;line-height:1.38;"><div><span style="color:#7DD3FC;font-weight:700;">&lt;script&gt;</span><br><span style="color:#E6E6E6;">document.</span><span style="color:#7DD3FC;font-weight:700;">getElementById</span><span style="color:#E6E6E6;">(</span><span style="color:#A5D6A7;">&quot;demo&quot;</span><span style="color:#E6E6E6;">)</span><span style="color:#E6E6E6;">.innerHTML = </span><span style="color:#A5D6A7;">&quot;Hello JavaScript!&quot;</span><span style="color:#E6E6E6;">;</span><br><span style="color:#7DD3FC;font-weight:700;">&lt;/script&gt;</span><br><span style="color:#FBBF24;font-weight:700;">&lt;noscript&gt;</span><span style="color:#E6E6E6;">Sorry, your browser does not</span><br><span style="color:#E6E6E6;">  support JavaScript!</span><span style="color:#FBBF24;font-weight:700;">&lt;/noscript&gt;</span></div></div>
+<div class="t fz" style="--x:7.5;--y:2.95;--w:5.25;--h:0.3;--fs:11.5;color:#E34F26;font-weight:700;"><div>兩種情況  Two cases</div></div>
+<div class="s rr" style="--x:7.5;--y:3.3;--w:5.25;--h:1.3;background:#FFFFFF;border:calc(var(--u)*0.0208) solid #D1D5DB;box-sizing:border-box;--r:0.1;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.15);"></div>
+<div class="s" style="--x:7.5;--y:3.3;--w:5.25;--h:0.5;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s rr" style="--x:7.65;--y:3.39;--w:1.6;--h:0.32;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fe vm" style="--x:7.75;--y:3.39;--w:1.5;--h:0.32;--fs:9;color:#2B2F38;"><div>JavaScript ON</div></div>
+<div class="t ft vm" style="--x:7.75;--y:3.9;--w:4.8;--h:0.4;--fs:12;"><div>Hello JavaScript!</div></div>
+<div class="t fz vm" style="--x:9.6;--y:3.9;--w:3.1;--h:0.4;--fs:8.5;color:#E34F26;"><div>← &lt;script&gt; 執行,&lt;noscript&gt; 不顯示</div></div>
+<div class="s rr" style="--x:7.5;--y:4.75;--w:5.25;--h:1.3;background:#FFFFFF;border:calc(var(--u)*0.0208) solid #D1D5DB;box-sizing:border-box;--r:0.1;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.15);"></div>
+<div class="s" style="--x:7.5;--y:4.75;--w:5.25;--h:0.5;background:#F4F5F7;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;"></div>
+<div class="s rr" style="--x:7.65;--y:4.84;--w:1.6;--h:0.32;background:#FFFFFF;border:calc(var(--u)*0.0139) solid #D1D5DB;box-sizing:border-box;--r:0.06;"></div>
+<div class="t fe vm" style="--x:7.75;--y:4.84;--w:1.5;--h:0.32;--fs:9;color:#2B2F38;"><div>JavaScript OFF</div></div>
+<div class="t ft vm" style="--x:7.75;--y:5.3;--w:4.8;--h:0.45;--fs:10.5;"><div>Sorry, your browser does not support JavaScript!</div></div>
+<div class="s rr" style="--x:0.6;--y:5.7;--w:12.15;--h:1.3;background:#FBE9E3;border:calc(var(--u)*0.0139) solid #FBE9E3;box-sizing:border-box;--r:0.12;"></div>
+<div class="t fz" style="--x:0.85;--y:5.8;--w:11.6;--h:0.6;--fs:11;color:#2B2F38;"><div>&lt;noscript&gt; 可以放在 &lt;head&gt; 或 &lt;body&gt;。放在 &lt;head&gt; 時,裡面只能放 &lt;link&gt;、&lt;style&gt;、&lt;meta&gt;。現在幾乎所有瀏覽器都支援 JavaScript,但有些使用者會為了安全或隱私而關閉它。</div></div>
+<div class="t fe" style="--x:0.85;--y:6.4;--w:11.6;--h:0.5;--fs:9;color:#6B7280;"><div>&lt;noscript&gt; can be used in both &lt;head&gt; and &lt;body&gt;. Inside &lt;head&gt; it can only contain &lt;link&gt;, &lt;style&gt; and &lt;meta&gt;. Nearly all browsers support JavaScript today, but some users disable it for security or privacy.</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>4</div></div>
+</div></div>
+<div class="sbar"><span>4 / 6</span><button type="button" onclick="present(3)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>HTML 的 &lt;noscript&gt; 標籤</p><p>The HTML &lt;noscript&gt; Tag</p><p>&lt;noscript&gt; 標籤用來定義替代內容,顯示給「瀏覽器停用了腳本」或「瀏覽器不支援腳本」的使用者看。</p><p>The &lt;noscript&gt; tag defines an alternate content to be displayed to users that have disabled scripts in their browser or have a browser that doesn't support scripts.</p><p>&lt;script&gt;document.getElementById(&quot;demo&quot;).innerHTML = &quot;Hello JavaScript!&quot;;&lt;/script&gt;&lt;noscript&gt;Sorry, your browser does not  support JavaScript!&lt;/noscript&gt;</p><p>兩種情況  Two cases</p><p>JavaScript ON</p><p>Hello JavaScript!</p><p>← &lt;script&gt; 執行,&lt;noscript&gt; 不顯示</p><p>JavaScript OFF</p><p>Sorry, your browser does not support JavaScript!</p><p>&lt;noscript&gt; 可以放在 &lt;head&gt; 或 &lt;body&gt;。放在 &lt;head&gt; 時,裡面只能放 &lt;link&gt;、&lt;style&gt;、&lt;meta&gt;。現在幾乎所有瀏覽器都支援 JavaScript,但有些使用者會為了安全或隱私而關閉它。</p><p>&lt;noscript&gt; can be used in both &lt;head&gt; and &lt;body&gt;. Inside &lt;head&gt; it can only contain &lt;link&gt;, &lt;style&gt; and &lt;meta&gt;. Nearly all browsers support JavaScript today, but some users disable it for security or privacy.</p><p class="note"><b>教師備註:</b>示範關閉 JavaScript:Chrome 設定 → 隱私權和安全性 → 網站設定 → JavaScript。關掉後重新整理就會看到 noscript 的內容。</p></details>
+</section>
+<section class="slide" id="s5">
+<div class="wrap"><div class="canvas" style="background:#1F2430">
+<div class="t fz" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#FFFFFF;font-weight:700;"><div>本單元重點回顧</div></div>
+<div class="t fe" style="--x:0.6;--y:1.15;--w:12;--h:0.45;--fs:18;color:#C9CDD6;font-style:italic;"><div>Summary</div></div>
+<div class="s rr" style="--x:0.6;--y:1.9;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.0139) solid #2A3040;box-sizing:border-box;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:2.035;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:2.035;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>&lt;script&gt;</div></div>
+<div class="t fz vm" style="--x:2.95;--y:1.96;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>&lt;script&gt; 定義用戶端腳本;可內嵌程式碼,或用 src 引入 .js 檔</div></div>
+<div class="t fe vm" style="--x:2.95;--y:2.26;--w:9.6;--h:0.302;--fs:10.5;color:#AEB4C0;"><div>&lt;script&gt; defines a client-side script; inline, or external via src</div></div>
+<div class="s rr" style="--x:0.6;--y:2.72;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.0139) solid #2A3040;box-sizing:border-box;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:2.855;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:2.855;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>getElementById</div></div>
+<div class="t fz vm" style="--x:2.95;--y:2.78;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>document.getElementById() 用 id 找到要操作的元素</div></div>
+<div class="t fe vm" style="--x:2.95;--y:3.08;--w:9.6;--h:0.302;--fs:10.5;color:#AEB4C0;"><div>document.getElementById() selects the element to work on</div></div>
+<div class="s rr" style="--x:0.6;--y:3.54;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.0139) solid #2A3040;box-sizing:border-box;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:3.675;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:3.675;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>.innerHTML</div></div>
+<div class="t fz vm" style="--x:2.95;--y:3.6;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>改變內容  Change content</div></div>
+<div class="t fe vm" style="--x:2.95;--y:3.9;--w:9.6;--h:0.302;--fs:10.5;color:#AEB4C0;"><div>JavaScript can change HTML content</div></div>
+<div class="s rr" style="--x:0.6;--y:4.36;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.0139) solid #2A3040;box-sizing:border-box;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:4.495;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:4.495;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>.style</div></div>
+<div class="t fz vm" style="--x:2.95;--y:4.42;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>改變樣式  Change styles(fontSize、color、backgroundColor…)</div></div>
+<div class="t fe vm" style="--x:2.95;--y:4.72;--w:9.6;--h:0.302;--fs:10.5;color:#AEB4C0;"><div>JavaScript can change HTML styles</div></div>
+<div class="s rr" style="--x:0.6;--y:5.18;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.0139) solid #2A3040;box-sizing:border-box;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:5.315;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:5.315;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>.src</div></div>
+<div class="t fz vm" style="--x:2.95;--y:5.24;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>改變屬性  Change attributes(例如圖片的 src)</div></div>
+<div class="t fe vm" style="--x:2.95;--y:5.54;--w:9.6;--h:0.302;--fs:10.5;color:#AEB4C0;"><div>JavaScript can change HTML attributes</div></div>
+<div class="s rr" style="--x:0.6;--y:6;--w:12.1;--h:0.72;background:#2A3040;border:calc(var(--u)*0.0139) solid #2A3040;box-sizing:border-box;--r:0.1;"></div>
+<div class="s rr" style="--x:0.8;--y:6.135;--w:1.9;--h:0.45;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;--r:0.08;"></div>
+<div class="t fm ac vm" style="--x:0.8;--y:6.135;--w:1.9;--h:0.45;--fs:11.5;color:#F38A5D;font-weight:700;"><div>&lt;noscript&gt;</div></div>
+<div class="t fz vm" style="--x:2.95;--y:6.06;--w:9.6;--h:0.36;--fs:14;color:#FFFFFF;font-weight:700;"><div>&lt;noscript&gt; 給不支援或停用腳本的瀏覽器看的替代內容</div></div>
+<div class="t fe vm" style="--x:2.95;--y:6.36;--w:9.6;--h:0.302;--fs:10.5;color:#AEB4C0;"><div>&lt;noscript&gt; shows alternate content when scripts are unsupported or disabled</div></div>
+<div class="t fz" style="--x:0.6;--y:6.85;--w:12.1;--h:0.4;--fs:10;color:#AEB4C0;"><div>標籤參考  Tag Reference:  &lt;script&gt; 定義用戶端腳本 Defines a client-side script  ·  &lt;noscript&gt; 不支援腳本時的替代內容 Alternate content for unsupported scripts</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>5</div></div>
+</div></div>
+<div class="sbar"><span>5 / 6</span><button type="button" onclick="present(4)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>本單元重點回顧</p><p>Summary</p><p>&lt;script&gt;</p><p>&lt;script&gt; 定義用戶端腳本;可內嵌程式碼,或用 src 引入 .js 檔</p><p>&lt;script&gt; defines a client-side script; inline, or external via src</p><p>getElementById</p><p>document.getElementById() 用 id 找到要操作的元素</p><p>document.getElementById() selects the element to work on</p><p>.innerHTML</p><p>改變內容  Change content</p><p>JavaScript can change HTML content</p><p>.style</p><p>改變樣式  Change styles(fontSize、color、backgroundColor…)</p><p>JavaScript can change HTML styles</p><p>.src</p><p>改變屬性  Change attributes(例如圖片的 src)</p><p>JavaScript can change HTML attributes</p><p>&lt;noscript&gt;</p><p>&lt;noscript&gt; 給不支援或停用腳本的瀏覽器看的替代內容</p><p>&lt;noscript&gt; shows alternate content when scripts are unsupported or disabled</p><p>標籤參考  Tag Reference:  &lt;script&gt; 定義用戶端腳本 Defines a client-side script  ·  &lt;noscript&gt; 不支援腳本時的替代內容 Alternate content for unsupported scripts</p><p class="note"><b>教師備註:</b>下一單元:HTML 檔案路徑 (HTML File Paths)。</p></details>
+</section>
+<section class="slide" id="s6">
+<div class="wrap"><div class="canvas" style="background:#FFFFFF">
+<div class="t fz" style="--x:0.6;--y:0.45;--w:12;--h:0.75;--fs:34;color:#1F2430;font-weight:700;"><div>課堂練習</div></div>
+<div class="t fe" style="--x:0.6;--y:1.15;--w:12;--h:0.45;--fs:18;color:#E34F26;font-style:italic;"><div>Try It Yourself</div></div>
+<div class="t fz" style="--x:0.6;--y:1.85;--w:6.4;--h:0.5;--fs:16;color:#2B2F38;font-weight:700;"><div>做一個 script.html,用按鈕觸發三種改變。</div></div>
+<div class="t fe" style="--x:0.6;--y:2.35;--w:6.4;--h:0.4;--fs:12;color:#6B7280;"><div>Build script.html — three changes triggered by buttons.</div></div>
+<div class="s ov" style="--x:0.6;--y:3.06;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:3.06;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>1</div></div>
+<div class="t fz vm" style="--x:1.25;--y:3;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>一個 &lt;p id=&quot;demo&quot;&gt; 與一張 &lt;img id=&quot;pic&quot;&gt;</div></div>
+<div class="t fe vm" style="--x:1.25;--y:3.31;--w:5.75;--h:0.28;--fs:10;color:#6B7280;"><div>A &lt;p id=&quot;demo&quot;&gt; and an &lt;img id=&quot;pic&quot;&gt;</div></div>
+<div class="s ov" style="--x:0.6;--y:3.76;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:3.76;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>2</div></div>
+<div class="t fz vm" style="--x:1.25;--y:3.7;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>按鈕 1:把 demo 的文字換掉</div></div>
+<div class="t fe vm" style="--x:1.25;--y:4.01;--w:5.75;--h:0.28;--fs:10;color:#6B7280;"><div>Button 1: change the text of demo</div></div>
+<div class="s ov" style="--x:0.6;--y:4.46;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:4.46;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>3</div></div>
+<div class="t fz vm" style="--x:1.25;--y:4.4;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>按鈕 2:把 demo 變成紅字黃底、25px</div></div>
+<div class="t fe vm" style="--x:1.25;--y:4.71;--w:5.75;--h:0.28;--fs:10;color:#6B7280;"><div>Button 2: red text, yellow background, 25px</div></div>
+<div class="s ov" style="--x:0.6;--y:5.16;--w:0.48;--h:0.48;background:#E34F26;border:calc(var(--u)*0.0139) solid #E34F26;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:5.16;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>4</div></div>
+<div class="t fz vm" style="--x:1.25;--y:5.1;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>按鈕 3:把 pic 的 src 換成另一張圖</div></div>
+<div class="t fe vm" style="--x:1.25;--y:5.41;--w:5.75;--h:0.28;--fs:10;color:#6B7280;"><div>Button 3: swap the src of pic</div></div>
+<div class="s ov" style="--x:0.6;--y:5.86;--w:0.48;--h:0.48;background:#1F2430;border:calc(var(--u)*0.0139) solid #1F2430;box-sizing:border-box;"></div>
+<div class="t fe ac vm" style="--x:0.6;--y:5.86;--w:0.48;--h:0.48;--fs:13;color:#FFFFFF;font-weight:700;"><div>5</div></div>
+<div class="t fz vm" style="--x:1.25;--y:5.8;--w:5.75;--h:0.32;--fs:12.5;color:#2B2F38;font-weight:700;"><div>加一個 &lt;noscript&gt;,關掉 JavaScript 測試看看</div></div>
+<div class="t fe vm" style="--x:1.25;--y:6.11;--w:5.75;--h:0.28;--fs:10;color:#6B7280;"><div>Add a &lt;noscript&gt; and test with JavaScript off</div></div>
+<div class="s rr" style="--x:7.4;--y:1.85;--w:5.35;--h:4.9;background:#282C34;border:calc(var(--u)*0.0139) solid #282C34;box-sizing:border-box;--r:0.12;box-shadow:0 calc(var(--u)*0.0278) calc(var(--u)*0.0833) rgba(0,0,0,0.25);"></div>
+<div class="s ov" style="--x:7.6;--y:2.03;--w:0.13;--h:0.13;background:#FF5F56;border:calc(var(--u)*0.0139) solid #FF5F56;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:7.82;--y:2.03;--w:0.13;--h:0.13;background:#FFBD2E;border:calc(var(--u)*0.0139) solid #FFBD2E;box-sizing:border-box;"></div>
+<div class="s ov" style="--x:8.04;--y:2.03;--w:0.13;--h:0.13;background:#27C93F;border:calc(var(--u)*0.0139) solid #27C93F;box-sizing:border-box;"></div>
+<div class="t fm" style="--x:7.7;--y:2.35;--w:4.75;--h:4.25;--fs:10;line-height:1.38;"><div><span style="color:#F38A5D;">&lt;p</span><span style="color:#E6E6E6;"> </span><span style="color:#7DD3FC;font-weight:700;">id</span><span style="color:#E6E6E6;">=</span><span style="color:#A5D6A7;">&quot;demo&quot;</span><span style="color:#F38A5D;">&gt;</span><span style="color:#E6E6E6;">原本的文字</span><span style="color:#F38A5D;">&lt;/p&gt;</span><br><span style="color:#F38A5D;">&lt;img</span><span style="color:#E6E6E6;"> </span><span style="color:#7DD3FC;font-weight:700;">id</span><span style="color:#E6E6E6;">=</span><span style="color:#A5D6A7;">&quot;pic&quot;</span><span style="color:#E6E6E6;"> </span><span style="color:#7DD3FC;font-weight:700;">src</span><span style="color:#E6E6E6;">=</span><span style="color:#A5D6A7;">&quot;a.jpg&quot;</span><span style="color:#E6E6E6;"> </span><span style="color:#7DD3FC;font-weight:700;">width</span><span style="color:#E6E6E6;">=</span><span style="color:#A5D6A7;">&quot;100&quot;</span><span style="color:#F38A5D;">&gt;</span><br><span style="color:#E6E6E6;"></span><br><span style="color:#F38A5D;">&lt;button</span><span style="color:#E6E6E6;"> </span><span style="color:#7DD3FC;font-weight:700;">onclick</span><span style="color:#E6E6E6;">=</span><span style="color:#A5D6A7;">&quot;changeText()&quot;</span><span style="color:#F38A5D;">&gt;</span><span style="color:#E6E6E6;">改文字</span><span style="color:#F38A5D;">&lt;/button&gt;</span><br><span style="color:#F38A5D;">&lt;button</span><span style="color:#E6E6E6;"> </span><span style="color:#7DD3FC;font-weight:700;">onclick</span><span style="color:#E6E6E6;">=</span><span style="color:#A5D6A7;">&quot;changeStyle()&quot;</span><span style="color:#F38A5D;">&gt;</span><span style="color:#E6E6E6;">改樣式</span><span style="color:#F38A5D;">&lt;/button&gt;</span><br><span style="color:#F38A5D;">&lt;button</span><span style="color:#E6E6E6;"> </span><span style="color:#7DD3FC;font-weight:700;">onclick</span><span style="color:#E6E6E6;">=</span><span style="color:#A5D6A7;">&quot;changeImg()&quot;</span><span style="color:#F38A5D;">&gt;</span><span style="color:#E6E6E6;">換圖片</span><span style="color:#F38A5D;">&lt;/button&gt;</span><br><span style="color:#E6E6E6;"></span><br><span style="color:#7DD3FC;">&lt;script&gt;</span><br><span style="color:#C4B5FD;">function </span><span style="color:#FBBF24;">changeText</span><span style="color:#E6E6E6;">() {</span><br><span style="color:#E6E6E6;">  </span><span style="color:#E6E6E6;">document.</span><span style="color:#7DD3FC;font-weight:700;">getElementById</span><span style="color:#E6E6E6;">(</span><span style="color:#A5D6A7;">&quot;demo&quot;</span><span style="color:#E6E6E6;">)</span><span style="color:#E6E6E6;">.innerHTML</span><br><span style="color:#E6E6E6;">    = </span><span style="color:#A5D6A7;">&quot;改好了!&quot;</span><span style="color:#E6E6E6;">;</span><br><span style="color:#E6E6E6;">}</span><br><span style="color:#C4B5FD;">function </span><span style="color:#FBBF24;">changeStyle</span><span style="color:#E6E6E6;">() { ... }</span><br><span style="color:#C4B5FD;">function </span><span style="color:#FBBF24;">changeImg</span><span style="color:#E6E6E6;">() { ... }</span><br><span style="color:#7DD3FC;">&lt;/script&gt;</span><br><span style="color:#FBBF24;">&lt;noscript&gt;</span><span style="color:#E6E6E6;">請開啟 JavaScript</span><span style="color:#FBBF24;">&lt;/noscript&gt;</span></div></div>
+<div class="t fz" style="--x:0.6;--y:6.95;--w:11;--h:0.35;--fs:10;color:#6B7280;"><div>參考資料 Reference:W3Schools HTML JavaScript — https://www.w3schools.com/html/html_scripts.asp</div></div>
+<div class="t fe ar" style="--x:12.33;--y:6.95;--w:0.6;--h:0.35;--fs:11;color:#6B7280;"><div>6</div></div>
+</div></div>
+<div class="sbar"><span>6 / 6</span><button type="button" onclick="present(5)">▣ 全螢幕</button></div>
+<details class="txt"><summary>文字版(手機閱讀 / 複製用)</summary><p>課堂練習</p><p>Try It Yourself</p><p>做一個 script.html,用按鈕觸發三種改變。</p><p>Build script.html — three changes triggered by buttons.</p><p>一個 &lt;p id=&quot;demo&quot;&gt; 與一張 &lt;img id=&quot;pic&quot;&gt;</p><p>A &lt;p id=&quot;demo&quot;&gt; and an &lt;img id=&quot;pic&quot;&gt;</p><p>按鈕 1:把 demo 的文字換掉</p><p>Button 1: change the text of demo</p><p>按鈕 2:把 demo 變成紅字黃底、25px</p><p>Button 2: red text, yellow background, 25px</p><p>按鈕 3:把 pic 的 src 換成另一張圖</p><p>Button 3: swap the src of pic</p><p>加一個 &lt;noscript&gt;,關掉 JavaScript 測試看看</p><p>Add a &lt;noscript&gt; and test with JavaScript off</p><p>&lt;p id=&quot;demo&quot;&gt;原本的文字&lt;/p&gt;&lt;img id=&quot;pic&quot; src=&quot;a.jpg&quot; width=&quot;100&quot;&gt;&lt;button onclick=&quot;changeText()&quot;&gt;改文字&lt;/button&gt;&lt;button onclick=&quot;changeStyle()&quot;&gt;改樣式&lt;/button&gt;&lt;button onclick=&quot;changeImg()&quot;&gt;換圖片&lt;/button&gt;&lt;script&gt;function changeText() {  document.getElementById(&quot;demo&quot;).innerHTML    = &quot;改好了!&quot;;}function changeStyle() { ... }function changeImg() { ... }&lt;/script&gt;&lt;noscript&gt;請開啟 JavaScript&lt;/noscript&gt;</p><p>參考資料 Reference:W3Schools HTML JavaScript — https://www.w3schools.com/html/html_scripts.asp</p><p class="note"><b>教師備註:</b>練習約 20 分鐘。changeStyle 與 changeImg 請學生依照第 3 頁的範例自己補完。</p></details>
+</section>
+
+<div class="ex rel"><b>動手練習版(加強版)</b><br><span style="color:var(--muted);font-size:14px">讀完這一講,打開加強版跟著一步一步打,右邊馬上看到結果。</span><br><a class="btn" href="lesson17.html">加強版17 按鈕與 JavaScript 初體驗</a></div>
+<div class="pn"><a href="js-index.html">‹ 上一講</a><a href="js-index.html">回課程索引</a><a href="js-index.html">下一講 ›</a></div>
+</main>
+<footer><img src="../images/shuge-portrait.png" alt="">樹哥學習天地 · 學習 · 成長 · 分享 · 共好 · © 2026<br>內容依 <a href="https://www.w3schools.com/html/" target="_blank" rel="noopener">W3Schools HTML Tutorial</a> 編寫製作,範例為自行設計;僅供教學使用。</footer>
+<div class="pv" id="pv"><div class="stage" id="pvStage"></div><div class="bar"><button type="button" onclick="pvGo(-1)">‹ 上一頁</button><span id="pvNo"></span><button type="button" onclick="pvGo(1)">下一頁 ›</button><button type="button" onclick="pvExit()">✕ 離開 (Esc)</button></div></div>
+<script>
+function toggleLive(b){var f=b.parentNode.querySelector('.lf');if(!f)return;if(!f.getAttribute('srcdoc'))f.setAttribute('srcdoc',f.getAttribute('data-src'));f.classList.toggle('on');b.classList.toggle('on');b.textContent=f.classList.contains('on')?'■ 關閉預覽':'▶ 即時預覽 LIVE';}
+var pvI=0,pvN=6;
+function present(i){pvI=i;document.body.classList.add('present');pvShow();}
+function pvShow(){var src=document.querySelectorAll('.slide .canvas')[pvI];var st=document.getElementById('pvStage');st.innerHTML='';var c=src.cloneNode(true);c.querySelectorAll('.lf').forEach(function(f){var d=f.getAttribute('data-src');if(f.classList.contains('on'))f.setAttribute('srcdoc',d);});st.appendChild(c);document.getElementById('pvNo').textContent=(pvI+1)+' / '+pvN;}
+function pvGo(d){pvI=Math.min(pvN-1,Math.max(0,pvI+d));pvShow();}
+function pvExit(){document.body.classList.remove('present');document.getElementById('s'+(pvI+1)).scrollIntoView();}
+document.addEventListener('keydown',function(e){if(!document.body.classList.contains('present'))return;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')pvGo(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')pvGo(-1);else if(e.key==='Escape')pvExit();});
+</script>
+</body>
+</html>

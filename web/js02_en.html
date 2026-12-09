@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-bi="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JS 第 2 課 寫第一個程式：三種輸出方法 Your First Program: Three Ways to Output | 樹哥學習天地</title>
+<meta name="description" content="JavaScript 基礎第 2 課：寫第一個程式：三種輸出方法 這一課學三種把文字顯示出來的方法。 影片、可直接執行的練習、小測驗與重點整理。">
+<meta name="keywords" content="JavaScript教學,JS入門,JavaScript 基礎,網頁設計教學,樹哥,樹哥學習天地,樹哥學習平台,樹哥教學平台">
+<link rel="canonical" href="https://cc5.ocu.edu.tw/wu/w3c_html/web/js02_en.html">
+<meta property="og:title" content="JS 第 2 課 寫第一個程式：三種輸出方法 Your First Program: Three Ways to Output">
+<meta property="og:description" content="JavaScript 基礎第 2 課：寫第一個程式：三種輸出方法 這一課學三種把文字顯示出來的方法。 影片、可直接執行的練習、小測驗與重點整理。">
+<meta property="og:site_name" content="樹哥學習天地">
+<meta property="og:image" content="https://cc5.ocu.edu.tw/wu/w3c_html/images/shuge-portrait.png">
+<link rel="icon" type="image/png" href="../images/shuge-portrait.png">
+<style>
+:root{--navy:#1F3A5F;--orange:#E34F26;--ink:#2B2F38;--muted:#5b6478;--bg:#F4F5F7;--line:#e2e5ea}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC','Segoe UI',sans-serif;line-height:1.7;font-size:17px}
+a{color:var(--navy)}
+.en{display:block;color:var(--muted);font-weight:400}
+.en-i{color:var(--muted);font-weight:400;margin-left:.35em}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:6px 16px;flex-wrap:wrap}
+.top .brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;min-height:44px}
+.top .brand img{width:28px;height:28px;border-radius:50%;border:1.5px solid #fff;background:#fff}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;padding:0 12px;border-radius:6px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.top nav a.on{background:var(--orange);font-weight:700}.top nav a:hover{background:rgba(255,255,255,.18)}
+header.hero{background:linear-gradient(135deg,#1F3A5F,#2C5282 60%,#2F6B8F);color:#fff;padding:clamp(22px,4vw,44px) 16px}
+header.hero .in,main{max-width:900px;margin:0 auto}
+header.hero .tag{display:inline-block;background:var(--orange);font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:10px}
+header.hero h1{font-size:clamp(26px,5vw,38px);margin:0 0 4px;line-height:1.25}
+header.hero .h1en{font-size:clamp(20px,3.6vw,28px);opacity:.9;font-style:italic;margin-bottom:12px}
+header.hero .goal{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 14px}
+header.hero .en{color:#d6e2f0}
+main{padding:16px}
+section.card{background:#fff;border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+h2{font-size:22px;color:var(--navy);margin:0 0 10px;padding-left:12px;border-left:5px solid var(--orange);line-height:1.35}
+h2 .en{font-size:1em}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:26px}li{margin-bottom:8px}
+.note{background:#FFF7ED;border-left:4px solid var(--orange);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px}th .en{color:#d6e2f0}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+code,pre,textarea.ed{font-family:Consolas,'Courier New',monospace}
+pre.code{background:#1F2430;color:#E6EDF3;border-radius:10px;padding:14px;overflow-x:auto;font-size:15px;line-height:1.6;margin:10px 0;white-space:pre}
+.try{border:2px solid #cfd8e3;border-radius:12px;margin:14px 0;overflow:hidden;background:#fafbfc}
+.try .hd{background:#eef2f7;padding:10px 14px;font-weight:700;color:var(--navy)}
+.try .hd .en{font-weight:400}
+textarea.ed{display:block;width:100%;border:0;border-top:1px solid #cfd8e3;border-bottom:1px solid #cfd8e3;background:#1F2430;color:#E6EDF3;padding:14px;font-size:16px;line-height:1.6;resize:vertical;min-height:120px;tab-size:2}
+.try .bar{display:flex;gap:8px;padding:10px 14px;flex-wrap:wrap}
+button.b{font:inherit;font-weight:700;border:0;border-radius:8px;padding:0 18px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff}
+button.b.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}button.b .en-i{color:inherit;opacity:.9}
+.try .lab{font-size:14px;font-weight:700;color:var(--muted);padding:4px 14px 0}
+iframe.pv{display:block;width:100%;height:150px;border:0;border-top:1px solid #cfd8e3;background:#fff}
+pre.con{margin:0;background:#0d1117;color:#7ee787;padding:10px 14px;min-height:44px;font-size:15px;white-space:pre-wrap;word-break:break-word}
+video{display:block;width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}
+.vnote{font-size:15px;color:var(--muted);margin-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q button{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid #cfd8e3;border-radius:8px;padding:10px 12px;min-height:44px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#e8f7ee;border-color:#2e9e5b}.q button.no{background:#fdecec;border-color:#d64545}
+.q .fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;background:#f1f5f9}
+.q .fb.show{display:block}
+.pn{display:flex;gap:10px;margin:8px 0 24px;flex-wrap:wrap}
+.pn a{flex:1 1 220px;background:#fff;border-radius:12px;padding:14px;text-decoration:none;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.07);min-height:44px}
+.pn a.next{text-align:right;background:var(--navy);color:#fff}.pn a.next .en{color:#d6e2f0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.lc{display:block;background:#fff;border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.07);border-top:5px solid var(--orange)}
+.lc b{display:block;font-size:19px;color:var(--navy)}.lc .no{color:var(--orange);font-weight:700}
+footer{background:#1F2430;color:#AEB4C0;text-align:center;padding:22px 16px;font-size:15px}
+@media(max-width:700px){.top{position:static}}
+@media(max-width:600px){body{font-size:16px}section.card{padding:14px}.top nav a{padding:0 9px}}
+</style>
+</head>
+<body>
+<div class="top"><a class="brand" href="js-index.html"><img src="../images/shuge-portrait.png" alt="樹哥" onerror="this.style.display='none'">樹哥學習天地</a><nav aria-label="課程 Lessons"><a href="js-index_en.html">JS 課程 Index</a><a href="js01_en.html">1</a><a href="js02_en.html" class="on" aria-current="page">2</a><a href="js03_en.html">3</a><a href="js04_en.html">4</a><a href="js05_en.html">5</a><a href="js02.html">中文</a><a href="js02_en.html" class="on">中英 EN</a></nav></div><header class="hero"><div class="in"><span class="tag">JavaScript 基礎 · 第 2 課 / 共 5 課</span><h1>寫第一個程式：三種輸出方法</h1><div class="h1en" lang="en">Lesson 2: Your First Program: Three Ways to Output</div><div class="goal">🎯 這一課學三種把文字顯示出來的方法。<span class="en" lang="en">In this lesson you learn three ways to display text.</span></div></div></header>
+<main>
+<section class="card">
+<h2>教學影片<span class="en" lang="en">Lesson video</span></h2>
+<video controls preload="none" poster="../video/js02.jpg"><source src="../video/js02.mp4" type="video/mp4"></video>
+<p class="vnote">影片放在 video 資料夾。如果無法播放，請向老師索取影片檔。<span class="en" lang="en">The video is in the video folder. If it does not play, ask your teacher for the file.</span></p>
+</section>
+<section class="card">
+<h2>JavaScript 要寫在哪裡？<span class="en" lang="en">Where does JavaScript go?</span></h2>
+<p>寫在 HTML 的 &lt;script&gt; 標籤裡面。瀏覽器讀到這裡，就會執行裡面的程式。<span class="en" lang="en">Inside a &lt;script&gt; tag in your HTML. When the browser reaches it, it runs the code inside.</span></p>
+<pre class="code" aria-label="HTML">&lt;script&gt;
+  // 程式寫在這裡 Your code goes here
+&lt;/script&gt;</pre>
+</section>
+<section class="card">
+<h2>方法一：alert() 彈出對話框<span class="en" lang="en">Method 1: alert() shows a dialog box</span></h2>
+<p>在括號裡放一段文字，文字要用引號包起來。網頁一打開，就會彈出一個對話框。<span class="en" lang="en">Put some text in the brackets, wrapped in quotes. A dialog box pops up as soon as the page opens.</span></p>
+<div class="try"><div class="hd">✏️ 動手試試：按「執行」，會彈出對話框。<span class="en" lang="en">Try it: Press Run and a dialog box appears.</span></div><textarea class="ed" rows="4" spellcheck="false" aria-label="程式碼 Code">&lt;script&gt;
+  alert(&quot;Hello, JavaScript!&quot;);
+&lt;/script&gt;</textarea><div class="bar"><button class="b" type="button" data-act="run">▶ 執行 <span class="en-i" lang="en">Run</span></button><button class="b alt" type="button" data-act="reset">還原 <span class="en-i" lang="en">Reset</span></button></div><div class="lab">網頁預覽 <span class="en-i" lang="en">Page preview</span></div><iframe class="pv" title="預覽 Preview"></iframe><div class="lab">主控台 console.log <span class="en-i" lang="en">Console</span></div><pre class="con" aria-live="polite"></pre></div>
+</section>
+<section class="card">
+<h2>方法二：console.log() 顯示在主控台<span class="en" lang="en">Method 2: console.log() writes to the console</span></h2>
+<p>它不會打擾使用者，文字會顯示在開發者工具的主控台。寫程式的人常常用它來檢查結果。<span class="en" lang="en">It does not interrupt the user; the text appears in the developer tools console. Programmers use it all the time to check results.</span></p>
+<div class="note">怎麼看主控台：在瀏覽器按 F12 打開開發者工具，再切到 Console 這個標籤。下面的練習區會直接把主控台的內容顯示出來。<span class="en" lang="en">To see the console: press F12 in the browser to open developer tools, then choose the Console tab. The practice box below shows console output for you.</span></div>
+<div class="try"><div class="hd">✏️ 動手試試：按「執行」，看下面的主控台輸出。<span class="en" lang="en">Try it: Press Run and look at the console output below.</span></div><textarea class="ed" rows="5" spellcheck="false" aria-label="程式碼 Code">&lt;script&gt;
+  console.log(&quot;Hello, Console!&quot;);
+  console.log(1 + 2);
+&lt;/script&gt;</textarea><div class="bar"><button class="b" type="button" data-act="run">▶ 執行 <span class="en-i" lang="en">Run</span></button><button class="b alt" type="button" data-act="reset">還原 <span class="en-i" lang="en">Reset</span></button></div><div class="lab">網頁預覽 <span class="en-i" lang="en">Page preview</span></div><iframe class="pv" title="預覽 Preview"></iframe><div class="lab">主控台 console.log <span class="en-i" lang="en">Console</span></div><pre class="con" aria-live="polite"></pre></div>
+</section>
+<section class="card">
+<h2>方法三：改變網頁的內容<span class="en" lang="en">Method 3: change the page content</span></h2>
+<p>先在 HTML 放一個段落，給它一個 id 叫做 demo。再用 JavaScript 透過這個 id 找到它，把內容換成新的文字，網頁上的字就變了。<span class="en" lang="en">Put a paragraph in the HTML and give it the id &quot;demo&quot;. Then use JavaScript to find it by that id and replace its content; the text on the page changes.</span></p>
+<div class="try"><div class="hd">✏️ 動手試試：把引號裡的文字改成你的名字，再按「執行」。<span class="en" lang="en">Try it: Change the text in quotes to your name, then press Run.</span></div><textarea class="ed" rows="6" spellcheck="false" aria-label="程式碼 Code">&lt;p id=&quot;demo&quot;&gt;原本的文字&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById(&quot;demo&quot;).innerHTML = &quot;Hello, World!&quot;;
+&lt;/script&gt;</textarea><div class="bar"><button class="b" type="button" data-act="run">▶ 執行 <span class="en-i" lang="en">Run</span></button><button class="b alt" type="button" data-act="reset">還原 <span class="en-i" lang="en">Reset</span></button></div><div class="lab">網頁預覽 <span class="en-i" lang="en">Page preview</span></div><iframe class="pv" title="預覽 Preview"></iframe><div class="lab">主控台 console.log <span class="en-i" lang="en">Console</span></div><pre class="con" aria-live="polite"></pre></div>
+<div class="tw"><table><tr><th>這一段<span class="en" lang="en">Part</span></th><th>意思<span class="en" lang="en">Meaning</span></th></tr><tr><td>document</td><td>代表整個網頁<span class="en" lang="en">The whole web page</span></td></tr><tr><td>getElementById(&quot;demo&quot;)</td><td>用 id 找到元素<span class="en" lang="en">Find the element by its id</span></td></tr><tr><td>innerHTML</td><td>這個元素裡面的內容<span class="en" lang="en">The content inside that element</span></td></tr></table></div>
+</section>
+<section class="card">
+<h2>三種方法比一比<span class="en" lang="en">Compare the three methods</span></h2>
+<div class="tw"><table><tr><th>方法<span class="en" lang="en">Method</span></th><th>結果顯示在哪裡<span class="en" lang="en">Where the result appears</span></th><th>適合用來<span class="en" lang="en">Good for</span></th></tr><tr><td>alert()</td><td>彈出視窗<span class="en" lang="en">A pop-up dialog</span></td><td>提醒使用者<span class="en" lang="en">Alerting the user</span></td></tr><tr><td>console.log()</td><td>主控台<span class="en" lang="en">The console</span></td><td>自己檢查程式<span class="en" lang="en">Checking your own code</span></td></tr><tr><td>innerHTML</td><td>網頁上<span class="en" lang="en">On the page</span></td><td>使用者真正看得到的結果<span class="en" lang="en">Results the user really sees</span></td></tr></table></div>
+</section>
+<section class="card">
+<h2>重點整理<span class="en" lang="en">Summary</span></h2>
+<ul><li>JavaScript 寫在 &lt;script&gt; 標籤裡。<span class="en" lang="en">JavaScript goes inside a &lt;script&gt; tag.</span></li><li>alert() 彈出視窗；console.log() 顯示在主控台，按 F12 可以看到。<span class="en" lang="en">alert() pops up a dialog; console.log() writes to the console, which you open with F12.</span></li><li>用 id 找到元素，就能改變它的內容。<span class="en" lang="en">Find an element by its id and you can change its content.</span></li></ul>
+</section>
+<section class="card">
+<h2>小測驗<span class="en" lang="en">Quick quiz</span></h2>
+<div class="q" data-a="1"><div class="qt">1. JavaScript 程式要寫在哪一個標籤裡？<span class="en" lang="en">Which tag holds JavaScript code?</span></div><button type="button" data-i="0">A. &lt;style&gt;</button><button type="button" data-i="1">B. &lt;script&gt;</button><button type="button" data-i="2">C. &lt;body&gt;</button><button type="button" data-i="3">D. &lt;js&gt;</button><div class="fb"><b class="r"></b><div class="x">JavaScript 寫在 &lt;script&gt; 標籤裡。<span class="en" lang="en">JavaScript goes inside the &lt;script&gt; tag.</span></div></div></div>
+<div class="q" data-a="1"><div class="qt">2. 想檢查程式的結果，又不想打擾使用者，用哪一個？<span class="en" lang="en">Which one checks a result without interrupting the user?</span></div><button type="button" data-i="0">A. alert()</button><button type="button" data-i="1">B. console.log()</button><button type="button" data-i="2">C. innerHTML</button><button type="button" data-i="3">D. &lt;p&gt;</button><div class="fb"><b class="r"></b><div class="x">console.log() 把結果顯示在主控台，使用者不會看到。<span class="en" lang="en">console.log() writes to the console, which users do not see.</span></div></div></div>
+<div class="q" data-a="1"><div class="qt">3. document.getElementById(&quot;demo&quot;) 的作用是？<span class="en" lang="en">What does document.getElementById(&quot;demo&quot;) do?</span></div><button type="button" data-i="0">A. 彈出對話框 <span class="en-i" lang="en">Shows a dialog box</span></button><button type="button" data-i="1">B. 用 id 找到網頁上的元素 <span class="en-i" lang="en">Finds an element on the page by its id</span></button><button type="button" data-i="2">C. 刪除網頁 <span class="en-i" lang="en">Deletes the page</span></button><button type="button" data-i="3">D. 改變背景顏色 <span class="en-i" lang="en">Changes the background color</span></button><div class="fb"><b class="r"></b><div class="x">它會找到 id 是 demo 的那個元素。<span class="en" lang="en">It finds the element whose id is &quot;demo&quot;.</span></div></div></div>
+</section>
+<div class="pn"><a href="js01_en.html">← 第 1 課 JavaScript 是什麼<span class="en" lang="en">Lesson 1: What Is JavaScript?</span></a><a class="next" href="js03_en.html">第 3 課 變數、函式與資料型態<span class="en" lang="en">Lesson 3: Variables, Functions and Data Types</span> →</a></div>
+</main>
+<footer>樹哥學習天地 · JavaScript 基礎課程 © 2026</footer>
+<script>
+function runTry(box){
+  var code=box.querySelector('textarea').value, con=box.querySelector('pre.con'), old=box.querySelector('iframe');
+  con.textContent='';
+  var f=document.createElement('iframe'); f.className='pv'; f.setAttribute('sandbox','allow-scripts allow-modals'); f.title='預覽 Preview';
+  var id='t'+Math.random().toString(36).slice(2);
+  var pre='<!DOCTYPE html><meta charset="utf-8"><style>body{font-family:"Microsoft JhengHei",sans-serif;font-size:17px;padding:10px;margin:0}button{font-size:16px;padding:8px 14px;margin:2px}</style><script>(function(){function s(k,a){parent.postMessage({id:"'+id+'",k:k,t:Array.prototype.map.call(a,function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ")},"*")}console.log=function(){s("log",arguments)};console.error=function(){s("err",arguments)};window.onerror=function(m,u,l){s("err",["錯誤 Error: "+m+(l?"（第 "+l+" 行）":"")])}})();<\/script>';
+  f.srcdoc=pre+code; box.dataset.id=id; old.parentNode.replaceChild(f,old);
+}
+window.addEventListener('message',function(e){
+  var d=e.data; if(!d||!d.id) return;
+  var box=document.querySelector('.try[data-id="'+d.id+'"]'); if(!box) return;
+  var con=box.querySelector('pre.con'); con.textContent+=(d.k==='err'?'⚠ ':'')+d.t+'\n';
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(b){var box=b.closest('.try');
+    if(b.dataset.act==='run') runTry(box);
+    if(b.dataset.act==='reset'){box.querySelector('textarea').value=box.dataset.src; runTry(box);} return;}
+  var o=e.target.closest('.q button'); if(o){var q=o.closest('.q'), ok=o.dataset.i===q.dataset.a;
+    q.querySelectorAll('button').forEach(function(x){x.classList.remove('ok','no')});
+    o.classList.add(ok?'ok':'no'); var fb=q.querySelector('.fb'); fb.classList.add('show');
+    fb.querySelector('.r').textContent=ok?'✔ 答對了！ Correct!':'✘ 再想想 Try again'; fb.querySelector('.x').style.display=ok?'':'none';}
+});
+document.querySelectorAll('.try').forEach(function(b){b.dataset.src=b.querySelector('textarea').value; if(!/alert\(/.test(b.dataset.src)) runTry(b);});
+</script>
+</body>
+</html>

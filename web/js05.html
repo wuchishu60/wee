@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JS 第 5 課 DOM 操作：按鈕與計數器 The DOM: Buttons and a Counter | 樹哥學習天地</title>
+<meta name="description" content="JavaScript 基礎第 5 課：DOM 操作：按鈕與計數器 這一課學用 JavaScript 控制網頁上的元素，做出按鈕和計數器。 影片、可直接執行的練習、小測驗與重點整理。">
+<meta name="keywords" content="JavaScript教學,JS入門,JavaScript 基礎,網頁設計教學,樹哥,樹哥學習天地,樹哥學習平台,樹哥教學平台">
+<link rel="canonical" href="https://cc5.ocu.edu.tw/wu/w3c_html/web/js05.html">
+<meta property="og:title" content="JS 第 5 課 DOM 操作：按鈕與計數器 The DOM: Buttons and a Counter">
+<meta property="og:description" content="JavaScript 基礎第 5 課：DOM 操作：按鈕與計數器 這一課學用 JavaScript 控制網頁上的元素，做出按鈕和計數器。 影片、可直接執行的練習、小測驗與重點整理。">
+<meta property="og:site_name" content="樹哥學習天地">
+<meta property="og:image" content="https://cc5.ocu.edu.tw/wu/w3c_html/images/shuge-portrait.png">
+<link rel="icon" type="image/png" href="../images/shuge-portrait.png">
+<style>
+:root{--navy:#1F3A5F;--orange:#E34F26;--ink:#2B2F38;--muted:#5b6478;--bg:#F4F5F7;--line:#e2e5ea}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC','Segoe UI',sans-serif;line-height:1.7;font-size:17px}
+a{color:var(--navy)}
+.en{display:block;color:var(--muted);font-weight:400}
+.en-i{color:var(--muted);font-weight:400;margin-left:.35em}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:6px 16px;flex-wrap:wrap}
+.top .brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;min-height:44px}
+.top .brand img{width:28px;height:28px;border-radius:50%;border:1.5px solid #fff;background:#fff}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;padding:0 12px;border-radius:6px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.top nav a.on{background:var(--orange);font-weight:700}.top nav a:hover{background:rgba(255,255,255,.18)}
+header.hero{background:linear-gradient(135deg,#1F3A5F,#2C5282 60%,#2F6B8F);color:#fff;padding:clamp(22px,4vw,44px) 16px}
+header.hero .in,main{max-width:900px;margin:0 auto}
+header.hero .tag{display:inline-block;background:var(--orange);font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:10px}
+header.hero h1{font-size:clamp(26px,5vw,38px);margin:0 0 4px;line-height:1.25}
+header.hero .h1en{font-size:clamp(20px,3.6vw,28px);opacity:.9;font-style:italic;margin-bottom:12px}
+header.hero .goal{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 14px}
+header.hero .en{color:#d6e2f0}
+main{padding:16px}
+section.card{background:#fff;border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+h2{font-size:22px;color:var(--navy);margin:0 0 10px;padding-left:12px;border-left:5px solid var(--orange);line-height:1.35}
+h2 .en{font-size:1em}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:26px}li{margin-bottom:8px}
+.note{background:#FFF7ED;border-left:4px solid var(--orange);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px}th .en{color:#d6e2f0}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+code,pre,textarea.ed{font-family:Consolas,'Courier New',monospace}
+pre.code{background:#1F2430;color:#E6EDF3;border-radius:10px;padding:14px;overflow-x:auto;font-size:15px;line-height:1.6;margin:10px 0;white-space:pre}
+.try{border:2px solid #cfd8e3;border-radius:12px;margin:14px 0;overflow:hidden;background:#fafbfc}
+.try .hd{background:#eef2f7;padding:10px 14px;font-weight:700;color:var(--navy)}
+.try .hd .en{font-weight:400}
+textarea.ed{display:block;width:100%;border:0;border-top:1px solid #cfd8e3;border-bottom:1px solid #cfd8e3;background:#1F2430;color:#E6EDF3;padding:14px;font-size:16px;line-height:1.6;resize:vertical;min-height:120px;tab-size:2}
+.try .bar{display:flex;gap:8px;padding:10px 14px;flex-wrap:wrap}
+button.b{font:inherit;font-weight:700;border:0;border-radius:8px;padding:0 18px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff}
+button.b.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}button.b .en-i{color:inherit;opacity:.9}
+.try .lab{font-size:14px;font-weight:700;color:var(--muted);padding:4px 14px 0}
+iframe.pv{display:block;width:100%;height:150px;border:0;border-top:1px solid #cfd8e3;background:#fff}
+pre.con{margin:0;background:#0d1117;color:#7ee787;padding:10px 14px;min-height:44px;font-size:15px;white-space:pre-wrap;word-break:break-word}
+video{display:block;width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}
+.vnote{font-size:15px;color:var(--muted);margin-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q button{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid #cfd8e3;border-radius:8px;padding:10px 12px;min-height:44px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#e8f7ee;border-color:#2e9e5b}.q button.no{background:#fdecec;border-color:#d64545}
+.q .fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;background:#f1f5f9}
+.q .fb.show{display:block}
+.pn{display:flex;gap:10px;margin:8px 0 24px;flex-wrap:wrap}
+.pn a{flex:1 1 220px;background:#fff;border-radius:12px;padding:14px;text-decoration:none;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.07);min-height:44px}
+.pn a.next{text-align:right;background:var(--navy);color:#fff}.pn a.next .en{color:#d6e2f0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.lc{display:block;background:#fff;border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.07);border-top:5px solid var(--orange)}
+.lc b{display:block;font-size:19px;color:var(--navy)}.lc .no{color:var(--orange);font-weight:700}
+footer{background:#1F2430;color:#AEB4C0;text-align:center;padding:22px 16px;font-size:15px}
+@media(max-width:700px){.top{position:static}}
+@media(max-width:600px){body{font-size:16px}section.card{padding:14px}.top nav a{padding:0 9px}}
+</style>
+</head>
+<body>
+<div class="top"><a class="brand" href="js-index.html"><img src="../images/shuge-portrait.png" alt="樹哥" onerror="this.style.display='none'">樹哥學習天地</a><nav aria-label="課程 Lessons"><a href="js-index.html">JS 課程</a><a href="js01.html">1</a><a href="js02.html">2</a><a href="js03.html">3</a><a href="js04.html">4</a><a href="js05.html" class="on" aria-current="page">5</a><a href="js05.html" class="on">中文</a><a href="js05_en.html">中英 EN</a></nav></div><header class="hero"><div class="in"><span class="tag">JavaScript 基礎 · 第 5 課 / 共 5 課</span><h1>DOM 操作：按鈕與計數器</h1><div class="goal">🎯 這一課學用 JavaScript 控制網頁上的元素，做出按鈕和計數器。</div></div></header>
+<main>
+<section class="card">
+<h2>教學影片</h2>
+<video controls preload="none" poster="../video/js05.jpg"><source src="../video/js05.mp4" type="video/mp4"></video>
+<p class="vnote">影片放在 video 資料夾。如果無法播放，請向老師索取影片檔。</p>
+</section>
+<section class="card">
+<h2>DOM 是什麼？</h2>
+<p>DOM 的全名是 Document Object Model，它是 JavaScript 控制網頁的關鍵技術。透過 DOM，可以選取元素、改變內容、改變樣式。</p>
+</section>
+<section class="card">
+<h2>兩個步驟：先選取，再改變</h2>
+<div class="tw"><table><tr><th>步驟</th><th>程式</th><th>意思</th></tr><tr><td>1. 選取元素</td><td>const el = document.getElementById(&quot;demo&quot;);</td><td>用 id 找到元素，存進變數</td></tr><tr><td>2. 改內容</td><td>el.innerHTML = &quot;新的內容&quot;;</td><td>換掉裡面的內容</td></tr><tr><td>2. 改樣式</td><td>el.style.color = &quot;red&quot;;</td><td>把文字變成紅色</td></tr></table></div>
+<div class="try"><div class="hd">✏️ 動手試試：把 red 改成 blue，再按「執行」。</div><textarea class="ed" rows="8" spellcheck="false" aria-label="程式碼 Code">&lt;p id=&quot;demo&quot;&gt;我是一段文字&lt;/p&gt;
+
+&lt;script&gt;
+  const el = document.getElementById(&quot;demo&quot;);
+  el.innerHTML = &quot;內容被 JavaScript 改掉了&quot;;
+  el.style.color = &quot;red&quot;;
+&lt;/script&gt;</textarea><div class="bar"><button class="b" type="button" data-act="run">▶ 執行</button><button class="b alt" type="button" data-act="reset">還原</button></div><div class="lab">網頁預覽</div><iframe class="pv" title="預覽 Preview"></iframe><div class="lab">主控台 console.log</div><pre class="con" aria-live="polite"></pre></div>
+</section>
+<section class="card">
+<h2>做一個打招呼的按鈕</h2>
+<p>在按鈕上寫 onclick，意思是「按鈕被點擊的時候，要執行 sayHello 這個函式」。下面再放一個段落，用來顯示結果。</p>
+<div class="try"><div class="hd">✏️ 動手試試：按「執行」後，點一下預覽區的按鈕。</div><textarea class="ed" rows="9" spellcheck="false" aria-label="程式碼 Code">&lt;button onclick=&quot;sayHello()&quot;&gt;打招呼&lt;/button&gt;
+&lt;p id=&quot;output&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  function sayHello() {
+    document.getElementById(&quot;output&quot;).innerHTML = &quot;你好！歡迎學習 JavaScript&quot;;
+  }
+&lt;/script&gt;</textarea><div class="bar"><button class="b" type="button" data-act="run">▶ 執行</button><button class="b alt" type="button" data-act="reset">還原</button></div><div class="lab">網頁預覽</div><iframe class="pv" title="預覽 Preview"></iframe><div class="lab">主控台 console.log</div><pre class="con" aria-live="polite"></pre></div>
+</section>
+<section class="card">
+<h2>做一個計數器</h2>
+<p>先宣告變數 count 記住現在的數字，一開始是 0。增加的函式做兩件事：先把 count 加 1，再把新的數字顯示到網頁上。減少的函式只是把加 1 改成減 1。</p>
+<div class="try"><div class="hd">✏️ 動手試試：試著加一個「歸零」按鈕：把 count 設成 0，再更新畫面。</div><textarea class="ed" rows="18" spellcheck="false" aria-label="程式碼 Code">&lt;h2 id=&quot;counter&quot;&gt;0&lt;/h2&gt;
+&lt;button onclick=&quot;decrease()&quot;&gt;－1&lt;/button&gt;
+&lt;button onclick=&quot;increase()&quot;&gt;＋1&lt;/button&gt;
+
+&lt;script&gt;
+  let count = 0;
+
+  function increase() {
+    count = count + 1;
+    document.getElementById(&quot;counter&quot;).innerHTML = count;
+  }
+
+  function decrease() {
+    count = count - 1;
+    document.getElementById(&quot;counter&quot;).innerHTML = count;
+  }
+&lt;/script&gt;</textarea><div class="bar"><button class="b" type="button" data-act="run">▶ 執行</button><button class="b alt" type="button" data-act="reset">還原</button></div><div class="lab">網頁預覽</div><iframe class="pv" title="預覽 Preview"></iframe><div class="lab">主控台 console.log</div><pre class="con" aria-live="polite"></pre></div>
+</section>
+<section class="card">
+<h2>互動的四個步驟</h2>
+<ol><li>使用者點擊按鈕</li><li>onclick 呼叫函式</li><li>函式改變資料</li><li>更新網頁上的內容</li></ol>
+<div class="note">大部分的網頁互動，都是這四步。</div>
+</section>
+<section class="card">
+<h2>重點整理</h2>
+<ul><li>DOM 是 JavaScript 控制網頁的關鍵技術。</li><li>先用 id 選取元素，再改變內容或樣式。</li><li>按鈕用 onclick 呼叫函式；計數器用變數記住數字。</li></ul>
+</section>
+<section class="card">
+<h2>小測驗</h2>
+<div class="q" data-a="0"><div class="qt">1. DOM 的全名是什麼？</div><button type="button" data-i="0">A. Document Object Model</button><button type="button" data-i="1">B. Data Output Method</button><button type="button" data-i="2">C. Design Of Menu</button><button type="button" data-i="3">D. Digital Online Media</button><div class="fb"><b class="r"></b><div class="x">DOM 是 Document Object Model。</div></div></div>
+<div class="q" data-a="1"><div class="qt">2. 按鈕上的 onclick 是什麼意思？</div><button type="button" data-i="0">A. 網頁載入時執行</button><button type="button" data-i="1">B. 按鈕被點擊時執行</button><button type="button" data-i="2">C. 滑鼠移開時執行</button><button type="button" data-i="3">D. 每秒執行一次</button><div class="fb"><b class="r"></b><div class="x">onclick：按鈕被點擊的時候，執行指定的函式。</div></div></div>
+<div class="q" data-a="0"><div class="qt">3. 計數器用什麼記住現在的數字？</div><button type="button" data-i="0">A. 變數 count</button><button type="button" data-i="1">B. alert()</button><button type="button" data-i="2">C. &lt;h2&gt; 標籤</button><button type="button" data-i="3">D. CSS</button><div class="fb"><b class="r"></b><div class="x">用變數 count 記住數字，再把它顯示到網頁上。</div></div></div>
+</section>
+<div class="pn"><a href="js04.html">← 第 4 課 條件判斷與迴圈</a><a class="next" href="js-index.html">🎉 恭喜完成！回課程首頁 →</a></div>
+</main>
+<footer>樹哥學習天地 · JavaScript 基礎課程 © 2026</footer>
+<script>
+function runTry(box){
+  var code=box.querySelector('textarea').value, con=box.querySelector('pre.con'), old=box.querySelector('iframe');
+  con.textContent='';
+  var f=document.createElement('iframe'); f.className='pv'; f.setAttribute('sandbox','allow-scripts allow-modals'); f.title='預覽 Preview';
+  var id='t'+Math.random().toString(36).slice(2);
+  var pre='<!DOCTYPE html><meta charset="utf-8"><style>body{font-family:"Microsoft JhengHei",sans-serif;font-size:17px;padding:10px;margin:0}button{font-size:16px;padding:8px 14px;margin:2px}</style><script>(function(){function s(k,a){parent.postMessage({id:"'+id+'",k:k,t:Array.prototype.map.call(a,function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ")},"*")}console.log=function(){s("log",arguments)};console.error=function(){s("err",arguments)};window.onerror=function(m,u,l){s("err",["錯誤 Error: "+m+(l?"（第 "+l+" 行）":"")])}})();<\/script>';
+  f.srcdoc=pre+code; box.dataset.id=id; old.parentNode.replaceChild(f,old);
+}
+window.addEventListener('message',function(e){
+  var d=e.data; if(!d||!d.id) return;
+  var box=document.querySelector('.try[data-id="'+d.id+'"]'); if(!box) return;
+  var con=box.querySelector('pre.con'); con.textContent+=(d.k==='err'?'⚠ ':'')+d.t+'\n';
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(b){var box=b.closest('.try');
+    if(b.dataset.act==='run') runTry(box);
+    if(b.dataset.act==='reset'){box.querySelector('textarea').value=box.dataset.src; runTry(box);} return;}
+  var o=e.target.closest('.q button'); if(o){var q=o.closest('.q'), ok=o.dataset.i===q.dataset.a;
+    q.querySelectorAll('button').forEach(function(x){x.classList.remove('ok','no')});
+    o.classList.add(ok?'ok':'no'); var fb=q.querySelector('.fb'); fb.classList.add('show');
+    fb.querySelector('.r').textContent=ok?'✔ 答對了！ Correct!':'✘ 再想想 Try again'; fb.querySelector('.x').style.display=ok?'':'none';}
+});
+document.querySelectorAll('.try').forEach(function(b){b.dataset.src=b.querySelector('textarea').value; if(!/alert\(/.test(b.dataset.src)) runTry(b);});
+</script>
+</body>
+</html>
